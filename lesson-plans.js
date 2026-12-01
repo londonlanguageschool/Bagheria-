@@ -365,6 +365,7 @@ window.LLS_PLANS = {
   "B2_Violet_Course/B2_7A-2_Lets_not_argue_2.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/B2/B2_7A-2_Lets_not_argue_2.pptx?v=202611031426",
   "B2_Violet_Course/B2_7B-2_Its_all_an_act.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/B2/B2_7B-2_Its_all_an_act.pptx?v=202611201800",
   "B2_Violet_Course/B2_8A_Cutting_crime.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/B2/B2_8A_Cutting_crime.pptx?v=202611241450",
+  "B2_Violet_Course/B2_8B_Fake_news.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/B2/B2_8B_Fake_news.pptx?v=202612011530",
   "B2_Violet_Course/B2_7B-2_Photocopiables.pdf": "https://drive.google.com/file/d/1WD3wCBqbQthOszAIE5LyT8GDgGYgVlea/view",
   "B2_Violet_Course/B2_7B-1_Its_all_an_act.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/B2/B2_7B-1_Its_all_an_act.pptx?v=202611171015",
   "B2_Violet_Course/B2_7B_Photocopiables.pdf": "https://drive.google.com/file/d/1xk9KkUn-11rthtXmPLPqRqH3eA0meBcs/view",
@@ -2740,8 +2741,7 @@ window.LLS_PLANS = {
      "Games & songs": "TPRS: the worst burglar in Sicily · Find someone who has… · Taboo"
     }
    },
-   {"id": "8B-1", "unit": 8, "title": "Fake news", "focus": "news stories · reporting verbs (persuade, deny, agree…) · word stress", "pages": "SB pp.80–81"},
-   {"id": "8B-2", "unit": 8, "title": "Fake news", "focus": "the media · 8 tips on how to spot fake news · video: the speed of news", "pages": "SB pp.82–83"},
+   {"id": "8B", "unit": 8, "title": "Fake news", "focus": "four news stories – one is fake • reporting verbs (persuade, deny, agree…) • word stress • the media • 8 tips on how to spot fake news • video: the speed of news", "pages": "SB pp.80–83 · GB p.147 · VB p.161", "slides": 24, "file": "B2_Violet_Course/B2_8B_Fake_news.pptx", "homework": "Workbook 8B · Grammar Bank 8B p.147 (exercises not done in class) · Vocabulary Bank p.161 Activation", "skills": {"Grammar": "reporting verbs: agree to, persuade sb to, deny -ing…", "Vocabulary": "the media: headline language, journalists, biased / objective…", "Pronunciation": "word stress in two-syllable verbs", "Listening": "Wine goes blue · Egyptian zoo (8.11)", "Reading": "8 tips on how to spot fake news", "Speaking": "Is it ever OK…? · Which story is fake?"}},
    {"id": "R7-8", "unit": 8, "title": "Revise and Check 7 & 8", "focus": "Files 7–8 test · Solving crimes from the bedroom · street interviews", "pages": "SB pp.84–85"}
   ]
  },
