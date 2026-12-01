@@ -1,5 +1,5 @@
 {
- "sha": "3aac73f08427afffa334c52040d35539af626c21",
+ "sha": "f16306de12b1cea0f7ee7a468fd3090b66b4dffc",
  "decks": {
   "A2_1A_Are_you_Do_you": {
    "n": 13,
@@ -288,6 +288,10 @@
   "B2_8A_Cutting_crime": {
    "n": 68,
    "v": "d20e3040c6"
+  },
+  "B2_8B_Fake_news": {
+   "n": 24,
+   "v": "ea4651769f"
   },
   "B2_R5-6_Revise_and_Check": {
    "n": 20,
@@ -797,6 +801,11 @@
    "path": "B2/B2_8A_Cutting_crime.pptx",
    "name": "B2_8A_Cutting_crime.pptx",
    "v": "5b2f363b5d"
+  },
+  {
+   "path": "B2/B2_8B_Fake_news.pptx",
+   "name": "B2_8B_Fake_news.pptx",
+   "v": "2c9f071de5"
   },
   {
    "path": "CHEF/Chef_L01_Welcome_to_the_kitchen.pptx",
