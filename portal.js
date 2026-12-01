@@ -8440,6 +8440,7 @@ async function llsRenderLesson() {
   llsRenderDueLine_();
   { const db = byId("lessonHwDueBox"), dc = byId("lessonHwDueChange"); if (db) db.hidden = true; if (dc) dc.textContent = "Change"; }
   llsLesson.entries = [];
+  llsLesson.logFresh = false; try { const pm = byId("lessonPrevMissing"); if (pm) { pm.hidden = true; pm.innerHTML = ""; } } catch (_) {}
   llsPlanConfirm = "";
   llsRenderSkills();
   llsRenderHwSuggest(cls); llsRenderHwIdeas();
@@ -8521,7 +8522,9 @@ async function llsRenderLesson() {
   try { const c = JSON.parse(localStorage.getItem(logCacheKey) || "null"); if (c && Array.isArray(c.entries)) applyLog(c); } catch (_) {}
   llsApiGet("getLessonLog", { classId: cls.id, limit: 1000 }).then((log) => {
     try { localStorage.setItem(logCacheKey, JSON.stringify({ entries: (log.entries || []).slice(0, 60) })); } catch (_) {}
+    if (llsLesson.loadedKey === key) llsLesson.logFresh = true;
     applyLog(log);
+    llsRenderPrevMissing_();
   }).catch((e) => {
     if (llsLesson.loadedKey !== key || llsLesson.entries.length) return;
     byId("lessonHistory").innerHTML = `<p class="muted">${escapeHtml(e.message || "")}</p>`;
@@ -13664,3 +13667,49 @@ document.addEventListener("click", async (e) => {
   try { await navigator.clipboard.writeText(p); showToast("✓ Key copied. Paste it into the Google Sheet: Classes tab, cell T2 (Book Key).", "success"); }
   catch (_) { prompt("Copy this key (Ctrl+C), then paste it into the Classes tab, cell T2:", p); }
 });
+
+
+/* 1 Dec (owner): "The system doesn't recognise the register was not complete from the lesson before and just put
+   the next lesson up." When the class's previous lesson has no register, say so at the top of the lesson page,
+   before the suggested lesson, with a button to fill it in (or the name of the colleague to ask). */
+function llsPrevLessonDate_(cls, dateIso) {
+  if (!cls || !dateIso) return "";
+  const d = new Date(dateIso + "T12:00:00");
+  for (let i = 1; i <= 21; i++) {
+    d.setDate(d.getDate() - 1);
+    const iso = isoDate(d);
+    if (llsSchoolClosed_(iso)) continue;
+    const dayName = d.toLocaleDateString("en-GB", { weekday: "long" }).toLowerCase();
+    const onDay = [cls.day, cls.day2].some((x) => String(x || "").toLowerCase() === dayName);
+    const makeup = llsMakeups_(cls).some((m) => m.date === iso);
+    if (onDay || makeup) return iso;
+  }
+  return "";
+}
+function llsRenderPrevMissing_() {
+  let box = byId("lessonPrevMissing");
+  const start = byId("lessonStart");
+  if (!box && start && start.parentNode) { box = document.createElement("div"); box.id = "lessonPrevMissing"; box.hidden = true; start.parentNode.insertBefore(box, start); }
+  if (!box) return;
+  const hide = () => { box.hidden = true; box.innerHTML = ""; };
+  const cls = llsLessonClasses().find((c) => c.id === llsLesson.classId);
+  const date = byId("lessonDate")?.value || "";
+  if (!cls || !date || !llsLesson.logFresh) return hide();
+  const prev = llsPrevLessonDate_(cls, date);
+  if (!prev || prev < LLS_SCHOOL_START) return hide();
+  const has = (llsLesson.entries || []).some((e) => String(e.lessonDate || "").slice(0, 10) === prev) || llsLessonSaveState(cls.id, prev);
+  if (has) return hide();
+  const d = new Date(prev + "T12:00:00");
+  const label = d.toLocaleDateString("en-GB", { weekday: "long" }) + " " + d.toLocaleDateString("en-GB", { day: "2-digit", month: "2-digit" });
+  const who = llsTeacherOnDay(cls, d.toLocaleDateString("en-GB", { weekday: "long" }));
+  const mine = llsIsMine(who, llsMyNames());
+  box.hidden = false;
+  box.innerHTML = `<div style="border:2px solid #E63946;background:#FDECEC;border-radius:14px;padding:12px 16px;margin:0 0 12px;">
+    <strong style="color:#B3261E;">⚠ The register for ${escapeHtml(label)} is missing.</strong>
+    <span> Today's lesson below may be wrong until it is filled in.</span>
+    <div style="margin-top:8px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+      <button type="button" class="button button-primary" id="lessonPrevFill" style="min-height:38px;padding:6px 14px;">Fill in ${escapeHtml(label)}</button>
+      ${mine ? "" : `<span class="muted">or ask <strong>${escapeHtml(who || "the teacher")}</strong> what they did</span>`}
+    </div></div>`;
+  byId("lessonPrevFill")?.addEventListener("click", () => llsGoToLesson(cls.id, prev));
+}
