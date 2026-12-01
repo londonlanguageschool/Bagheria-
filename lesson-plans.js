@@ -11,7 +11,7 @@ window.LLS_PLANS = {
  "folder": "https://drive.google.com/drive/folders/1_AyE9xHLZX-tR057npuZEDeoPWiVDOgB",
  "links": {
   "KB3/KB3_U1-1_What_are_they_doing.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/KB3/KB3_U1-1_What_are_they_doing.pptx?v=202611241245",
-  "KB3/KB3_U1-3_Family_matters.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/KB3/KB3_U1-3_Family_matters.pptx?v=202612011510",
+  "KB3/KB3_U1-3_Family_matters.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/KB3/KB3_U1-3_Family_matters.pptx?v=202612011455",
   "B1Y/B1Y_Y1_Weekend_plans.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/B1Y/B1Y_Y1_Weekend_plans.pptx?v=20261021b",
   "Red_Elementary/EFE_2A_Tidy_or_untidy.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/EFE/EFE_2A_Tidy_or_untidy.pptx?v=20261021b",
   "Red_Elementary/EFE_R1-2_Revise_and_Check_1-2.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/EFE/EFE_R1-2_Revise_and_Check_1-2.pptx?v=20261023e",
@@ -391,7 +391,7 @@ window.LLS_PLANS = {
   "A2_Blue_Part1_Units1-6/A2_3B_Put_it_in_your_calendar.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_3B_Put_it_in_your_calendar.pptx?v=202611050743",
   "A2_Blue_Part1_Units1-6/A2_3B_Can_we_meet.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_3B_Can_we_meet.pptx?v=202611101055",
   "A2_Blue_Part1_Units1-6/A2_4A_Who_does_what_housework.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_4A_Who_does_what.pptx?v=202611241230",
-  "A2_Blue_Part1_Units1-6/A2_4B_How_we_shop.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_4B_How_we_shop.pptx?v=202612011600",
+  "A2_Blue_Part1_Units1-6/A2_4B_How_we_shop.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_4B_How_we_shop.pptx?v=202612011455",
   "A2_Blue_Part1_Units1-6/A2_4A_Photocopiables.pdf": "https://drive.google.com/file/d/11XVEZMvDQXbbOCZKX_n0OaTp0slZ325O/view",
   "A2_Blue_Part1_Units1-6/A2_3C_Word_games_relative_clauses.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_3C_Word_games.pptx?v=202611120933",
   "A2_Blue_Part1_Units1-6/A2_2C_One_dark_October_evening.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_2C_One_dark_October_evening.pptx?v=20261022e",
