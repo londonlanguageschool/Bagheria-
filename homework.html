@@ -607,7 +607,7 @@
     <div class="empty">Loading your homework… · Caricamento…</div>
   </main>
   <div id="llsBanks" hidden></div>
-  <script src="wordbanks.js?v=20261124c"></script>
+  <script src="wordbanks.js?v=20261201a"></script>
   <div id="llsWord" hidden></div>
   <script src="words.js?v=20261124b"></script>
   <div id="llsJoke" hidden></div>
@@ -1833,7 +1833,7 @@
       slidePlans = false;
       const again = () => { if (tab === "homework" && slidePlans && slideIndex) { try { renderHomework(); } catch (_) {} } };
       const sc = document.createElement("script");
-      sc.src = "lesson-plans.js?v=20261201a";
+      sc.src = "lesson-plans.js?v=20261201b";
       sc.onload = () => { slidePlans = window.LLS_PLANS || {}; again(); };
       sc.onerror = () => { slidePlans = {}; };
       document.head.appendChild(sc);

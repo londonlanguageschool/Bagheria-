@@ -250,7 +250,7 @@ window.LLS_PLANS = {
   "B1_Green_Course_6B-10B/B1_9A-2_Homework_sheet.pdf": "https://drive.google.com/file/d/1F1Bm5Rj0_5ZAIrVp28uIBqqPAjYjSjxV/view",
   "B1_Green_Course_6B-10B/B1_9A-2_Homework_sheet_easier.pdf": "https://drive.google.com/file/d/111KWy6VIyHsfPGVXfS-OoxhJZ0cOppxy/view",
   "B1_Green_Course_6B-10B/B1_9A-2_Teacher_answer_key.pdf": "https://drive.google.com/file/d/1WFWqeobCet2QUQhsiRNNCqHbfftCj8aT/view",
-  "B1_Green_Course_6B-10B/B1_9B-1_Digital_detox.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/B1/B1_9B-1_Digital_detox.pptx?v=202611241200",
+  "B1_Green_Course_6B-10B/B1_9B_Digital_detox.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/B1/B1_9B_Digital_detox.pptx?v=202612011545",
   "B1_Green_Course_6B-10B/B1_9B-1_Homework_sheet.pdf": "https://drive.google.com/file/d/1CYVpcWI1ImGSPrELQrLW41A573Z97_3Z/view",
   "B1_Green_Course_6B-10B/B1_9B-1_Homework_sheet_easier.pdf": "https://drive.google.com/file/d/1JEtLNImisULtZ8SUYw9BVMhgoBf8O7Ei/view",
   "B1_Green_Course_6B-10B/B1_9B-1_Teacher_answer_key.pdf": "https://drive.google.com/file/d/18dqAA546kA_nfEkVj409h6k4w65drC-f/view",
@@ -2038,39 +2038,25 @@ window.LLS_PLANS = {
     "pcm": "B1_Green_Course_6B-10B/B1_9A_Photocopiables.pdf"
    },
    {
-    "id": "9B-1",
+    "id": "9B",
     "unit": 9,
     "title": "Digital detox",
-    "focus": "electronic devices • switch it on, turn it up…",
-    "pages": "SB pp.90–91",
-    "slides": 38, "homework": "Workbook 9B p.63: 1a, 1b · p.64: 1c · p.65: 3a",
+    "focus": "electronic devices • phrasal verbs: switch it on • Anna's digital detox • quantifiers: too much, not enough • ough / augh • tidy up your digital life",
+    "pages": "SB pp.90–93",
+    "slides": 46, "homework": "Workbook 9B 1a, 1b, 1c, 2a–2c, 3a, 3c (pp.63–65) · Grammar Bank 9B p.149 a 6–10, b 6–10 · Writing p.123: an article",
     "skills": {
-     "Vocabulary": "Electronic devices, phrasal verbs",
-     "Reading": "Less time online",
-     "Speaking": "Talk about your devices"
+     "Vocabulary": "Electronic devices, phrasal verbs, prefix un-",
+     "Grammar": "Quantifiers: too much / too many, (not) enough, plenty of, very few / very little, no / none",
+     "Pronunciation": "linking (switched it off) · ough and augh",
+     "Reading": "Less time online · 11 ways to tidy up your digital life",
+     "Listening": "Anna's 3-day digital detox (9.12, 9.13)",
+     "Speaking": "Good idea or stupid idea? · Too much, not enough? (where you live)",
+     "Games & songs": "Sentence auction · Twenty questions"
     },
-    "file": "B1_Green_Course_6B-10B/B1_9B-1_Digital_detox.pptx",
+    "file": "B1_Green_Course_6B-10B/B1_9B_Digital_detox.pptx",
     "hw": "B1_Green_Course_6B-10B/B1_9B-1_Homework_sheet.pdf",
     "easy": "B1_Green_Course_6B-10B/B1_9B-1_Homework_sheet_easier.pdf",
     "key": "B1_Green_Course_6B-10B/B1_9B-1_Teacher_answer_key.pdf",
-    "pcm": "B1_Green_Course_6B-10B/B1_9B_Photocopiables.pdf"
-   },
-   {
-    "id": "9B-2",
-    "unit": 9,
-    "title": "Digital detox",
-    "focus": "quantifiers • ough and augh",
-    "pages": "SB pp.92–93",
-    "slides": 15,
-    "skills": {
-     "Grammar": "Quantifiers, un- prefix",
-     "Reading": "11 ways to tidy up your digital life",
-     "Speaking": "How organized is your digital life?"
-    },
-    "file": "B1_Green_Course_6B-10B/B1_9B-2_Digital_detox.pptx",
-    "hw": "B1_Green_Course_6B-10B/B1_9B-2_Homework_sheet.pdf",
-    "easy": "B1_Green_Course_6B-10B/B1_9B-2_Homework_sheet_easier.pdf",
-    "key": "B1_Green_Course_6B-10B/B1_9B-2_Teacher_answer_key.pdf",
     "pcm": "B1_Green_Course_6B-10B/B1_9B_Photocopiables.pdf"
    },
    {

@@ -63,7 +63,7 @@ window.llsFold = function (box) {
     return B.order.filter(function (k, i) {
       if (!B.banks[k] || !seen[k]) return false;
       var last = (B.last || {})[k] || (/^\d/.test(k) ? k + "-2" : k);
-      return parts[last] || maxIdx > i;
+      return parts[last] || parts[k] || maxIdx > i; // 1 Dec: a whole-lesson deck (e.g. 9B, 8A) logged on its own counts
     });
   }
   window.llsFinishedBanks = finished;
