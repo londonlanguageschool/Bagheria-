@@ -391,6 +391,7 @@ window.LLS_PLANS = {
   "A2_Blue_Part1_Units1-6/A2_3B_Put_it_in_your_calendar.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_3B_Put_it_in_your_calendar.pptx?v=202611050743",
   "A2_Blue_Part1_Units1-6/A2_3B_Can_we_meet.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_3B_Can_we_meet.pptx?v=202611101055",
   "A2_Blue_Part1_Units1-6/A2_4A_Who_does_what_housework.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_4A_Who_does_what.pptx?v=202611241230",
+  "A2_Blue_Part1_Units1-6/A2_4B_How_we_shop.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_4B_How_we_shop.pptx?v=202612011600",
   "A2_Blue_Part1_Units1-6/A2_4A_Photocopiables.pdf": "https://drive.google.com/file/d/11XVEZMvDQXbbOCZKX_n0OaTp0slZ325O/view",
   "A2_Blue_Part1_Units1-6/A2_3C_Word_games_relative_clauses.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_3C_Word_games.pptx?v=202611120933",
   "A2_Blue_Part1_Units1-6/A2_2C_One_dark_October_evening.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_2C_One_dark_October_evening.pptx?v=20261022e",
@@ -789,9 +790,9 @@ window.LLS_PLANS = {
    {
     "id": "4A",
     "unit": 4,
-    "title": "Who does what?",
+    "title": "Have you finished yet?",
     "focus": "Present perfect + yet, just, already",
-    "pages": "SB pp.30–31",
+    "pages": "SB pp.32–33",
     "slides": 19,
     "homework": "Workbook 4A p.244: 1a, 1b, 1c, 2a · p.245: 2b, 2c, 2e",
     "file": "A2_Blue_Part1_Units1-6/A2_4A_Who_does_what_housework.pptx",
@@ -807,24 +808,27 @@ window.LLS_PLANS = {
    {
     "id": "4B",
     "unit": 4,
-    "title": "In your basket",
-    "focus": "Present perfect or past simple? • shopping",
-    "pages": "SB pp.32–33",
-    "slides": 12,
-    "file": "A2_Blue_Part1_Units1-6/A2_4B_In_your_basket_shopping.pptx",
+    "title": "How we shop",
+    "focus": "Present perfect or past simple? (1) • shopping • c and ch",
+    "pages": "SB pp.34–35",
+    "slides": 16,
+    "homework": "Writing Bank 4 p.119: an opinion essay about shopping online · Workbook 4B · Vocabulary Bank Shopping p.163",
+    "file": "A2_Blue_Part1_Units1-6/A2_4B_How_we_shop.pptx",
     "skills": {
-     "Grammar": "Present perfect or past simple?",
-     "Vocabulary": "shopping",
-     "Reading": "The ice cream sellers",
-     "Speaking": "Global chain stores"
+     "Grammar": "Present perfect or past simple? Have you ever…? When did you…?",
+     "Vocabulary": "shopping · chain stores",
+     "Pronunciation": "c and ch",
+     "Listening": "Grace, Emilia and Leo (4.14–4.15)",
+     "Reading": "Don't send it back",
+     "Speaking": "Find somebody who… · Free returns: a bad thing?"
     }
    },
    {
     "id": "4C",
     "unit": 4,
-    "title": "#greatweekend",
+    "title": "Weekendvy",
     "focus": "something, anything, nothing • -ed / -ing adjectives",
-    "pages": "SB pp.34–35",
+    "pages": "SB pp.36–37",
     "slides": 9,
     "file": "A2_Blue_Part1_Units1-6/A2_4C_greatweekend.pptx",
     "skills": {
