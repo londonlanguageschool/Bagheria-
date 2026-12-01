@@ -603,6 +603,7 @@
   </script>
   <div id="llsClosedDays" hidden></div>
   <script src="closed-days.js?v=20261027b"></script>
+  <div id="llsCare" hidden></div>
   <main class="wrap" id="main">
     <div class="empty">Loading your homework… · Caricamento…</div>
   </main>
@@ -1116,6 +1117,7 @@
         const cls = data.classes.map((c) => c["Class Name"]).join(", ");
         document.getElementById("subtitle").textContent = [cls, `Level ${Math.floor(stars / 10) + 1}`, `⭐ ${stars}`].filter(Boolean).join(" · ");
         try { window.llsDrawWord && window.llsDrawWord(); } catch (_) {} // 23 Nov: word of the day (all students)
+        try { drawCare(); } catch (_) {} // 1 Dec: friendly "we've missed you" card when attendance drops under 80%
         try { window.llsDrawBanks && window.llsDrawBanks(data.classes, data.lessons); } catch (_) {} // 24 Nov: flashcard word banks (finished lessons only)
         try { window.llsDrawJoke && window.llsDrawJoke(data.classes.map((c) => c["Class Name"])); } catch (_) {} // 20 Nov: joke of the week (not young learners)
       }
@@ -1135,6 +1137,37 @@
       // 24 Nov (owner): on the Practice tab the word-bank flashcards come FIRST (open), elsewhere they stay below.
       try { const wb = document.getElementById("llsBanks"), mainEl = document.getElementById("main");
         if (wb && mainEl) { if (tab === "practice" && !quiz && !chat) { mainEl.parentNode.insertBefore(wb, mainEl); const d = wb.querySelector("details"); if (d) d.open = true; } else if (wb.previousElementSibling !== mainEl) mainEl.parentNode.insertBefore(wb, mainEl.nextSibling); } } catch (_) {}
+    }
+
+    /* 1 Dec (owner): when a student's attendance drops under 80% (last 8 weeks, at least 5 marked lessons),
+       a friendly, non-accusing card: we've missed you, is everything OK, regular study helps you progress, we can help.
+       Excused absences don't count. The student can hide it for a week. */
+    function drawCare() {
+      const box = document.getElementById("llsCare");
+      if (!box) return;
+      const hide = () => { box.hidden = true; box.innerHTML = ""; };
+      const since = new Date(Date.now() - 56 * 864e5).toISOString().slice(0, 10);
+      const today = new Date().toISOString().slice(0, 10);
+      const recent = (data.attendance || []).filter((a) => { const d = isoDay(a.lessonDate) || ""; return d >= since && d <= today; });
+      const here = recent.filter((a) => a.status === "Present" || a.status === "Late").length;
+      const away = recent.filter((a) => a.status === "Absent").length;
+      if (here + away < 5 || here / (here + away) >= 0.8) return hide();
+      try { const until = localStorage.getItem("llsCareHideUntil"); if (until && until > today) return hide(); } catch (_) {}
+      const name = (data.student && data.student.firstName) || "";
+      const msg = encodeURIComponent(`Hi, it's ${name || "a student"} from London Language School.`);
+      box.hidden = false;
+      box.innerHTML = `<div style="max-width:760px;margin:12px auto 0;padding:0 14px;"><div style="background:#FFF6CC;border:2px solid #E0B400;border-radius:16px;padding:14px 16px;">
+        <div style="font-weight:800;font-size:18px;margin-bottom:4px;">💛 We've missed you${name ? ", " + esc(name) : ""}! · Ci sei mancato/a!</div>
+        <p style="margin:6px 0;">You've missed a few lessons lately. Is everything OK? Coming to class regularly is the best way to make progress, and we're here to help. If something makes it hard to come (the timetable, school or work, anything else), just tell us and we'll find a solution together.</p>
+        <p style="margin:6px 0;color:#555;">Ultimamente hai perso qualche lezione. Va tutto bene? Venire a lezione con regolarità è il modo migliore per fare progressi, e noi siamo qui per aiutarti. Se c'è qualcosa che ti rende difficile venire (l'orario, la scuola o il lavoro, altro), diccelo e troveremo insieme una soluzione.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;">
+          <a href="https://wa.me/393791533754?text=${msg}" target="_blank" rel="noopener" style="background:#1E8A4C;color:#fff;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:999px;">💬 Talk to us · Scrivici</a>
+          <button type="button" id="llsCareOk" style="background:#fff;border:1px solid #ccc;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer;">👍 All good, thanks · Tutto ok</button>
+        </div></div></div>`;
+      document.getElementById("llsCareOk").addEventListener("click", () => {
+        try { localStorage.setItem("llsCareHideUntil", new Date(Date.now() + 7 * 864e5).toISOString().slice(0, 10)); } catch (_) {}
+        hide();
+      });
     }
 
     function setTab(next) {
