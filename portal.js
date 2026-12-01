@@ -11654,7 +11654,11 @@ function llsPickedPlan_() {
 }
 function llsDeckHw_(cls, p) {
   const all = window.LLS_DECK_HW || {};
-  return (cls && p && all[cls.book] && all[cls.book][p.id]) || [];
+  const fromSlides = (cls && p && all[cls.book] && all[cls.book][p.id]) || [];
+  if (fromSlides.length) return fromSlides;
+  // 1 Dec (owner): newer decks are not in deck-homework.js – use the homework written on the lesson itself.
+  const own = p && String(p.homework || "").trim();
+  return own ? [own.replace(/^[A-Z0-9-]+ homework:\s*/i, "")] : [];
 }
 function llsRenderHwSheetHint_() {
   const box = byId("lessonHwSheetHint");
