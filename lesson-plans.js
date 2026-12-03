@@ -394,6 +394,7 @@ window.LLS_PLANS = {
   "A2_Blue_Part1_Units1-6/A2_3B_Can_we_meet.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_3B_Can_we_meet.pptx?v=202611101055",
   "A2_Blue_Part1_Units1-6/A2_4A_Who_does_what_housework.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_4A_Who_does_what.pptx?v=202611241230",
   "A2_Blue_Part1_Units1-6/A2_4B_How_we_shop.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_4B_How_we_shop.pptx?v=202612011455",
+  "A2_Blue_Part1_Units1-6/A2_4C_greatweekend.pptx": "https://drive.google.com/file/d/1LsUIq4Tq-RYPQH4f_-BdBKbSIIp6NkbC/view",
   "A2_Blue_Part1_Units1-6/A2_4A_Photocopiables.pdf": "https://drive.google.com/file/d/11XVEZMvDQXbbOCZKX_n0OaTp0slZ325O/view",
   "A2_Blue_Part1_Units1-6/A2_3C_Word_games_relative_clauses.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_3C_Word_games.pptx?v=202611120933",
   "A2_Blue_Part1_Units1-6/A2_2C_One_dark_October_evening.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/A2/A2_2C_One_dark_October_evening.pptx?v=20261022e",
@@ -829,15 +830,18 @@ window.LLS_PLANS = {
     "id": "4C",
     "unit": 4,
     "title": "Weekendvy",
-    "focus": "something, anything, nothing • -ed / -ing adjectives",
+    "focus": "Two truths and a lie • 'weekendvy' article • -ed / -ing adjectives • something, anything, nothing • video: Who invented the weekend? • four-day week debate",
     "pages": "SB pp.36–37 · WB pp.248–249",
-    "slides": 9,
+    "slides": 19,
+    "homework": "Workbook 4C pp.248–249 · Grammar Bank 4C p.140",
     "file": "A2_Blue_Part1_Units1-6/A2_4C_greatweekend.pptx",
     "skills": {
      "Grammar": "something, anything, nothing, -ed / -ing adjectives",
-     "Reading": "A boring weekend?",
-     "Listening": "The history of the weekend",
-     "Games & songs": "One answer is a lie!"
+     "Reading": "Do you suffer from 'weekendvy'?",
+     "Listening": "Video: Who invented the weekend? · The history of the weekend",
+     "Pronunciation": "/e/, /əʊ/ and /ʌ/",
+     "Speaking": "Did you have a good weekend? · four-day week",
+     "Games & songs": "Two truths and a lie · How do you feel?"
     }
    },
    {
