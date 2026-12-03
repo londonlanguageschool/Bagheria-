@@ -1,6 +1,14 @@
 /* 23 Nov 2026 (owner): "Word of the day" card in the student app – all students. Add each new word at the TOP with its
    date (YYYY-MM-DD). The app shows the newest word whose date is today or earlier. */
 window.LLS_WORDS = [
+  { date: "2026-12-03", word: "flummoxed", say: "/ˈflʌməkst/ · FLUM-uhkst", it: "confuso, disorientato, perplesso",
+    senses: [
+      { pos: "adjective (informal)", def: "completely confused or puzzled",
+        ex: ["I was completely <b>flummoxed</b> by the instructions.", "The difficult question left her <b>flummoxed</b>."] }
+    ],
+    tip: "Use <b>flummoxed by</b> something. It is stronger than confused.",
+    q: "If you are flummoxed, how do you feel?", opts: ["Very excited", "Completely confused", "Very tired"], ok: 1,
+    why: "<b>Flummoxed</b> means completely confused or puzzled." },
   { date: "2026-11-23", word: "upset", say: "/ʌpˈset/ · ap-SET", it: "turbato, dispiaciuto, sconvolto",
     senses: [
       { pos: "adjective", def: "unhappy, worried or angry because something bad has happened",
