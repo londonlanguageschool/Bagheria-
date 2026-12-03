@@ -13364,8 +13364,10 @@ function llsHwPickRender_(code, title, opts, preTick, locked) {
   const plan = code ? llsPickedPlan_() : null;
   const wbPages = [];
   { const src = `${(plan && plan.pages) || ""} ${opts.map((o) => o.t + " " + (o.x || "")).join(" ")}`;
-    const m = src.match(/\bWB\s*pp?\.\s?(\d{1,3})(?:\s?[–-]\s?(\d{1,3}))?/i) || src.match(/Workbook[^.\n]*?\bpp?\.\s?(\d{1,3})(?:\s?[–-]\s?(\d{1,3}))?/i);
+    const m = src.match(/\bWB\s*pp?\.\s?(\d{1,3})(?:\s?[–-]\s?(\d{1,3}))?/i) || src.match(/Workbook[^.\n·]*?\bpp?\.\s?(\d{1,3})(?:\s?[–-]\s?(\d{1,3}))?/i);
     if (m) { const a = +m[1], b = m[2] ? +m[2] : a; for (let n = a; n <= b && n - a < 4; n++) wbPages.push(n); }
+    // 3 Dec (owner: "can't see the WB pages" on blue 4B): the Workbook match must not run past a "·" into another
+    // book section (it picked "Vocabulary Bank p.163" as a Workbook page).
     // 12 Nov (owner): a lesson that names one page often goes on to the next – show that page too, the teacher decides.
     if (wbPages.length === 1) wbPages.push(wbPages[0] + 1); }
   if (wbPages.length) { const keep = []; opts.forEach((o, i) => { if (!/workbook|\bWB\b/i.test(o.t)) keep.push(o); }); opts = keep; preTick = []; }

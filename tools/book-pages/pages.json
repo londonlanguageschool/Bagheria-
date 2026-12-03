@@ -152,7 +152,29 @@
   "BLUE5-p250": "1039337d368e007a4b8f.bin",
   "BLUE5-p251": "a0d4c2c4e61e2123c374.bin",
   "BLUE5-p252": "cd30f0cd1f3ffa48ac6f.bin",
-  "BLUE5-p253": "7a30d8f07a8fc8cf6833.bin"
+  "BLUE5-p253": "7a30d8f07a8fc8cf6833.bin",
+  "BLUE5-p254": "f2a25f0a6a4ec8c8a2be.bin",
+  "BLUE5-p255": "d784acebbb705532c8d8.bin",
+  "BLUE5-p256": "2912a73bfa8dea9a3e3e.bin",
+  "BLUE5-p257": "0cd27b12004a434af9ca.bin",
+  "BLUE5-p258": "19d17b3df4dd021db906.bin",
+  "BLUE5-p259": "f8865736b9f4ca58c6cb.bin",
+  "BLUE5-p260": "2aa26dc93f8fa8a936eb.bin",
+  "BLUE5-p261": "2cbfa95faa7ddfbb0d20.bin",
+  "EF-B2-p56": "140af92642a601828534.bin",
+  "EF-B2-p57": "268bb026a5fcae51641c.bin",
+  "EF-B2-p58": "23db97a6977cbf1def84.bin",
+  "EF-B2-p59": "16a565f935bd7e509db5.bin",
+  "EF-B2-p60": "7d06e2ee83c3014ecae8.bin",
+  "EF-B2-p61": "71ece61141255d3c8403.bin",
+  "EF-B2-p62": "e3fe5dc9e00f5a70f2eb.bin",
+  "EF-B2-p63": "49eda1a2774d99877367.bin",
+  "EF-B2-p64": "254d965784818be838cf.bin",
+  "EF-B2-p65": "ca1f3e4a712db577223b.bin",
+  "EF-B2-p66": "9a31c103324ea820c8a3.bin",
+  "EF-B2-p67": "efad4fa04c50a08e9e04.bin",
+  "EF-B2-p68": "49d65fa28d35deb316e9.bin",
+  "EF-B2-p69": "7e1804523fcdc7fb535a.bin"
  },
  "classes": {
   "CLS0008": "PREP4",
@@ -164,7 +186,8 @@
   "CLS0010": "EF-B1",
   "CLS0017": "EF-B1",
   "CLS0013": "BLUE5",
-  "CLS0009": "PREP4"
+  "CLS0009": "PREP4",
+  "CLS0012": "EF-B2"
  },
  "explicit": {
   "HWK0022": [
@@ -188,7 +211,7 @@
    9
   ]
  },
- "note": "16 Nov 2026: re-made after the 12 Nov key loss. KEY = Classes!T2 (Book Key) in the school sheet – the only place it lives. Master copies of the owner's pages: Google Drive folder 'LLS Workbook pages (private – staff only)'. Books so far: EF Elementary red WB pp.4–31, EF Intermediate green WB pp.54–72. Other books: add when re-sent.",
+ "note": "16 Nov 2026: re-made after the 12 Nov key loss. KEY = Classes!T2 (Book Key) in the school sheet – the only place it lives. Master copies of the owner's pages: Google Drive folder 'LLS Workbook pages (private – staff only)'. Books so far: EF Elementary red WB pp.4–31, EF Intermediate green WB pp.54–72. Other books: add when re-sent. 3 Dec 2026: blue (BLUE5) WB pp.254–261 (5B, 5C, PE3, Can you remember 1–5, 6A) added from the owner's screenshots. 3 Dec 2026: orange B2 (EF-B2) WB pp.56–69 (8A end – 10A) added from the owner's screenshots.",
  "units": {
   "EF-B1": {
    "6A": [
@@ -324,13 +347,33 @@
     248,
     249
    ],
-   "ES2": [
-    250,
-    251
-   ],
    "5A": [
     252,
     253
+   ],
+   "5B": [
+    254,
+    255
+   ],
+   "5C": [
+    256,
+    257
+   ],
+   "PE3": [
+    258,
+    258
+   ],
+   "CYR1-5": [
+    259,
+    259
+   ],
+   "6A": [
+    260,
+    261
+   ],
+   "ES3-4": [
+    250,
+    251
    ]
   },
   "PREP4": {
@@ -445,6 +488,36 @@
    "14B": [
     58,
     59
+   ]
+  },
+  "EF-B2": {
+   "8A": [
+    56,
+    56
+   ],
+   "8B": [
+    57,
+    59
+   ],
+   "9A": [
+    60,
+    62
+   ],
+   "9B": [
+    63,
+    65
+   ],
+   "CE8-9": [
+    66,
+    66
+   ],
+   "CYR1-9": [
+    67,
+    67
+   ],
+   "10A": [
+    68,
+    69
    ]
   }
  }

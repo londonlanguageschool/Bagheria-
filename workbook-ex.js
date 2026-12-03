@@ -3,6 +3,44 @@
    Format: book → page → [ [code, what it is], … ]. (audio) = needs the Workbook audio.
    Books not listed here fall back to buttons 1–8. */
 window.LLS_WB_EX = {
+  /* 3 Dec 2026: blue English File Pre-intermediate (A2/B1 Adults) WB pp.244–261, read from the owner's screenshots. Pages 220–243 not listed yet (buttons 1–8). */
+  "EF-A2B1": {
+    244: [["1a", "Vocab: housework – complete the phrases (pictures)"], ["1b", "Vocab: complete the phrases with a verb from the list"], ["1c", "Vocab: do or make?"], ["2a", "Grammar: present perfect conversations"]],
+    245: [["1b", "Grammar: rewrite with already or yet"], ["2c", "Grammar: just + present perfect (pictures)"], ["2d", "Grammar: flatmates' conversation"], ["2e", "Grammar: true sentences about you"], ["3a", "Pron: y and j – listen and write (audio)"], ["3b", "Pron: listen and repeat (audio)"]],
+    246: [["1a", "Vocab: shopping – words from the list"], ["1b", "Vocab: complete the mini-dialogues"], ["1c", "Vocab: 'Shopping in a shop or store' – one word in each gap"], ["1d", "Vocab: online shopping instructions"]],
+    247: [["2a", "Pron: c and ch – circle the different sound"], ["2b", "Pron: listen and check (audio)"], ["3a", "Grammar: present perfect sentences and questions"], ["3b", "Grammar: present perfect or past simple conversations"], ["3c", "Grammar: sentences from the chart"], ["3d", "Grammar: write the questions"], ["3e", "Grammar: answer about you"]],
+    248: [["1a", "Vocab: circle the -ed / -ing adjective (text)"], ["1b", "Vocab: complete the -ed / -ing adjectives"], ["2a", "Grammar: something, anything… from the list"]],
+    249: [["2b", "Grammar: true or false? (picture)"], ["2c", "Grammar: a word from each list"], ["2d", "Grammar: answer about you"], ["3a", "Pron: /e/, /əʊ/, /ʌ/ – write the words in the chart"], ["3b", "Pron: listen and check (audio)"]],
+    250: [["a", "Exam skills 3 Reading: read 'The success of Wordle'"], ["b", "Underline the key words in sentence 1"], ["c", "Compare sentence 1 with the text"], ["d", "Decide if 2–7 are true or false"], ["e", "Check your answers"]],
+    251: [["a", "Exam skills 4 Listening: read the task, predict"], ["b", "Listen and match people to presents (audio)"], ["c", "Listen again and check (audio)"]],
+    252: [["1a", "Vocab: circle the way of saying the numbers"], ["1b", "Vocab: numbers in two ways"], ["2a", "Grammar: circle the comparative adjective or adverb"], ["2b", "Grammar: comparative adjective or adverb"]],
+    253: [["2c", "Grammar: rewrite with as…as"], ["2d", "Grammar: chart – life today and five years ago"], ["3a", "Pron: circle the /ə/ sounds"], ["3b", "Pron: listen and check (audio)"], ["3c", "Pron: /ə/ in sentences"], ["3d", "Pron: listen and check (audio)"]],
+    254: [["1a", "Vocab: town or city – complete the email (map)"], ["1b", "Vocab: opposite adjectives"], ["1c", "Vocab: buildings – complete the words (photos)"]],
+    255: [["1d", "Vocab: holiday photos – missing words"], ["2a", "Grammar: superlatives – conversations"], ["2b", "Grammar: superlative + ever sentences"], ["2c", "Grammar: superlative + ever questions"], ["2d", "Grammar: answer about you"], ["3a", "Pron: sentence stress – listen and write (audio)"], ["3b", "Pron: listen and repeat (audio)"]],
+    256: [["1a", "Vocab: health and the body – missing vowels"], ["1b", "Vocab: 'Fascinating facts' – words from a"]],
+    257: [["2a", "Grammar: a few, a little, much, many, a lot of"], ["2b", "Grammar: match – too / (not) enough"], ["2c", "Grammar: rewrite with the words in brackets"], ["3a", "Pron: tick the /ʌ/ word"], ["3b", "Pron: listen and check (audio)"], ["3c", "Pron: circle the two /ʌ/ letters"], ["3d", "Pron: listen and check (audio)"]],
+    258: [["1a", "PE3: order the conversation in a shoe shop"], ["1b", "PE3: complete the conversation"], ["2a", "Social English: phrases from the list"], ["2b", "Social English: answer with a sentence from a"]],
+    259: [["1", "Can you remember 1–5: grammar – word from the list"], ["2", "Vocab: circle the different word"], ["3", "Pron: circle the different sound"], ["4", "Grammar & vocab: 'The book that changed my life' a, b or c"]],
+    260: [["1a", "Vocab: opposite verbs"], ["1b", "Vocab: opposite verb in the correct form"], ["2a", "Grammar: will / won't predictions"], ["2b", "Grammar: will / won't with a verb from the list"]],
+    261: [["2c", "Grammar: predictions from the photo"], ["2d", "Grammar: your own predictions"], ["3a", "Pron: 'll / won't – listen and write (audio)"], ["3b", "Pron: listen and repeat (audio)"], ["3c", "Pron: listen and circle (audio)"], ["3d", "Pron: listen and repeat (audio)"]]
+  },
+  /* 3 Dec 2026: ORANGE English File B2 (B2 Teens Exam, B2 Adults, B2.1 Teens) WB pp.56–69, read from the owner's screenshots. */
+  "EF-B2": {
+    56: [["3a", "Pron: the letter u – circle the different sound"], ["3b", "Pron: listen and check (audio)"], ["4a", "Grammar: passive – motorbike text (active or passive)"]],
+    57: [["4b", "Grammar: have something done"], ["4c", "Grammar: it is said that… / he is thought to…"], ["4d", "Writing: a crime anecdote (passive + causative)"], ["8B 1a", "Grammar: reporting verbs – circle the correct form"], ["8B 1b", "Grammar: reporting verbs from the list"], ["8B 1c", "Grammar: six things people said to you today"]],
+    58: [["2a", "Pron: word stress in reporting verbs (chart)"], ["2b", "Pron: listen and check (audio)"], ["2c", "Pron: listen and complete (audio)"], ["2d", "Pron: listen and repeat (audio)"], ["3a", "Vocab: the media – headline verbs"]],
+    59: [["3b", "Vocab: media jobs"], ["3c", "Vocab: biased, objective… complete the sentences"], ["4", "Vocab from reading: trusted / dramatic / not true chart"]],
+    60: [["1a", "Grammar: contrast and purpose – circle the word"], ["1b", "Grammar: rewrite with the bold word"]],
+    61: [["2a", "Vocab: advertising and business – word from the list"], ["2b", "Vocab: definitions – missing letters"], ["2c", "Vocab: Anne's company – verbs and phrases"], ["2d", "Vocab: make or do"]],
+    62: [["2e", "Vocab: business expressions – match 1–8 to a–h"], ["2f", "Vocab: answer about you"], ["3a", "Pron: changing stress – nouns and verbs"], ["3b", "Pron: listen and check (audio)"]],
+    63: [["9B 1a", "Grammar: uncountable and plural nouns – circle"], ["9B 1b", "Grammar: is or are"], ["9B 1c", "Grammar: sentences true for you"]],
+    64: [["2a", "Vocab: prefixes from the list"], ["2b", "Vocab: -able, -ful, -less, -proof"], ["2c", "Vocab: noun form of the word in brackets"]],
+    65: [["2d", "Vocab: noun form of the bold word"], ["3", "Vocab from reading: megacities"], ["4a", "Pron: stress with prefixes and suffixes (chart)"], ["4b", "Pron: listen and check (audio)"]],
+    66: [["1", "Colloquial English 8&9: looking at language"], ["2", "Vocab from the interview"], ["3", "The conversation – match 1–6 to a–f"], ["4", "Vocab from the conversation"]],
+    67: [["a", "Can you remember 1–9: rewrite in 2–5 words"], ["b", "'India set to break world records' – one word in each gap"]],
+    68: [["1a", "Vocab: science – circle a, b or c"], ["1b", "Pron: stress in word families"], ["1c", "Pron: listen and check (audio)"], ["1d", "Vocab: scientific research text"]],
+    69: [["2", "Vocab from listening: match the definitions"], ["3", "Vocab from reading: degrees of likelihood"], ["4a", "Grammar: all, every, both… right or wrong?"]]
+  },
   "EF-A1A2": {
     4: [["1a","Grammar: verb be chart"],["1b","Grammar: 'm, 's or 're"],["1c","Grammar: subject pronouns"],["2a","Pron: vowel sounds chart"],["2b","Pron: listen and check (audio)"],["2c","Pron: underline the stress"],["2d","Pron: listen and repeat (audio)"]],
     5: [["3a","Vocab: days of the week"],["3b","Vocab: continue the numbers"],["3c","Vocab: days and numbers"],["3d","Vocab: a, e, i, o, u"]],

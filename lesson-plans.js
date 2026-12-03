@@ -417,7 +417,7 @@ window.LLS_PLANS = {
   "CHEF": "Kitchen English for chefs – 10 lessons",
   "PREP": "Prepare (Cambridge) – B1 Preliminary for Schools (from 19 Oct 2026)",
   "PU-3": "Power Up 3 (Movers) – Starter + Units 1–3 + Review",
-  "EF-B2": "English File B2 (violet) – File 6 so far",
+  "EF-B2": "English File B2 (orange) – Files 6–8 so far",
   "EF-A1A2": "English File Elementary (red) – A1/A2"
  },
  "courses": {
@@ -635,7 +635,7 @@ window.LLS_PLANS = {
     "unit": 1,
     "title": "Are you? Do you?",
     "focus": "word order in questions • common verb phrases • the alphabet · do you /djə/",
-    "pages": "SB pp.6–7 topics",
+    "pages": "SB pp.6–7 topics · WB pp.220–221",
     "slides": 13,
     "file": "A2_Adults_Rebuilt/A2_1A_Are_you_Do_you.pptx",
     "hw": "A2_Adults_Rebuilt/A2_1A_Homework_sheet.pdf",
@@ -648,7 +648,7 @@ window.LLS_PLANS = {
     "unit": 1,
     "title": "The perfect date?",
     "focus": "present simple • describing people • final -s and -es",
-    "pages": "SB pp.8–9 · VB p.150",
+    "pages": "SB pp.8–9 · VB p.150 · WB pp.222–223",
     "slides": 14,
     "file": "A2_Adults_Rebuilt/A2_1B_The_perfect_date.pptx",
     "hw": "A2_Adults_Rebuilt/A2_1B_Homework_sheet.pdf",
@@ -661,7 +661,7 @@ window.LLS_PLANS = {
     "unit": 1,
     "title": "The Remake Project",
     "focus": "present continuous • clothes · wear / carry · prepositions of place • /ɜː/",
-    "pages": "SB pp.10–11 · VB p.151",
+    "pages": "SB pp.10–11 · VB p.151 · WB pp.224–225",
     "slides": 15,
     "file": "A2_Adults_Rebuilt/A2_1C_The_Remake_Project.pptx",
     "hw": "A2_Adults_Rebuilt/A2_1C_Homework_sheet.pdf",
@@ -675,7 +675,7 @@ window.LLS_PLANS = {
     "unit": 1,
     "title": "Hotel problems",
     "focus": "calling reception: problems • small talk • File 1",
-    "pages": "SB pp.12–13 functions",
+    "pages": "SB pp.12–13 functions · WB pp.226–227",
     "slides": 11,
     "file": "A2_Adults_Rebuilt/A2_PE1_Hotel_problems.pptx",
     "hw": "A2_Adults_Rebuilt/A2_PE1_Homework_sheet.pdf",
@@ -689,7 +689,7 @@ window.LLS_PLANS = {
     "unit": 2,
     "title": "OMG! Where's my passport?",
     "focus": "past simple: regular and irregular • holidays • -ed endings",
-    "pages": "SB pp.14–15 · VB p.152",
+    "pages": "SB pp.14–15 · VB p.152 · WB pp.228–229",
     "slides": 19,
     "file": "A2_Adults_Rebuilt/A2_2A_Wheres_my_passport.pptx",
     "skills": {
@@ -706,7 +706,7 @@ window.LLS_PLANS = {
     "unit": 2,
     "title": "That's me in the picture!",
     "focus": "Past continuous • at, in, on",
-    "pages": "SB pp.16–17",
+    "pages": "SB pp.16–17 · WB pp.230–231",
     "slides": 12,
     "file": "A2_Adults_Rebuilt/A2_2B_Thats_me_in_the_picture.pptx",
     "skills": {
@@ -721,7 +721,7 @@ window.LLS_PLANS = {
     "unit": 2,
     "title": "One dark October evening",
     "focus": "time sequencers and connectors • verb phrases • word stress • happy or sad ending",
-    "pages": "SB pp.18–19 · WB pp.16–17",
+    "pages": "SB pp.18–19 · WB pp.232–233",
     "slides": 16,
     "file": "A2_Blue_Part1_Units1-6/A2_2C_One_dark_October_evening.pptx",
     "skills": {
@@ -749,7 +749,7 @@ window.LLS_PLANS = {
     "unit": 3,
     "title": "TripAside",
     "focus": "be going to (plans and predictions) • airports • the letter g • TripAside article",
-    "pages": "SB pp.22–23 · WB pp.18–19",
+    "pages": "SB pp.22–23 · WB pp.236–237",
     "slides": 21,
     "file": "A2_Blue_Part1_Units1-6/A2_3A_TripAside_going_to.pptx",
     "skills": {
@@ -794,7 +794,7 @@ window.LLS_PLANS = {
     "unit": 4,
     "title": "Have you finished yet?",
     "focus": "Present perfect + yet, just, already",
-    "pages": "SB pp.32–33",
+    "pages": "SB pp.32–33 · WB pp.244–245",
     "slides": 19,
     "homework": "Workbook 4A p.244: 1a, 1b, 1c, 2a · p.245: 2b, 2c, 2e",
     "file": "A2_Blue_Part1_Units1-6/A2_4A_Who_does_what_housework.pptx",
@@ -812,9 +812,9 @@ window.LLS_PLANS = {
     "unit": 4,
     "title": "How we shop",
     "focus": "Present perfect or past simple? (1) • shopping • c and ch",
-    "pages": "SB pp.34–35",
+    "pages": "SB pp.34–35 · WB pp.246–247",
     "slides": 16,
-    "homework": "Writing Bank 4 p.119: an opinion essay about shopping online · Workbook 4B · Vocabulary Bank Shopping p.163",
+    "homework": "Writing Bank 4 p.119: an opinion essay about shopping online · Workbook 4B pp.246–247 · Vocabulary Bank Shopping p.163",
     "file": "A2_Blue_Part1_Units1-6/A2_4B_How_we_shop.pptx",
     "skills": {
      "Grammar": "Present perfect or past simple? Have you ever…? When did you…?",
@@ -830,7 +830,7 @@ window.LLS_PLANS = {
     "unit": 4,
     "title": "Weekendvy",
     "focus": "something, anything, nothing • -ed / -ing adjectives",
-    "pages": "SB pp.36–37",
+    "pages": "SB pp.36–37 · WB pp.248–249",
     "slides": 9,
     "file": "A2_Blue_Part1_Units1-6/A2_4C_greatweekend.pptx",
     "skills": {
@@ -859,7 +859,7 @@ window.LLS_PLANS = {
     "unit": 5,
     "title": "I want it NOW!",
     "focus": "Comparatives, as…as • numbers",
-    "pages": "SB pp.38–39",
+    "pages": "SB pp.38–39 · WB pp.252–253",
     "slides": 13,
     "file": "A2_Blue_Part1_Units1-6/A2_5A_I_want_it_NOW.pptx",
     "skills": {
@@ -876,7 +876,7 @@ window.LLS_PLANS = {
     "unit": 5,
     "title": "Twelve lost wallets",
     "focus": "Superlatives (+ ever + present perfect)",
-    "pages": "SB pp.40–41",
+    "pages": "SB pp.40–41 · WB pp.254–255",
     "slides": 10,
     "file": "A2_Blue_Part1_Units1-6/A2_5B_Twelve_lost_wallets.pptx",
     "skills": {
@@ -890,7 +890,7 @@ window.LLS_PLANS = {
     "unit": 5,
     "title": "How much is enough?",
     "focus": "Quantifiers, too, (not) enough",
-    "pages": "SB pp.42–43",
+    "pages": "SB pp.42–43 · WB pp.256–257",
     "slides": 11,
     "file": "A2_Blue_Part1_Units1-6/A2_5C_How_much_is_enough.pptx",
     "skills": {
@@ -904,7 +904,7 @@ window.LLS_PLANS = {
     "unit": 6,
     "title": "Think positive – or negative?",
     "focus": "will / won't (predictions) • opposite verbs",
-    "pages": "SB pp.46–47",
+    "pages": "SB pp.46–47 · WB pp.260–261",
     "slides": 10,
     "file": "A2_Blue_Part1_Units1-6/A2_6A_Think_positive.pptx",
     "skills": {
@@ -2728,7 +2728,7 @@ window.LLS_PLANS = {
     "unit": 8,
     "title": "Cutting crime",
     "focus": "crime and punishment • the letter u • the passive (all forms), have something done, it is said that… • identity theft",
-    "pages": "SB pp.76–79 · VB p.160 · GB p.146",
+    "pages": "SB pp.76–79 · VB p.160 · GB p.146 · WB p.56",
     "slides": 68,
     "homework": "Workbook 8A: vocabulary, grammar, pronunciation, reading · Vocabulary Bank p.160: test yourself · Grammar Bank 8A p.146: finish · Writing p.120 Expressing your opinion (online forum article)",
     "file": "B2_Violet_Course/B2_8A_Cutting_crime.pptx",
@@ -2742,7 +2742,7 @@ window.LLS_PLANS = {
      "Games & songs": "TPRS: the worst burglar in Sicily · Find someone who has… · Taboo"
     }
    },
-   {"id": "8B", "unit": 8, "title": "Fake news", "focus": "four news stories – one is fake • reporting verbs (persuade, deny, agree…) • word stress • the media • 8 tips on how to spot fake news • video: the speed of news", "pages": "SB pp.80–83 · GB p.147 · VB p.161", "slides": 24, "file": "B2_Violet_Course/B2_8B_Fake_news.pptx", "homework": "Workbook 8B · Grammar Bank 8B p.147 (exercises not done in class) · Vocabulary Bank p.161 Activation", "skills": {"Grammar": "reporting verbs: agree to, persuade sb to, deny -ing…", "Vocabulary": "the media: headline language, journalists, biased / objective…", "Pronunciation": "word stress in two-syllable verbs", "Listening": "Wine goes blue · Egyptian zoo (8.11)", "Reading": "8 tips on how to spot fake news", "Speaking": "Is it ever OK…? · Which story is fake?"}},
+   {"id": "8B", "unit": 8, "title": "Fake news", "focus": "four news stories – one is fake • reporting verbs (persuade, deny, agree…) • word stress • the media • 8 tips on how to spot fake news • video: the speed of news", "pages": "SB pp.80–83 · GB p.147 · VB p.161 · WB pp.57–59", "slides": 24, "file": "B2_Violet_Course/B2_8B_Fake_news.pptx", "homework": "Workbook 8B · Grammar Bank 8B p.147 (exercises not done in class) · Vocabulary Bank p.161 Activation", "skills": {"Grammar": "reporting verbs: agree to, persuade sb to, deny -ing…", "Vocabulary": "the media: headline language, journalists, biased / objective…", "Pronunciation": "word stress in two-syllable verbs", "Listening": "Wine goes blue · Egyptian zoo (8.11)", "Reading": "8 tips on how to spot fake news", "Speaking": "Is it ever OK…? · Which story is fake?"}},
    {"id": "R7-8", "unit": 8, "title": "Revise and Check 7 & 8", "focus": "Files 7–8 test · Solving crimes from the bedroom · street interviews", "pages": "SB pp.84–85"}
   ]
  },
