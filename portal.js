@@ -11870,7 +11870,9 @@ function llsRenderPlanPanel() {
   const feat = picked || next;
   // 15 Oct (owner): if the class stopped part-way, the teacher chooses: continue from that slide, or start the next lesson.
   const part = next && partial[next.id];
-  const after = part ? plans.find((p, i) => i > nextIdx && !taught[p.id]) : null;
+  // 4 Dec (owner: "10A isn't in the drop-down" – the class skipped PE5): always offer the lesson after the planned one,
+  // not only when the planned one was stopped part-way.
+  const after = next ? plans.find((p, i) => i > nextIdx && !taught[p.id]) : null;
   const sel = picked ? (next && picked.id === next.id && llsPlanPick !== "other" ? "plan" : after && picked.id === after.id && llsPlanPick === "after" ? "after" : "other") : type === "choice" ? "choice" : type === "special" ? "special" : llsPlanPick;
   const teachers = typeof llsOtherTeachers_ === "function" ? llsOtherTeachers_(true) : [];
   const form = llsPlanForm && next ? (llsPlanForm === "done" ? `
@@ -11914,7 +11916,7 @@ function llsRenderPlanPanel() {
       <select id="planTaughtSel" class="teach-sel${sel ? "" : " needs-pick"}" aria-label="Today's lesson">
         ${sel ? "" : `<option value="" selected>Choose…</option>`}
         ${next ? `<option value="plan"${sel === "plan" ? " selected" : ""}>${part ? `Continue ${escapeHtml(next.id)} · ${escapeHtml(next.title)} (from ${part.kind || "slide"} ${part.slide})` : `${escapeHtml(next.id)} · ${escapeHtml(next.title)} (planned)`}</option>` : ""}
-        ${after ? `<option value="after"${sel === "after" ? " selected" : ""}>Next lesson: ${escapeHtml(after.id)} · ${escapeHtml(after.title)}</option>` : ""}
+        ${after ? `<option value="after"${sel === "after" ? " selected" : ""}>${part ? "Next lesson" : "Skip " + escapeHtml(next.id) + " – teach the lesson after"}: ${escapeHtml(after.id)} · ${escapeHtml(after.title)}</option>` : ""}
         <option value="other"${sel === "other" ? " selected" : ""}>Another lesson from the book…</option>
         <option value="choice"${sel === "choice" ? " selected" : ""}>My own lesson (not from the book)</option>
         <option value="special"${sel === "special" ? " selected" : ""}>Special lesson (Halloween, Christmas…)</option>
