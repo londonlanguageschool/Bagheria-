@@ -2097,6 +2097,7 @@ window.LLS_PLANS = {
      "Reading": "The year our heroes died",
      "Games & songs": "What do you call…?"
     },
+    "homework": "Workbook 10A 1a–1d · Grammar Bank 10A a 7–12, c · Writing p.124 4c–d: a biography of someone you admire (3–5 paragraphs, use who / which / whose)",
     "file": "B1_Green_Course_6B-10B/B1_10A-1_Idols_and_icons.pptx",
     "hw": "B1_Green_Course_6B-10B/B1_10A-1_Homework_sheet.pdf",
     "easy": "B1_Green_Course_6B-10B/B1_10A-1_Homework_sheet_easier.pdf",
