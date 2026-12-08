@@ -9,6 +9,10 @@
   <link rel="stylesheet" href="portal.css?v=20261014a">
   <link rel="stylesheet" href="portal-theme.css?v=20261117a">
   <style>
+    .lesson-section-links { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+    .lesson-section-links button { min-height: 44px; }
+    #lessonWork:has(#lessonHwCheckPanel[hidden]) [data-lesson-jump="lessonHwCheckPanel"] { display: none; }
+    #lessonHwCheckPanel, #lessonRegisterSection, #lessonDetailsSection, #lessonSetHomeworkSection { scroll-margin-top: 8rem; }
     #lessonStartPanel { border-top: 4px solid #082d5c; }
     #lessonStartPanel .start-label { color: #082d5c; font-size: 1.4rem; font-weight: 800; letter-spacing: normal; text-transform: none; margin: 0 0 1rem; }
     .lesson-start-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; }
@@ -721,12 +725,18 @@
               </div>
               <div id="lessonStartOpen"></div>
               <div id="lessonStartChange"></div>
+              <nav class="lesson-section-links" aria-label="In this lesson">
+                <button type="button" class="button button-secondary" data-lesson-jump="lessonHwCheckPanel">Check homework</button>
+                <button type="button" class="button button-secondary" data-lesson-jump="lessonRegisterSection">Take register</button>
+                <button type="button" class="button button-secondary" data-lesson-jump="lessonDetailsSection">Record lesson</button>
+                <button type="button" class="button button-secondary" data-lesson-jump="lessonSetHomeworkSection">Set homework</button>
+              </nav>
             </div>
 
             <!-- 22 Oct (owner): one simple note – what needs marking / who still owes homework in this class -->
             <div class="hw-todo" id="lessonHwTodo" hidden></div>
 
-            <div class="panel lw-gate" id="lessonHwCheckPanel" hidden>
+            <div class="panel lw-gate" id="lessonHwCheckPanel" tabindex="-1" aria-label="Check homework" hidden>
               <p class="section-label step-label" style="margin-top:0;"><span class="step-n s6" data-step>1</span> Homework <span class="muted step-sub" id="lessonHwCheckWhen"></span></p>
               <div id="lessonHwCheck"></div>
               <div id="lessonHwList"></div>
@@ -737,7 +747,7 @@
               <div id="lessonHwOlder"></div>
             </div>
 
-            <div class="panel lw-gate">
+            <div class="panel lw-gate" id="lessonRegisterSection" tabindex="-1" aria-label="Take register">
               <div class="lesson-sec-head">
                 <p class="section-label step-label" style="margin:0;"><span class="step-n s4" data-step data-step-reg>2</span> Register <span id="lessonRegCount" class="muted step-sub"></span></p>
                 <button class="row-action" id="lessonAllHere" type="button">Everyone here</button>
@@ -751,7 +761,7 @@
               <div id="lessonTrialForm" class="trial-form" hidden></div>
             </div>
 
-            <div class="panel lw-gate">
+            <div class="panel lw-gate" id="lessonDetailsSection" tabindex="-1" aria-label="Record lesson">
               <p class="section-label step-label" style="margin-top:0;"><span class="step-n s5" data-step data-step-teach>3</span> <span id="lessonTeachQ">At the end: what did you do today?</span></p>
               <div class="plan-panel" id="lessonPlanPanel" hidden></div>
               <div class="lesson-type" id="lessonTypeBar" role="radiogroup" aria-label="What kind of lesson?">
@@ -850,7 +860,7 @@
                 <p class="end-h">Quiz / test results</p>
                 <div id="lessonTestsSlot"></div>
               </div>
-              <div class="end-sub">
+              <div class="end-sub" id="lessonSetHomeworkSection" tabindex="-1" aria-label="Set homework">
               <p class="end-h"><span data-step-hw hidden></span>New homework for next time</p>
               <div id="lessonHwSetNow" class="hwnow-box" hidden></div>
               <!-- 27 Oct 2026 (owner): "Set homework? Yes / No", then tick what to set. -->
@@ -2471,5 +2481,15 @@
   <script src="activities-kits.js?v=20261117a"></script>
   <script src="report.js?v=20261014a"></script>
   <script src="portal-i18n.js?v=20261014a"></script>
+<script>
+  document.getElementById("lessonStartPanel").addEventListener("click", (event) => {
+    const control = event.target.closest("[data-lesson-jump]");
+    if (!control) return;
+    const section = document.getElementById(control.dataset.lessonJump);
+    if (!section || !section.getClientRects().length) return;
+    section.focus({ preventScroll: true });
+    section.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  });
+</script>
 </body>
 </html>
