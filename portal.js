@@ -11825,6 +11825,8 @@ function llsRenderPlanPanel() {
   if (!plans.length) {
     box.innerHTML = "";
     if (startBox) startBox.textContent = "Choose the lesson type in Lesson details below.";
+    byId("lessonStartOpen")?.replaceChildren();
+    byId("lessonStartChange")?.replaceChildren();
     byId("lessonTypeBar") && (byId("lessonTypeBar").hidden = false);
     byId("lessonProgressField") && (byId("lessonProgressField").hidden = false);
     byId("lessonUnitPageField") && (byId("lessonUnitPageField").hidden = llsLessonType_() !== "book");
