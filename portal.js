@@ -9424,9 +9424,13 @@ async function llsChangeLessonUnit(step) {
 }
 
 const LLS_NOBODY_CAME = "No lesson: all students absent.";
+function llsStoppedNumber_() {
+  const number = Number(value("lessonStopSlide"));
+  return Number.isInteger(number) && number >= 1 && number <= 400 ? number : 0;
+}
 function llsStopLine_() {
   if (value("lessonProgress") !== "stop") return "";
-  const n = Number(value("lessonStopSlide"));
+  const n = llsStoppedNumber_();
   // 19 Oct (owner): page numbers too – not all courses have slides yet.
   return n > 0 ? `⏸ Stopped at ${value("lessonStopKind") === "page" ? "page" : "slide"} ${n}` : "";
 }
@@ -9478,8 +9482,9 @@ async function llsSaveLesson() {
   const pagesDone = String((llsHasPlans_() ? llsLesson.pagesDone : (byId("lessonUnitPageField")?.hidden ? "" : value("lessonPagesDone"))) || "").trim();
   const doneText = [...llsSkillLines(llsSkillState), choiceOn ? LLS_CHOICE_MARK + choiceTitle : "", pagesDone ? LLS_PAGES_MARK + pagesDone : "", value("lessonDone").trim()].filter(Boolean).join("\n") || (specialOn ? specialTitle + " lesson" : nobodyHere ? LLS_NOBODY_CAME : "");
   const needDone = false; // 11 Oct (Helen): the skills + topics already say what was done; no extra description required
-  if (value("lessonProgress") === "stop" && !(Number(value("lessonStopSlide")) > 0)) {
-    showToast("Write the slide number where you stopped (What did you teach? · Did you finish it?).", "error");
+  if (value("lessonProgress") === "stop" && !llsStoppedNumber_()) {
+    const kind = value("lessonStopKind") === "page" ? "book page" : "slide";
+    showToast(`Enter a whole ${kind} number from 1 to 400 (What did you teach? · Did you finish it?).`, "error");
     (byId("planStopSlide") || byId("lessonStopSlide"))?.focus();
     return;
   }
