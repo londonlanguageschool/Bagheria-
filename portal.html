@@ -8,6 +8,15 @@
   <title>LLS Portal | London Language School</title>
   <link rel="stylesheet" href="portal.css?v=20261014a">
   <link rel="stylesheet" href="portal-theme.css?v=20261117a">
+  <style>
+    #lessonStartPanel { border-top: 4px solid #082d5c; }
+    #lessonStartPanel .start-label { color: #082d5c; font-size: 1.4rem; font-weight: 800; letter-spacing: normal; text-transform: none; margin: 0 0 1rem; }
+    .lesson-start-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .75rem; }
+    .lesson-start-context { min-width: 0; padding: .8rem 1rem; border-radius: .75rem; background: #f1f6fd; }
+    .lesson-start-context h4 { margin: 0 0 .35rem; color: #082d5c; font-size: .95rem; }
+    #lessonStartPanel #lessonStartOpen { margin: .75rem 0; }
+    @media (max-width: 620px) { .lesson-start-grid { grid-template-columns: 1fr; } }
+  </style>
 </head>
 
 <body>
@@ -705,12 +714,13 @@
             <div class="panel lesson-step step-1" id="lessonHappen"></div>
             <!-- 15 Oct (owner): one card. Start here = where to start + last time, then 4 short steps. -->
             <div class="panel start-panel lw-gate" id="lessonStartPanel">
-              <p class="section-label start-label">Start here</p>
-              <!-- 16 Oct evening (owner's order): today's lesson → where last lesson finished → its slides → change? → open today's slides -->
-              <div id="lessonStart"></div>
-              <div class="start-last" id="lessonLast" hidden></div>
-              <div id="lessonStartChange"></div>
+              <h3 class="section-label start-label">Start lesson</h3>
+              <div class="lesson-start-grid">
+                <div class="lesson-start-context"><h4>Lesson plan</h4><div id="lessonStart"></div></div>
+                <div class="lesson-start-context"><h4>Last time</h4><div class="start-last" id="lessonLast" hidden></div></div>
+              </div>
               <div id="lessonStartOpen"></div>
+              <div id="lessonStartChange"></div>
             </div>
 
             <!-- 22 Oct (owner): one simple note – what needs marking / who still owes homework in this class -->
@@ -2455,7 +2465,7 @@
   <script src="workbook.js?v=20261120a"></script>
   <script src="workbook-ex.js?v=20261203a"></script>
   <script src="closed-days.js?v=20261027b"></script>
-  <script src="portal.js?v=20261201b"></script>
+  <script src="portal.js?v=20261208-start"></script>
   <script src="resources.js?v=20261014a"></script>
   <script src="activities.js?v=20261117a"></script>
   <script src="activities-kits.js?v=20261117a"></script>

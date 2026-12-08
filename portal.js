@@ -11824,7 +11824,9 @@ function llsRenderPlanPanel() {
   const startBox = byId("lessonStart");
   if (!plans.length) {
     box.innerHTML = "";
-    if (startBox) startBox.innerHTML = "";
+    if (startBox) startBox.textContent = "Choose the lesson type in Lesson details below.";
+    byId("lessonStartOpen")?.replaceChildren();
+    byId("lessonStartChange")?.replaceChildren();
     byId("lessonTypeBar") && (byId("lessonTypeBar").hidden = false);
     byId("lessonProgressField") && (byId("lessonProgressField").hidden = false);
     byId("lessonUnitPageField") && (byId("lessonUnitPageField").hidden = llsLessonType_() !== "book");
@@ -11937,7 +11939,7 @@ function llsRenderPlanPanel() {
     om.pcm ? `<a class="row-action" href="${escapeAttribute(om.pcm)}" target="_blank" rel="noopener">🖨 Photocopiables</a>` : ""].join("") : "";
   if (opBox) opBox.innerHTML = opPlan ? `<div class="start-open">
       <span class="start-k">${escapeHtml(opPlan.id)} ${escapeHtml(opPlan.title)}:</span>
-      ${ovb ? `<button type="button" class="button button-primary" data-view-deck="${escapeAttribute(ovb)}" data-view-title="${escapeAttribute(opPlan.id + " " + opPlan.title)}"${part && part.kind !== "page" && opPlan.id === next.id ? ` data-view-stop="${part.slide}"` : ""}>▶ Open the slides${part && part.kind !== "page" && opPlan.id === next.id ? " (from slide " + part.slide + ")" : ""}</button>` : ""}
+      ${ovb ? `<button type="button" class="button button-primary" data-view-deck="${escapeAttribute(ovb)}" data-view-title="${escapeAttribute(opPlan.id + " " + opPlan.title)}"${part && part.kind !== "page" && opPlan.id === next.id ? ` data-view-stop="${part.slide}"` : ""}>${part && part.kind !== "page" && opPlan.id === next.id ? "▶ Resume lesson at slide " + part.slide : "▶ Open lesson slides"}</button>` : ""}
       ${om.slides ? `<a class="button button-secondary" href="${escapeAttribute(om.slides)}" target="_blank" rel="noopener">⬇ Download PowerPoint</a>` : ""}
       ${!ovb && !om.slides ? `<span class="muted">No slides for this lesson yet – teach from the book (${escapeHtml(opPlan.pages || "Student's Book")}). At the end, write the <b>page</b> where you stopped.</span>` : ""}
     </div>
