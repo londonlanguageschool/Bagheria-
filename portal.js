@@ -9482,7 +9482,8 @@ async function llsSaveLesson() {
   const pagesDone = String((llsHasPlans_() ? llsLesson.pagesDone : (byId("lessonUnitPageField")?.hidden ? "" : value("lessonPagesDone"))) || "").trim();
   const doneText = [...llsSkillLines(llsSkillState), choiceOn ? LLS_CHOICE_MARK + choiceTitle : "", pagesDone ? LLS_PAGES_MARK + pagesDone : "", value("lessonDone").trim()].filter(Boolean).join("\n") || (specialOn ? specialTitle + " lesson" : nobodyHere ? LLS_NOBODY_CAME : "");
   const needDone = false; // 11 Oct (Helen): the skills + topics already say what was done; no extra description required
-  if (value("lessonProgress") === "stop" && !llsStoppedNumber_()) {
+  const tracksCoursebook = !specialOn && !choiceOn && !nobodyHere;
+  if (tracksCoursebook && value("lessonProgress") === "stop" && !llsStoppedNumber_()) {
     const kind = value("lessonStopKind") === "page" ? "book page" : "slide";
     showToast(`Enter a whole ${kind} number from 1 to 400 (What did you teach? · Did you finish it?).`, "error");
     (byId("planStopSlide") || byId("lessonStopSlide"))?.focus();
@@ -9527,7 +9528,7 @@ async function llsSaveLesson() {
     // nobody came: no unit, so the lesson plan isn't marked as taught
     unit: specialOn ? LLS_SPECIAL_PREFIX + specialTitle : choiceOn ? LLS_CHOICE_UNIT : nobodyHere && !ticked.length ? "" : value("lessonUnitPage").trim(),
     whatWeDid: doneText,
-    notes: [llsStopLine_(), value("lessonNotes").trim(), choiceOn && choiceLinks.length ? LLS_MATERIALS_MARK + "\n" + choiceLinks.join("\n") : ""].filter(Boolean).join("\n")
+    notes: [tracksCoursebook ? llsStopLine_() : "", value("lessonNotes").trim(), choiceOn && choiceLinks.length ? LLS_MATERIALS_MARK + "\n" + choiceLinks.join("\n") : ""].filter(Boolean).join("\n")
   };
   // Photos/files of the materials go up now (they are linked by class + date, not by the log row).
   const choiceFiles = choiceOn ? Array.from(byId("lessonChoiceFiles")?.files || []) : [];
@@ -11815,6 +11816,15 @@ function llsApplyPlan_(p) {
   byId("lessonDone")?.classList.remove("needs");
 }
 let llsPlanRedraws_ = 0;
+function llsCoursebookResumeIndex_(entries, plans, partial, date, bookFrom) {
+  const planIds = new Set(plans.map((plan) => plan.id));
+  const recent = (entries || []).map((entry) => ({
+    date: String(entry.lessonDate || "").slice(0, 10),
+    code: llsPlanCode_(entry.unit)
+  })).filter((entry) => entry.date && entry.date < date && entry.date >= bookFrom && planIds.has(entry.code))
+    .sort((a, b) => b.date.localeCompare(a.date))[0];
+  return recent && partial[recent.code] ? plans.findIndex((plan) => plan.id === recent.code) : -1;
+}
 function llsRenderPlanPanel() {
   const box = byId("lessonPlanPanel");
   if (!box) return;
@@ -11857,11 +11867,10 @@ function llsRenderPlanPanel() {
   let nextIdx = plans.findIndex((p, i) => i > lastIdx && !taught[p.id]);
   // 15 Oct (owner): if the class's LAST lesson wasn't finished, that lesson is the one to continue,
   // wherever it is in the course.
-  { const lastE = (llsLesson.entries || []).filter((e) => String(e.lessonDate || "").slice(0, 10) < date && !llsIsCancelUnit(e.unit))
-      .sort((a, b) => String(b.lessonDate).localeCompare(String(a.lessonDate)))[0];
-    const lc = lastE ? llsPlanCode_(lastE.unit) : "";
-    const li = lc && partial[lc] ? plans.findIndex((p) => p.id === lc) : -1;
-    if (li >= 0) nextIdx = li; }
+  {
+    const resumeIndex = llsCoursebookResumeIndex_(llsLesson.entries, plans, partial, date, bookFrom);
+    if (resumeIndex >= 0) nextIdx = resumeIndex;
+  }
   const next = nextIdx >= 0 ? plans[nextIdx] : null;
   const when = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
   const status = (p) => {
