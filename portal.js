@@ -9530,13 +9530,6 @@ async function llsSaveLesson() {
     whatWeDid: doneText,
     notes: [tracksCoursebook ? llsStopLine_() : "", value("lessonNotes").trim(), choiceOn && choiceLinks.length ? LLS_MATERIALS_MARK + "\n" + choiceLinks.join("\n") : ""].filter(Boolean).join("\n")
   };
-  // Photos/files of the materials go up now (they are linked by class + date, not by the log row).
-  const choiceFiles = choiceOn ? Array.from(byId("lessonChoiceFiles")?.files || []) : [];
-  if (choiceFiles.length) {
-    if ((window.llsServerVersion || 0) >= 32) llsUploadLessonFiles_(cls.id, date, choiceFiles);
-    else showToast("Photos need Apps Script V32 (ask the office). Your lesson, links and description are saved.", "info");
-    const fi = byId("lessonChoiceFiles"); if (fi) fi.value = ""; llsChoiceFilesPicked_();
-  }
   const own = llsLesson.entries.find((e) => e.lessonDate === date);
   const homeworkSet = hwTitle || (own ? own.homeworkSet : "");
   const session = llsGetTeacherSession();
@@ -9547,7 +9540,7 @@ async function llsSaveLesson() {
   if (hwTitle) steps.push({ what: "homework", body: { action: "createHomework", classId: cls.id, teacherId: session?.teacherId || "", title: hwTitle, description: value("lessonHwText").trim(), assignedDate: date, dueDate: value("lessonHwDue"), requestId: rid() } });
   // 2 Oct: files chosen for this homework go up once Google gives it a number.
   const hwFiles = Array.from(byId("lessonHwFiles")?.files || []);
-  if (hwTitle && hwFiles.length) llsPendingHwFiles[steps[steps.length - 1].body.requestId] = { files: hwFiles, classId: cls.id };
+  const hwRequestId = hwTitle && hwFiles.length ? steps[steps.length - 1].body.requestId : "";
   steps.push({ what: "notes", body: { action: "saveLessonLog", classId: cls.id, lessonDate: date, ...note, homeworkSet, requestId: rid() } });
 
   // A newer save of the same lesson replaces one still waiting to be sent
@@ -9557,7 +9550,18 @@ async function llsSaveLesson() {
   older.forEach((j) => j.steps.filter((st) => st.what === "homework" && !st.done).forEach((st) => steps.splice(1, 0, st)));
   const next = box.filter((j) => !older.includes(j));
   next.push({ id: rid(), classId: cls.id, className: cls.name, date, rows, note: { ...note, homeworkSet }, steps, createdAt: Date.now(), tries: 0 });
-  llsOutboxSave(next);
+  if (!llsOutboxSave(next)) {
+    showToast("Lesson not saved: this browser couldn't store it. Keep this page open and try saving again.", "error");
+    return;
+  }
+  if (hwRequestId) llsPendingHwFiles[hwRequestId] = { files: hwFiles, classId: cls.id };
+  // Photos/files of the materials go up now (they are linked by class + date, not by the log row).
+  const choiceFiles = choiceOn ? Array.from(byId("lessonChoiceFiles")?.files || []) : [];
+  if (choiceFiles.length) {
+    if ((window.llsServerVersion || 0) >= 32) llsUploadLessonFiles_(cls.id, date, choiceFiles);
+    else showToast("Photos need Apps Script V32 (ask the office). Your lesson, links and description are saved.", "info");
+    const fi = byId("lessonChoiceFiles"); if (fi) fi.value = ""; llsChoiceFilesPicked_();
+  }
 
   // Update the screen now, without waiting for Google.
   llsLesson.entries = [{ lessonDate: date, teacherName: session?.name || "", unit: note.unit, whatWeDid: note.whatWeDid, homeworkSet, notes: note.notes }, ...llsLesson.entries.filter((e) => e.lessonDate !== date)];
@@ -9574,7 +9578,7 @@ async function llsSaveLesson() {
   }
   const savedBtn = byId("lessonSaveButton");
   if (savedBtn) {
-    savedBtn.textContent = "✓ Lesson saved";
+    savedBtn.textContent = "✓ Saved on this device";
     savedBtn.classList.add("is-saved");
     savedBtn.disabled = true;
     setTimeout(() => { savedBtn.textContent = "💾 Save lesson"; savedBtn.classList.remove("is-saved"); savedBtn.disabled = false; }, 4000);
@@ -9600,8 +9604,13 @@ function llsOutboxLoad() {
   try { return JSON.parse(localStorage.getItem(LLS_OUTBOX_KEY) || "[]") || []; } catch (_) { return []; }
 }
 function llsOutboxSave(list) {
-  try { localStorage.setItem(LLS_OUTBOX_KEY, JSON.stringify(list)); } catch (_) {}
+  try {
+    localStorage.setItem(LLS_OUTBOX_KEY, JSON.stringify(list));
+  } catch (_) {
+    return false;
+  }
   llsOutboxPaint();
+  return true;
 }
 function llsOutboxFor(classId, date) {
   return llsOutboxLoad().find((j) => j.classId === classId && j.date === date) || null;
