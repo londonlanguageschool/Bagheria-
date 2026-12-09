@@ -11882,6 +11882,12 @@ function llsRenderPlanPanel() {
     const resumeIndex = llsCoursebookResumeIndex_(llsLesson.entries, plans, partial, date, bookFrom);
     if (resumeIndex >= 0) nextIdx = resumeIndex;
   }
+  // 9 Dec (owner: "why can't I see the slides" – 4A stopped at page 11, the new 4A-4B deck finishes it):
+  // a lesson marked "finishes": "<id>" replaces the rest of that part-taught lesson.
+  if (nextIdx >= 0 && partial[plans[nextIdx].id]) {
+    const fin = plans.findIndex((p, i) => i > nextIdx && p.finishes === plans[nextIdx].id && !taught[p.id]);
+    if (fin >= 0) nextIdx = fin;
+  }
   const next = nextIdx >= 0 ? plans[nextIdx] : null;
   const when = (iso) => iso ? new Date(iso + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : "";
   const status = (p) => {
