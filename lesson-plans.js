@@ -1734,7 +1734,7 @@ window.LLS_PLANS = {
     "unit": 6,
     "title": "Behind the scenes",
     "focus": "The world of extras • the passive (all tenses)",
-    "pages": "SB pp.56–57",
+    "pages": "SB pp.56–57 · WB pp.40–42",
     "slides": 14,
     "skills": {
      "Reading": "The world of extras",
@@ -1752,7 +1752,7 @@ window.LLS_PLANS = {
     "unit": 6,
     "title": "Behind the scenes",
     "focus": "cinema • Spielberg's interpreter",
-    "pages": "SB pp.58–59",
+    "pages": "SB pp.58–59 · WB pp.40–42",
     "slides": 13,
     "skills": {
      "Vocabulary": "cinema",
@@ -1770,7 +1770,7 @@ window.LLS_PLANS = {
     "unit": 6,
     "title": "Every picture tells a story",
     "focus": "What your profile photo says • must, might, can't (deduction)",
-    "pages": "SB pp.60–61",
+    "pages": "SB pp.60–61 · WB pp.43–45",
     "slides": 15,
     "skills": {
      "Grammar": "Modals of deduction: might, can't, must",
@@ -1789,7 +1789,7 @@ window.LLS_PLANS = {
     "unit": 6,
     "title": "Every picture tells a story",
     "focus": "the body + body verbs • diphthongs",
-    "pages": "SB pp.62–63",
+    "pages": "SB pp.62–63 · WB pp.43–45",
     "slides": 17,
     "skills": {
      "Vocabulary": "The body, describing people",
@@ -1825,7 +1825,7 @@ window.LLS_PLANS = {
     "unit": 7,
     "title": "Live and learn",
     "focus": "Education • school subjects",
-    "pages": "SB pp.66–67",
+    "pages": "SB pp.66–67 · WB pp.46–48",
     "slides": 17,
     "file": "B1_Green_Course_6B-10B/B1_7A-1_Live_and_learn.pptx",
     "skills": {
@@ -1843,7 +1843,7 @@ window.LLS_PLANS = {
     "unit": 7,
     "title": "Is it worth going to uni?",
     "focus": "First conditional & future time clauses",
-    "pages": "SB pp.68–69",
+    "pages": "SB pp.68–69 · WB pp.46–48",
     "slides": 23,
     "file": "B1_Green_Course_6B-10B/B1_7A-2_Live_and_learn.pptx",
     "skills": {
@@ -1862,7 +1862,7 @@ window.LLS_PLANS = {
     "unit": 7,
     "title": "The hotel of Mum and Dad",
     "focus": "Living with your parents • second conditional; 1st or 2nd?",
-    "pages": "SB pp.70–71",
+    "pages": "SB pp.70–71 · WB pp.49–51",
     "slides": 15,
     "skills": {
      "Grammar": "Second conditional",
@@ -1881,7 +1881,7 @@ window.LLS_PLANS = {
     "unit": 7,
     "title": "The hotel of Mum and Dad",
     "focus": "houses • the letter c",
-    "pages": "SB pp.72–73",
+    "pages": "SB pp.72–73 · WB pp.49–51",
     "slides": 16,
     "skills": {
      "Vocabulary": "Houses, describing your home",
@@ -1913,13 +1913,13 @@ window.LLS_PLANS = {
     "easy": "B1_Green_Course_6B-10B/B1_PE4_Homework_sheet_easier.pdf",
     "key": "B1_Green_Course_6B-10B/B1_PE4_Teacher_answer_key.pdf"
    },
-   {"id": "PE4-2", "unit": 7, "title": "Boys' night out (part 2)", "focus": "making suggestions • infinitive or -ing after suggestion phrases • Social English: apologies and excuses", "pages": "SB pp.74–75 (ex. 2–3)", "slides": 13, "file": "B1_Green_Course_6B-10B/B1_PE4-2_Boys_night_out_part2.pptx", "homework": "Workbook p.53", "skills": {"Listening": "PE4 video/audio 7.24–7.28", "Grammar": "Shall we… / Let's… / Why don't we… + infinitive · What about / How about + -ing", "Speaking": "Plan the end-of-term party · Social English role-plays"}},
+   {"id": "PE4-2", "unit": 7, "title": "Boys' night out (part 2)", "focus": "making suggestions • infinitive or -ing after suggestion phrases • Social English: apologies and excuses", "pages": "SB pp.74–75 (ex. 2–3) · WB pp.52–53", "slides": 13, "file": "B1_Green_Course_6B-10B/B1_PE4-2_Boys_night_out_part2.pptx", "homework": "Workbook p.53", "skills": {"Listening": "PE4 video/audio 7.24–7.28", "Grammar": "Shall we… / Let's… / Why don't we… + infinitive · What about / How about + -ing", "Speaking": "Plan the end-of-term party · Social English role-plays"}},
    {
     "id": "8A-1",
     "unit": 8,
     "title": "The right job for you",
     "focus": "work • word stress",
-    "pages": "SB pp.76–77",
+    "pages": "SB pp.76–77 · WB pp.54–56",
     "slides": 25,
     "skills": {
      "Grammar": "gerunds and infinitives",
@@ -1938,7 +1938,7 @@ window.LLS_PLANS = {
     "unit": 8,
     "title": "The right job for you",
     "focus": "Dragons' Den • A contestant's story",
-    "pages": "SB pp.78–79",
+    "pages": "SB pp.78–79 · WB pp.54–56",
     "slides": 17,
     "skills": {
      "Vocabulary": "Business ideas, making a pitch",
@@ -1958,7 +1958,7 @@ window.LLS_PLANS = {
     "unit": 8,
     "title": "Have a nice day!",
     "focus": "When 'happy to help' becomes a problem • reported speech: sentences + questions",
-    "pages": "SB pp.80–81",
+    "pages": "SB pp.80–81 · WB pp.57–59",
     "slides": 14,
     "skills": {
      "Grammar": "Reported speech",
@@ -1977,7 +1977,7 @@ window.LLS_PLANS = {
     "unit": 8,
     "title": "Have a nice day!",
     "focus": "Going the extra mile • United Breaks Guitars",
-    "pages": "SB pp.82–83",
+    "pages": "SB pp.82–83 · WB pp.57–59",
     "slides": 17,
     "skills": {
      "Grammar": "making nouns from verbs",
@@ -2034,7 +2034,7 @@ window.LLS_PLANS = {
     "unit": 9,
     "title": "Lucky encounters",
     "focus": "How to improve your luck • making adjectives and adverbs",
-    "pages": "SB pp.88–89",
+    "pages": "SB pp.88–89 · WB pp.60–62",
     "slides": 14,
     "skills": {
      "Grammar": "Making adjectives and adverbs",
@@ -2052,7 +2052,7 @@ window.LLS_PLANS = {
     "unit": 9,
     "title": "Digital detox",
     "focus": "electronic devices • phrasal verbs: switch it on • Anna's digital detox • quantifiers: too much, not enough • ough / augh • tidy up your digital life",
-    "pages": "SB pp.90–93",
+    "pages": "SB pp.90–93 · WB pp.63–65",
     "slides": 46, "homework": "Workbook 9B 1a, 1b, 1c, 2a–2c, 3a, 3c (pp.63–65) · Grammar Bank 9B p.149 a 6–10, b 6–10 · Writing p.123: an article",
     "skills": {
      "Vocabulary": "Electronic devices, phrasal verbs, prefix un-",
@@ -2074,7 +2074,7 @@ window.LLS_PLANS = {
     "unit": 9,
     "title": "Unexpected events",
     "focus": "Episode 5 • indirect questions",
-    "pages": "SB pp.94–95",
+    "pages": "SB pp.94–95 · WB pp.66–67",
     "slides": 18,
     "skills": {
      "Listening": "Episode 5",
@@ -2090,7 +2090,7 @@ window.LLS_PLANS = {
     "unit": 10,
     "title": "Idols and icons",
     "focus": "The year our heroes died • relative clauses",
-    "pages": "SB pp.96–97",
+    "pages": "SB pp.96–97 · WB pp.68–70",
     "slides": 14,
     "skills": {
      "Grammar": "Relative clauses: defining and non-defining",
@@ -2109,7 +2109,7 @@ window.LLS_PLANS = {
     "unit": 10,
     "title": "Idols and icons",
     "focus": "British design icons • My icons",
-    "pages": "SB pp.98–99",
+    "pages": "SB pp.98–99 · WB pp.68–70",
     "slides": 13,
     "skills": {
      "Grammar": "Compound nouns",
@@ -2128,7 +2128,7 @@ window.LLS_PLANS = {
     "unit": 10,
     "title": "And the murderer is…",
     "focus": "crime • Jack the Ripper",
-    "pages": "SB pp.100–101",
+    "pages": "SB pp.100–101 · WB pp.71–72",
     "slides": 14,
     "skills": {
      "Grammar": "question tags",
@@ -2147,7 +2147,7 @@ window.LLS_PLANS = {
     "unit": 10,
     "title": "And the murderer is…",
     "focus": "May and June (Ruth Rendell) • words from the story",
-    "pages": "SB pp.102–103",
+    "pages": "SB pp.102–103 · WB pp.71–72",
     "slides": 13,
     "skills": {
      "Vocabulary": "A short story by Ruth Rendell",

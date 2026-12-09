@@ -11676,7 +11676,9 @@ function llsDeckHw_(cls, p) {
   if (fromSlides.length) return fromSlides;
   // 1 Dec (owner): newer decks are not in deck-homework.js – use the homework written on the lesson itself.
   const own = p && String(p.homework || "").trim();
-  return own ? [own.replace(/^[A-Z0-9-]+ homework:\s*/i, "")] : [];
+  // 4 Dec (owner: "no hw slides for B1 adults"): one choice per part, so the Workbook part becomes the page buttons
+  // and the Grammar Bank / Writing parts stay as their own ticks.
+  return own ? own.replace(/^[A-Z0-9-]+ homework:\s*/i, "").split(/\s+·\s+/).map((x) => x.trim()).filter(Boolean) : [];
 }
 function llsRenderHwSheetHint_() {
   const box = byId("lessonHwSheetHint");

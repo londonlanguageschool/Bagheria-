@@ -598,7 +598,7 @@
   <script>
   (function(){fetch("notice.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(n){
     if(!n||!n.text)return; var today=new Date().toISOString().slice(0,10); if(n.until&&today>n.until)return;
-    var b=document.getElementById("llsNotice"); b.textContent=""; String(n.text).split("\n").forEach(function(line,i){var p=document.createElement(i===0?"b":"div");p.textContent=line;b.appendChild(p);}); b.style.display="block";
+    var b=document.getElementById("llsNotice"); b.textContent=""; String(n.text).split("\n").forEach(function(line,i){var p=document.createElement(i===0?"b":"div");p.textContent=line;b.appendChild(p);}); if(n.tone==="friendly"){b.style.background="#eef6ff";b.style.borderColor="#3b82f6";b.style.color="#1e3a5f";} b.style.display="block";
   }).catch(function(){});})();
   </script>
   <div id="llsClosedDays" hidden></div>
@@ -1866,7 +1866,7 @@
       slidePlans = false;
       const again = () => { if (tab === "homework" && slidePlans && slideIndex) { try { renderHomework(); } catch (_) {} } };
       const sc = document.createElement("script");
-      sc.src = "lesson-plans.js?v=20261204b";
+      sc.src = "lesson-plans.js?v=20261204c";
       sc.onload = () => { slidePlans = window.LLS_PLANS || {}; again(); };
       sc.onerror = () => { slidePlans = {}; };
       document.head.appendChild(sc);
