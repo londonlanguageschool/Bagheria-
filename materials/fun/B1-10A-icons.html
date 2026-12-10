@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>10A Idols and icons – games · London Language School</title>
+<style>
+:root{--red:#c62828;--green:#1b5e20;--ink:#1d2433;--cream:#fff8e7;--gold:#ffc93c;--blue:#1f6fd1}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--cream);color:var(--ink)}
+header{background:var(--red);color:#fff;padding:18px 16px 14px;text-align:center}
+header h1{margin:0;font-size:26px;letter-spacing:.5px}
+header p{margin:6px 0 0;font-size:15px;opacity:.95}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:#fff;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:5}
+nav button{border:2px solid var(--green);background:#fff;color:var(--green);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:bold;cursor:pointer}
+nav button.on{background:var(--green);color:#fff}
+main{max-width:860px;margin:0 auto;padding:16px}
+section{display:none;background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+section.on{display:block}
+h2{margin:0 0 6px;color:var(--red)}
+.how{background:#fff3c4;border-radius:10px;padding:10px 12px;font-size:15px;margin:10px 0 14px}
+.video{position:relative;padding-top:56.25%;border-radius:10px;overflow:hidden;background:#000;margin:8px 0}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt{font-size:14px;margin:4px 0 14px}
+.yt a{color:var(--blue)}
+.q{border:1px solid #e3dccb;border-radius:10px;padding:10px 12px;margin:10px 0}
+.q p{margin:0 0 8px;font-weight:bold}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{border:2px solid #cfd6e4;background:#f6f8fc;border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer}
+.opts button.right{background:#dff3e3;border-color:#2e7d32;color:#1b5e20;font-weight:bold}
+.opts button.wrong{background:#fde2e2;border-color:#c62828;color:#8e1b1b}
+.score{font-weight:bold;font-size:17px;margin-top:12px;color:var(--green)}
+textarea{width:100%;min-height:120px;font:16px Arial;padding:10px;border-radius:8px;border:2px solid #cfd6e4}
+.help{font-size:14px;color:#555}
+.grid{display:grid;gap:3px;margin:10px auto;user-select:none;touch-action:manipulation;max-width:560px}
+.grid div{aspect-ratio:1;display:flex;align-items:center;justify-content:center;background:#f3f6fb;border-radius:5px;font-weight:bold;font-size:clamp(13px,3.6vw,20px);cursor:pointer}
+.grid div.sel{background:var(--gold)}
+.grid div.found{background:#bfe5c6;color:#1b5e20}
+.words{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.words span{padding:5px 10px;border-radius:999px;background:#eef2f8;font-weight:bold;font-size:14px}
+.words span.done{background:#bfe5c6;text-decoration:line-through;color:#1b5e20}
+.match{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.match button{width:100%;text-align:left;border:2px solid #cfd6e4;background:#f6f8fc;border-radius:8px;padding:10px;font-size:15px;cursor:pointer;margin-bottom:8px}
+.match button.pick{border-color:var(--gold);background:#fff3c4}
+.match button.ok{background:#dff3e3;border-color:#2e7d32;color:#1b5e20}
+footer{text-align:center;font-size:13px;color:#777;padding:18px}
+.again{margin-top:10px;border:0;background:var(--blue);color:#fff;border-radius:8px;padding:8px 14px;font-size:15px;cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>🌟 10A IDOLS AND ICONS – games</h1>
+  <p>English File B1 · London Language School · We make English fun!</p>
+</header>
+<nav id="tabs">
+  <button data-t="t1" class="on">1 · Who, which…?</button>
+  <button data-t="t2">2 · Compound nouns</button>
+  <button data-t="t3">3 · Word search</button>
+  <button data-t="t4">4 · Stress it!</button>
+</nav>
+<main>
+<section id="t1" class="on">
+  <h2>1 · Who, which, where or whose?</h2>
+  <div class="how">Choose the right relative pronoun. Tap an answer – green = right!</div>
+  <div id="quiz1"></div>
+</section>
+<section id="t2">
+  <h2>2 · Make the compound noun</h2>
+  <div class="how">Tap the first word, then the word that goes with it. Match all 8!</div>
+  <div class="match"><div id="mw"></div><div id="mm"></div></div>
+  <div class="score" id="mscore"></div>
+</section>
+<section id="t3">
+  <h2>3 · Word search</h2>
+  <div class="how">Find 12 words from 10A. Tap the <b>first letter</b>, then the <b>last letter</b>. Words go across, down or diagonally.</div>
+  <div class="words" id="wlist"></div>
+  <div class="grid" id="grid"></div>
+  <div class="score" id="wscore"></div>
+  <button class="again" id="wnew">🔀 New puzzle</button>
+</section>
+<section id="t4">
+  <h2>4 · Stress it!</h2>
+  <div class="how">Compound nouns: which word is stressed (said louder)? Say it, then choose.</div>
+  <div id="quiz2"></div>
+</section>
+</main>
+<footer>London Language School · Bagheria · English File B1 10A</footer>
+<script>
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+  window.scrollTo(0,0);
+});
+function quiz(el,items){
+  let score=0,done=0;const box=document.getElementById(el);
+  items.forEach(([q,opts,ans])=>{
+    const d=document.createElement('div');d.className='q';d.innerHTML='<p>'+q+'</p><div class="opts"></div>';
+    const o=d.querySelector('.opts');
+    opts.forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>{
+      if(d.dataset.done)return;d.dataset.done=1;done++;
+      if(t===ans){b.classList.add('right');score++;}else{b.classList.add('wrong');[...o.children].find(x=>x.textContent===ans).classList.add('right');}
+      s.textContent='Score: '+score+' / '+items.length+(done===items.length?(score===items.length?' 🌟 Perfect!':' – well done!'):'');
+    };o.appendChild(b);});
+    box.appendChild(d);
+  });
+  const s=document.createElement('div');s.className='score';box.appendChild(s);
+}
+quiz('quiz1',[
+ ['David Bowie, ___ songs inspired us for nearly 50 years, died in 2016.',['who','which','whose'],'whose'],
+ ['Hydra is the Greek island ___ Leonard Cohen lived.',['where','which','who'],'where'],
+ ['Harper Lee is the woman ___ wrote To Kill a Mockingbird.',['which','who','whose'],'who'],
+ ['The Name of the Rose, ___ was published in 1980, made Eco famous.',['who','which','where'],'which'],
+ ['Zaha Hadid was the architect ___ designed the London Aquatic Centre.',['who','whose','where'],'who'],
+ ['The miniskirt was named after the car ___ Mary Quant loved.',['who','where','which'],'which'],
+ ['That\'s the shop ___ I bought my Moka pot.',['which','where','whose'],'where'],
+ ['Carrie Fisher, ___ mother was also an actress, played Princess Leia.',['who','whose','which'],'whose']
+]);
+quiz('quiz2',[
+ ['traffic jam',['TRAFfic jam','traffic JAM'],'TRAFfic jam'],
+ ['phone box',['PHONE box','phone BOX'],'PHONE box'],
+ ['paperback',['PAPERback','paperBACK'],'PAPERback'],
+ ['seat belt',['SEAT belt','seat BELT'],'SEAT belt'],
+ ['songwriter',['SONGwriter','songWRITer'],'SONGwriter'],
+ ['rush hour',['RUSH hour','rush HOUR'],'RUSH hour']
+]);
+// matching
+const M=[['traffic','jam'],['rush','hour'],['seat','belt'],['memory','stick'],['ground','floor'],['science','fiction'],['tennis','court'],['cycle','lane']];
+(function(){
+  const w=document.getElementById('mw'),m=document.getElementById('mm');let pick=null,ok=0;
+  const sh=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  sh(M).forEach(([a])=>{const b=document.createElement('button');b.textContent=a;b.dataset.k=a;b.onclick=()=>{if(b.classList.contains('ok'))return;w.querySelectorAll('button').forEach(x=>x.classList.remove('pick'));b.classList.add('pick');pick=b;};w.appendChild(b);});
+  sh(M).forEach(([a,d])=>{const b=document.createElement('button');b.textContent=d;b.onclick=()=>{if(!pick||b.classList.contains('ok'))return;
+    if(pick.dataset.k===a){pick.classList.remove('pick');pick.classList.add('ok');b.classList.add('ok');ok++;document.getElementById('mscore').textContent=ok+' / 8'+(ok===8?' 🌟 All matched! Now say them with the stress on the FIRST word.':'');}
+    else{b.style.borderColor='#c62828';setTimeout(()=>b.style.borderColor='',500);}pick=null;w.querySelectorAll('button').forEach(x=>x.classList.remove('pick'));};m.appendChild(b);});
+})();
+// word search
+const WORDS=['ICON','ARCHITECT','LANDMARK','PAPERBACK','SONGWRITER','MINISKIRT','LAMP','PENGUIN','DESIGN','BOXER','ACTRESS','PRODIGY'];
+function makeGrid(){
+  const N=12;let g;
+  for(let tries=0;tries<200;tries++){
+    g=Array.from({length:N},()=>Array(N).fill(''));const pos={};let okAll=true;
+    for(const w of WORDS.slice().sort((a,b)=>b.length-a.length)){
+      let placed=false;
+      for(let t=0;t<300&&!placed;t++){
+        const [dr,dc]=[[0,1],[1,0],[1,1]][Math.floor(Math.random()*3)];
+        const r=Math.floor(Math.random()*(N-(dr?w.length-1:0))),c=Math.floor(Math.random()*(N-(dc?w.length-1:0)));
+        let fits=true;for(let i=0;i<w.length;i++){const x=g[r+dr*i][c+dc*i];if(x&&x!==w[i]){fits=false;break;}}
+        if(fits){for(let i=0;i<w.length;i++)g[r+dr*i][c+dc*i]=w[i];pos[w]=[r,c,r+dr*(w.length-1),c+dc*(w.length-1)];placed=true;}
+      }
+      if(!placed){okAll=false;break;}
+    }
+    if(okAll){const L='ABCDEFGHIJKLMNOPRSTUVWY';for(let r=0;r<N;r++)for(let c=0;c<N;c++)if(!g[r][c])g[r][c]=L[Math.floor(Math.random()*L.length)];return {g,pos,N};}
+  }
+}
+function drawWS(){
+  const {g,pos,N}=makeGrid(),grid=document.getElementById('grid'),list=document.getElementById('wlist');
+  grid.innerHTML='';list.innerHTML='';grid.style.gridTemplateColumns='repeat('+N+',1fr)';
+  WORDS.forEach(w=>{const s=document.createElement('span');s.textContent=w;s.id='w_'+w;list.appendChild(s);});
+  let first=null,found=0;document.getElementById('wscore').textContent='';
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){const d=document.createElement('div');d.textContent=g[r][c];d.dataset.r=r;d.dataset.c=c;d.onclick=()=>{
+    if(!first){first=d;d.classList.add('sel');return;}
+    const a=[+first.dataset.r,+first.dataset.c],b=[r,c];first.classList.remove('sel');
+    for(const w of WORDS){const p=pos[w];if(document.getElementById('w_'+w).classList.contains('done'))continue;
+      if((p[0]==a[0]&&p[1]==a[1]&&p[2]==b[0]&&p[3]==b[1])||(p[0]==b[0]&&p[1]==b[1]&&p[2]==a[0]&&p[3]==a[1])){
+        const dr=Math.sign(p[2]-p[0]),dc=Math.sign(p[3]-p[1]);for(let i=0;i<w.length;i++)grid.children[(p[0]+dr*i)*N+p[1]+dc*i].classList.add('found');
+        document.getElementById('w_'+w).classList.add('done');found++;document.getElementById('wscore').textContent=found+' / '+WORDS.length+(found===WORDS.length?' 🌟 You found them all!':'');}}
+    first=null;};grid.appendChild(d);}
+}
+drawWS();document.getElementById('wnew').onclick=drawWS;
+</script>
+</body>
+</html>
