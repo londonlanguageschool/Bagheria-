@@ -1,0 +1,111 @@
+/* LLS lesson pages – shared look (cream + black + yellow + red, palette A) */
+:root{--cream:#fbf5e6;--paper:#fffdf6;--ink:#141414;--soft:#5b5548;--yel:#ffd23f;--red:#e63022;--blue:#1f5fbf;--line:#e6dcc3;--ok:#0b7a43}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:clamp(17px,1.6vw,24px)/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3,.mast,.btn,.tag{font-family:Poppins,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* top bar */
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--ink);color:#fff;padding:8px 14px;font-size:16px}
+.mast{font-weight:800;font-size:20px;letter-spacing:.5px}
+.mast span{background:var(--red);padding:2px 10px;border-radius:6px;margin-right:8px}
+.sub{color:#d8d2c2}
+.tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{border:0;border-radius:10px;background:#2b2b2b;color:#fff;padding:6px 12px;min-height:40px;font-weight:700;font-size:15px}
+.btn.on{background:var(--yel);color:var(--ink)}
+.clock{font:800 22px Poppins;background:var(--yel);color:var(--ink);border-radius:10px;padding:2px 12px;min-width:84px;text-align:center}
+.clock.end{background:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.score{display:flex;align-items:center;gap:4px;background:#2b2b2b;border-radius:10px;padding:2px 4px}
+.score b{font:800 20px Poppins;min-width:28px;text-align:center}
+.score button{border:0;background:transparent;color:#fff;font-weight:800;min-width:30px;min-height:36px}
+.score .lab{font-size:13px;color:var(--yel);padding:0 4px}
+
+/* slide */
+main{flex:1;padding:clamp(12px,2vw,28px);max-width:1500px;width:100%;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:6px}
+.tag{background:var(--red);color:#fff;font-weight:800;font-size:15px;border-radius:6px;padding:2px 10px}
+.mode{font-weight:800;font-size:16px;color:var(--soft)}
+h2{font-size:clamp(30px,4.2vw,58px);line-height:1.02;margin:4px 0 12px;font-weight:800}
+.inst{background:var(--yel);border-radius:14px;padding:10px 16px;font-weight:700;margin-bottom:16px;max-width:75ch}
+.inst .it{display:none;font-weight:600;font-style:italic;margin-top:4px}
+body.it .inst .it{display:block}
+.ref{font-size:15px;color:var(--soft);margin-top:14px}
+.body{display:block}
+
+/* reveal mechanics */
+.r{transition:opacity .2s;cursor:pointer}
+.r.hid{color:transparent!important;background:repeating-linear-gradient(45deg,#ece3cc 0 8px,#f4ecd7 8px 16px)!important;border-radius:8px;user-select:none}
+.r.hid *{visibility:hidden}
+.r.hid::after{content:"tap";color:#b3a685;font-size:13px;font-weight:700;margin-left:6px;visibility:visible}
+.r.hid.nohint::after{content:""}
+.r.new{animation:pop .35s}
+@keyframes pop{0%{transform:scale(.9);opacity:0}100%{transform:none;opacity:1}}
+
+/* Q&A list */
+.qa{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.qa.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.qa.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:800px){.qa.c2,.qa.c3{grid-template-columns:minmax(0,1fr)}}
+.qa li{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:8px 14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.qa .n{font:800 1em Poppins;color:var(--red);min-width:1.4em}
+.qa .q{flex:1 1 10em}
+.box .qa li{padding:4px 10px;border-width:1px}
+.qa .a{font-weight:800;color:var(--ok);padding:0 8px;min-width:5em}
+.qa.stack .a{flex-basis:100%;margin-left:2em}
+
+/* cards */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.card .q{font-weight:700}
+.card .a{display:block;font:800 1.15em Poppins;color:var(--ok);margin-top:6px}
+
+/* boxes, grammar */
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.box{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:12px 16px}
+.box h3{margin:0 0 6px;font-size:1.05em}
+.box.y{background:#fff4c2}.box.k{background:var(--ink);color:#fff}
+.box p{margin:.3em 0}
+.red{color:var(--red);font-weight:800}
+.u{text-decoration:underline 3px var(--blue);text-underline-offset:4px;color:var(--blue)}
+.ex{font-size:1.08em;margin:.35em 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--paper);border:2px dashed var(--ink);border-radius:999px;padding:6px 14px;font-weight:700}
+.big{font:800 clamp(28px,4vw,52px)/1.1 Poppins}
+.note-strip{margin-top:14px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700}
+.warn{margin-top:10px;font-size:15px;color:var(--red);font-weight:700}
+
+/* video */
+.vid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:900px){.vid{grid-template-columns:minmax(0,1fr)}}
+.vid .frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#111;border:0;font:800 22px Poppins}
+.vid a{color:var(--blue);font-weight:700}
+
+/* deck game */
+.deck{display:grid;place-items:center;gap:14px;text-align:center}
+.deck .cardbig{background:var(--paper);border:4px solid var(--ink);border-radius:22px;padding:24px 30px;min-width:min(100%,520px)}
+.deck .word{font:800 clamp(36px,6vw,80px)/1 Poppins}
+.deck .ban{color:var(--red);font-weight:800;margin-top:12px}
+.deck .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.deck .ctl .btn{background:var(--ink)}
+.deck .cover{font:800 26px Poppins;color:var(--soft)}
+
+/* bottom nav + notes */
+.nav{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 14px;background:var(--paper);border-top:2px solid var(--line);font-size:15px}
+.nav .btn{background:var(--ink)}
+.prog{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--red)}
+.notes{display:none;background:#2b2b2b;color:#fff;font-size:16px;padding:12px 18px;white-space:pre-wrap;max-height:35vh;overflow:auto}
+body.shownotes .notes{display:block}
+.menu{position:fixed;inset:0;background:rgba(20,20,20,.85);display:none;overflow:auto;padding:30px;z-index:10}
+.menu.on{display:block}
+.menu ol{max-width:900px;margin:0 auto;padding:0;list-style:none;display:grid;gap:6px}
+.menu button{width:100%;text-align:left;border:0;border-radius:12px;padding:10px 14px;background:var(--paper);font-size:17px}
+.menu button b{color:var(--red);margin-right:8px}
+.help{font-size:13px;color:var(--soft)}
+@media(max-width:700px){.help{display:none}}

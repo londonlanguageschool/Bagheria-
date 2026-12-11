@@ -1,0 +1,124 @@
+/* LLS lesson player. A lesson file defines LESSON = {code, title, book, slides:[...]}
+   and calls LLS.start(LESSON). Each slide: {stage, title, mode, min, inst, it, ref, body, note}
+   Anything with class "r" in body is hidden and revealed one at a time (→ / space / click). */
+(function(){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- helpers used by lesson files ---------- */
+const H={
+  // [[q,a],...]  opts: {cols:2|3, start:1, nonum:true, stack:true}
+  qa(list,o={}){let n=o.start||1;return `<ol class="qa ${o.cols?'c'+o.cols:''} ${o.stack?'stack':''}">${list.map(([q,a])=>`<li>${o.nonum?'':`<span class="n">${n++}</span>`}<span class="q">${q}</span>${a!=null?`<span class="a r">${a}</span>`:''}</li>`).join('')}</ol>`},
+  cards(list){return `<div class="cards">${list.map(([q,a])=>`<div class="card"><div class="q">${q}</div>${a!=null?`<span class="a r">${a}</span>`:''}</div>`).join('')}</div>`},
+  boxes(list){return `<div class="boxes">${list.map(b=>`<div class="box ${b.c||''}">${b.h?`<h3>${b.h}</h3>`:''}${b.html||''}</div>`).join('')}</div>`},
+  chips(list){return `<div class="chips">${list.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`},
+  video(id,{start=0,end=0,label='',after=''}={}){
+    const url=`https://www.youtube.com/watch?v=${id}${start?`&t=${start}s`:''}`;
+    return `<div class="vid"><div class="frame" data-yt="${id}" data-s="${start}" data-e="${end}"><button class="play">▶ Play video here</button></div><div><p><b>${label}</b></p><p><a href="${url}" target="_blank" rel="noopener">Open on YouTube instead</a></p>${after}</div></div>`},
+  deck(){return `<div class="deck"><div class="cardbig"></div><div class="ctl"><button class="btn" data-a="next">Next card →</button><button class="btn" data-a="hide">Hide / show</button><button class="btn" data-a="mix">Shuffle</button></div><div class="cnt help"></div></div>`},
+  strip(t){return `<div class="note-strip">${t}</div>`},
+  warn(t){return `<div class="warn">⚠ ${t}</div>`}
+};
+
+/* ---------- player ---------- */
+function start(L){
+  document.title=`${L.code} ${L.title} – LLS lesson`;
+  const key='lls_lesson_'+L.code;
+  document.body.innerHTML=`
+  <div class="top">
+    <div class="mast"><span>${esc(L.code)}</span>${esc(L.title)}</div><div class="sub">${esc(L.book)}</div>
+    <div class="tools">
+      <button class="clock" id="clock" title="Start / pause timer (T)">0:00</button>
+      <button class="btn" id="treset" title="Reset timer">↺</button>
+      <div class="score"><span class="lab">A</span><button data-t="0" data-d="-1">−</button><b id="sc0">0</b><button data-t="0" data-d="1">+</button></div>
+      <div class="score"><span class="lab">B</span><button data-t="1" data-d="-1">−</button><b id="sc1">0</b><button data-t="1" data-d="1">+</button></div>
+      ${L.italian?'<button class="btn" id="itb" title="Italian instructions (I)">IT</button>':''}
+      <button class="btn" id="notesb" title="Teacher notes (N)">Notes</button>
+      <button class="btn" id="menub" title="All slides (M)">☰</button>
+      <button class="btn" id="fsb" title="Full screen (F)">⛶</button>
+    </div>
+  </div>
+  <main id="main"></main>
+  <div class="notes" id="notes"></div>
+  <div class="nav"><button class="btn" id="prev">← Back</button><div class="prog"><i id="bar"></i></div><span id="pos"></span><span class="help">→ / space: next answer · ← back · T timer · N notes</span><button class="btn" id="next">Next →</button></div>
+  <div class="menu" id="menu"><ol>${L.slides.map((s,i)=>`<li><button data-go="${i}"><b>${i+1}</b>${esc(s.stage||'')} – ${s.title}</button></li>`).join('')}</ol></div>`;
+  const $=s=>document.getElementById(s);
+  let cur=0,hidden=[];
+
+  /* timer */
+  let left=0,run=null;
+  const show=()=>{$('clock').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
+  const stop=()=>{clearInterval(run);run=null};
+  const beep=()=>{try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}};
+  const setT=m=>{stop();left=Math.round((m||0)*60);$('clock').classList.remove('end');show()};
+  const toggleT=()=>{if(run){stop();return}if(left<=0)setT(L.slides[cur].min||3);run=setInterval(()=>{left--;show();if(left<=0){stop();$('clock').classList.add('end');beep()}},1000)};
+  $('clock').onclick=toggleT;$('treset').onclick=()=>setT(L.slides[cur].min);
+
+  /* scores */
+  const sc=[0,0];
+  document.querySelectorAll('.score button').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;sc[t]=Math.max(0,sc[t]+(+b.dataset.d));$('sc'+t).textContent=sc[t]});
+
+  /* slide render */
+  function render(i,fromEnd){
+    cur=Math.max(0,Math.min(L.slides.length-1,i));
+    const s=L.slides[cur];
+    $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span></div>
+      <h2>${s.title}</h2>
+      ${s.inst?`<div class="inst">${s.inst}${s.it?`<div class="it">🇮🇹 ${s.it}</div>`:''}</div>`:''}
+      <div class="body">${s.body||''}</div>
+      ${s.ref?`<div class="ref">${s.ref}</div>`:''}`;
+    $('notes').textContent=s.note||'No notes for this slide.';
+    hidden=[...document.querySelectorAll('#main .r')];
+    hidden.forEach(el=>{el.classList.add('hid');el.onclick=e=>{e.stopPropagation();reveal(el)}});
+    if(fromEnd)hidden.slice().forEach(reveal);
+    document.querySelectorAll('#main [data-yt]').forEach(f=>f.querySelector('.play').onclick=()=>{
+      const p=new URLSearchParams({autoplay:1,rel:0,start:f.dataset.s||0});if(+f.dataset.e)p.set('end',f.dataset.e);
+      f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?${p}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`});
+    if(s.deck)deck(s.deck);
+    $('pos').textContent=`${cur+1} / ${L.slides.length}`;
+    $('bar').style.width=`${(cur+1)/L.slides.length*100}%`;
+    setT(s.min);
+    try{localStorage.setItem(key,cur)}catch(e){}
+    if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
+    window.scrollTo(0,0);
+  }
+  function reveal(el){if(!el.classList.contains('hid'))return;el.classList.remove('hid');el.classList.add('new');hidden=hidden.filter(x=>x!==el)}
+  function next(){const h=hidden.find(x=>x.classList.contains('hid'));if(h){reveal(h);h.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(cur<L.slides.length-1)render(cur+1)}
+  function prev(){if(cur>0)render(cur-1,true)}
+
+  /* card-deck game (e.g. Define it!) */
+  function deck(d){
+    const box=document.querySelector('#main .deck');let order=[...d.keys()],k=-1,covered=true;
+    const shuffle=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}};
+    const draw=()=>{const c=k<0?null:d[order[k]];box.querySelector('.cardbig').innerHTML=!c?'<div class="cover">Press “Next card”</div>':covered?'<div class="cover">Card hidden – definer, tap “Show”</div>':`<div class="word">${c[0]}</div><div class="ban">Don't say: ${c[1]}</div>`;box.querySelector('.cnt').textContent=k<0?`${d.length} cards`:`Card ${k+1} of ${d.length}`};
+    box.querySelector('[data-a=next]').onclick=e=>{e.stopPropagation();k=(k+1)%d.length;covered=false;draw()};
+    box.querySelector('[data-a=hide]').onclick=e=>{e.stopPropagation();covered=!covered;draw()};
+    box.querySelector('[data-a=mix]').onclick=e=>{e.stopPropagation();shuffle();k=-1;draw()};
+    shuffle();draw();
+  }
+
+  /* controls */
+  $('next').onclick=next;$('prev').onclick=prev;
+  $('notesb').onclick=()=>{document.body.classList.toggle('shownotes');$('notesb').classList.toggle('on')};
+  if($('itb'))$('itb').onclick=()=>{document.body.classList.toggle('it');$('itb').classList.toggle('on')};
+  $('menub').onclick=()=>$('menu').classList.add('on');
+  $('menu').onclick=e=>{const b=e.target.closest('[data-go]');$('menu').classList.remove('on');if(b)render(+b.dataset.go)};
+  $('fsb').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+  document.addEventListener('keydown',e=>{
+    if(e.target.closest('input,textarea'))return;
+    const k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();next()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+    else if(k==='t'||k==='T')toggleT();
+    else if(k==='n'||k==='N')$('notesb').click();
+    else if((k==='i'||k==='I')&&$('itb'))$('itb').click();
+    else if(k==='m'||k==='M')$('menub').click();
+    else if(k==='f'||k==='F')$('fsb').click();
+    else if(k==='Escape')$('menu').classList.remove('on');
+  });
+  window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n&&n-1!==cur)render(n-1)});
+  let first=parseInt(location.hash.slice(1))-1;
+  if(!(first>=0)){try{first=+localStorage.getItem(key)||0}catch(e){first=0}}
+  render(first);
+}
+window.LLS={H,start};
+})();
