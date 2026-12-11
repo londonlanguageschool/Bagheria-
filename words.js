@@ -1,6 +1,16 @@
 /* 23 Nov 2026 (owner): "Word of the day" card in the student app – all students. Add each new word at the TOP with its
    date (YYYY-MM-DD). The app shows the newest word whose date is today or earlier. */
 window.LLS_WORDS = [
+  { date: "2026-12-11", word: "borrow vs lend", say: "/ˈbɒrəʊ/ · BOR-oh &nbsp;|&nbsp; /lend/ · LEND", it: "borrow = prendere in prestito · lend = prestare",
+    senses: [
+      { pos: "borrow (verb: borrow – borrowed – borrowed)", def: "to TAKE something from someone and give it back later",
+        ex: ["Can I <b>borrow</b> your pen, please?", "I <b>borrowed</b> a book from the library."] },
+      { pos: "lend (verb: lend – lent – lent)", def: "to GIVE something to someone for a short time",
+        ex: ["Can you <b>lend</b> me your pen, please?", "My dad <b>lent</b> me €20."] }
+    ],
+    tip: "<b>borrow FROM</b> someone · <b>lend TO</b> someone. Don't say <i>Can you borrow me…?</i> ✗ – say <b>Can you lend me…?</b> or <b>Can I borrow…?</b>",
+    q: "Which sentence is correct?", opts: ["Can you borrow me your bike?", "Can you lend me your bike?", "Can you lent me your bike?"], ok: 1,
+    why: "We <b>lend</b> something TO someone: <i>Can you lend me your bike?</i> Or ask: <i>Can I borrow your bike?</i>" },
   { date: "2026-12-03", word: "flummoxed", say: "/ˈflʌməkst/ · FLUM-uhkst", it: "confuso, disorientato, perplesso",
     senses: [
       { pos: "adjective (informal)", def: "completely confused or puzzled",
