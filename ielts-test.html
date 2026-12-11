@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IELTS quick check – reading and speaking</title>
+<meta name="claude:search" content="A 30-minute IELTS level check with a timed reading passage that marks itself and a speaking section the teacher scores live on the four official criteria. It estimates a reading band and a speaking band against a target and produces a copyable summary. Styled like a school portal with navy, sky blue and yellow.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f9ff,#0b1430);--card:light-dark(#fff,#13204a);--ink:light-dark(#0f1b3d,#eef3ff);--soft:light-dark(#51607f,#b7c3e3);--line:light-dark(#dfe9f5,#26386d);--navy:#16275c;--sky:#3fb3f0;--sun:#ffd23f;--ok:light-dark(#0b7a43,#5be29b);--bad:light-dark(#c4161c,#ff7a7a);--okbg:light-dark(#dff5e9,#123d2a);--badbg:light-dark(#ffe1e1,#4a1a1f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Poppins,system-ui,sans-serif;line-height:1.1;margin:0 0 .4em}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:8px 18px;background:var(--navy);color:#fff;font-weight:800}
+button.ghost{background:transparent;color:var(--ink);border:2px solid var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.wrap{max-width:1100px;margin:0 auto;padding:0 16px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--navy);color:#fff;padding:22px 0 0}
+header h1{font-size:clamp(28px,5vw,44px)}
+header p{margin:0 0 14px;color:#cfe3ff;max-width:70ch}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.who{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.who label{display:grid;font-size:13px;color:#cfe3ff}
+.who input{background:#0f1b3d;border:2px solid #33498c;border-radius:10px;padding:8px 10px;color:#fff;width:180px}
+nav{display:flex;gap:6px;overflow-x:auto}
+nav button{border-radius:14px 14px 0 0;background:#22377a;color:#cfe3ff}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+</style>
+<header>
+<div class="wrap">
+ <div class="top">
+  <div>
+   <h1>IELTS quick check</h1>
+   <p>Reading (15 min, marks itself) then Speaking (12–14 min, you score live). Gives an estimated band for each skill against the target.</p>
+  </div>
+  <div class="who">
+   <label>Student<input id="sname" placeholder="First name"></label>
+   <label>Target band<input id="target" type="number" min="4" max="9" step="0.5" value="5.5" style="width:90px"></label>
+  </div>
+ </div>
+ <nav role="tablist">
+  <button role="tab" data-tab="read" aria-selected="true">1 · Reading</button>
+  <button role="tab" data-tab="speak" aria-selected="false">2 · Speaking (teacher)</button>
+  <button role="tab" data-tab="result" aria-selected="false">3 · Result</button>
+ </nav>
+</div>
+</header>
+
+<style>
+section.tab{display:none;padding:22px 0 60px}section.tab.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
+.passage{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}
+@media(max-width:860px){.passage{position:static;max-height:none}}
+.passage p{margin:0 0 .8em}.passage b.pl{display:inline-block;width:1.6em;color:var(--sky);font-family:Poppins}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.clock{font:800 22px Poppins;background:var(--sun);color:#0f1b3d;border-radius:12px;padding:4px 12px}
+.inst{background:light-dark(#fff8d6,#3a3210);border-radius:12px;padding:10px 14px;margin:18px 0 10px;font-weight:700}
+.q{padding:10px 0;border-bottom:1px solid var(--line)}
+.q .n{font:800 15px Poppins;color:var(--sky);margin-right:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.opts label{border:2px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;min-height:40px;display:flex;align-items:center;gap:6px}
+.opts input{accent-color:var(--navy)}
+.opts.col{flex-direction:column}.opts.col label{border-radius:12px}
+.q input[type=text]{border:2px solid var(--line);border-radius:10px;padding:8px 10px;width:min(260px,100%);background:transparent;margin-top:6px}
+.q.right{background:var(--okbg)}.q.wrong{background:var(--badbg)}
+.q.right,.q.wrong{border-radius:10px;padding:10px}
+.fb{font-size:14px;font-weight:800;margin-top:4px}.right .fb{color:var(--ok)}.wrong .fb{color:var(--bad)}
+.score{font:800 clamp(26px,4vw,38px) Poppins}
+</style>
+<main class="wrap">
+<section class="tab on" id="read">
+ <div class="bar">
+  <div><b>Student:</b> read the text, answer questions 1–13. Press <b>Mark reading</b> when you finish.</div>
+  <div style="display:flex;gap:8px;align-items:center"><span class="clock" id="rclock">15:00</span><button id="rstart">Start timer</button></div>
+ </div>
+ <div class="grid">
+  <article class="card passage">
+   <h2>The rise of the rooftop beekeeper</h2>
+   <p><b class="pl">A</b>Twenty years ago, few people would have imagined keeping bees in the middle of a busy city. Bees were associated with the countryside, with fields of flowers and quiet farms. Today, however, hives can be found on the roofs of hotels, offices and even railway stations in cities such as London, Paris and New York. In London alone, the number of registered hives more than doubled over a ten-year period.</p>
+   <p><b class="pl">B</b>The trend began partly as a response to worrying news. In the early 2000s, beekeepers in North America and Europe reported that large numbers of their bees were disappearing. Scientists suggested several possible causes, including pesticides, disease and the loss of wild flowers on farmland. Many city dwellers wanted to help, and keeping a hive seemed a practical way to do so.</p>
+   <p><b class="pl">C</b>Surprisingly, cities can be good places for bees. Parks, private gardens and the trees that line many streets provide a wide variety of flowers throughout most of the year. Urban areas are also often a few degrees warmer than the surrounding countryside, which allows bees to remain active for longer. In addition, city plants are usually treated with fewer chemicals than crops grown on large farms.</p>
+   <p><b class="pl">D</b>Not everyone, though, believes that more hives are a good thing. Some ecologists argue that the honeybee is only one of many species that pollinate plants, and that it is far from the most threatened. Britain, for example, has around 270 species of bee, most of which live alone rather than in colonies. If too many honeybee hives are placed in one area, these wild bees may have to compete for a limited supply of food. A study in London found that in some central districts there were already more hives than the available flowers could support.</p>
+   <p><b class="pl">E</b>As a result, many experts now recommend a different approach. Instead of installing new hives, they suggest that companies and individuals plant more flowers, leave areas of grass uncut and create small ‘bee hotels’ – simple wooden structures with holes where solitary bees can lay their eggs. These measures, they say, help a far wider range of insects and are considerably cheaper than maintaining a hive, which requires regular inspections and specialist equipment.</p>
+   <p><b class="pl">F</b>Supporters of urban beekeeping, however, point out that hives have educational value. Schools and businesses with rooftop hives often run workshops, and many people say that seeing bees at work has made them more aware of environmental issues. The challenge for cities, it seems, is to find the right balance.</p>
+   <p style="font-size:13px;color:var(--soft)">Text written for LLS practice; not an official IELTS paper.</p>
+  </article>
+  <div class="card" id="qs"></div>
+ </div>
+ <div class="card" style="margin-top:22px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between">
+  <div><div class="score" id="rscore">– / 13</div><div id="rband" style="color:var(--soft)">Not marked yet</div></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button id="mark">Mark reading</button><button class="ghost" id="rreset">Clear answers</button><button class="ghost" data-go="speak">Go to speaking →</button></div>
+ </div>
+</section>
+
+<style>
+.part{margin-bottom:18px}
+.part ol{margin:6px 0 0;padding-left:1.3em}.part li{margin:4px 0}
+.cue{border:3px dashed var(--sky);border-radius:16px;padding:14px 18px;margin:10px 0}
+.cue ul{margin:6px 0}
+.timers{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.crit{margin-bottom:16px}
+.crit h3{font-size:18px;display:flex;justify-content:space-between;gap:8px}
+.bands{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.bands button{border-radius:12px;background:transparent;color:var(--ink);border:2px solid var(--line);text-align:left;font-weight:600;font-size:14px;line-height:1.3;padding:8px 10px;display:grid;gap:2px;overflow-wrap:anywhere;hyphens:auto}
+.bands button b{font:800 20px Poppins}
+.bands button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.ticks{display:flex;flex-wrap:wrap;gap:6px}
+.ticks label{border:2px solid var(--line);border-radius:999px;padding:6px 12px;font-size:15px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.live{}
+textarea{width:100%;min-height:90px;border:2px solid var(--line);border-radius:12px;padding:10px;background:transparent}
+</style>
+<section class="tab" id="speak">
+ <div class="grid">
+  <div>
+   <div class="card part">
+    <h2>Part 1 · Interview <small style="font:600 15px Nunito;color:var(--soft)">4–5 min</small></h2>
+    <p style="margin:0;color:var(--soft)">Ask 5–7 of these. Follow up with “Why?” to push past one-word answers.</p>
+    <ol>
+     <li>Do you work or are you a student? What do you like about it?</li>
+     <li>Tell me about the town where you live. Has it changed in recent years?</li>
+     <li>What do you usually do at the weekend?</li>
+     <li>Do you prefer cooking at home or eating out? Why?</li>
+     <li>How often do you use your phone during the day? Is that too much?</li>
+     <li>What kind of weather do you like best? Why?</li>
+     <li>Why do you need IELTS, and what will you do with the result?</li>
+    </ol>
+   </div>
+   <div class="card part">
+    <h2>Part 2 · Long turn <small style="font:600 15px Nunito;color:var(--soft)">3–4 min</small></h2>
+    <p style="margin:0">Say: “You have one minute to prepare. You can make notes. Then talk for one to two minutes.”</p>
+    <div class="cue">
+     <b>Describe a skill you would like to learn.</b>
+     <div>You should say:</div>
+     <ul><li>what the skill is</li><li>why you want to learn it</li><li>how you would learn it</li></ul>
+     <div>and explain how this skill would change your life.</div>
+    </div>
+    <div class="timers"><span class="clock" id="pclock">1:00</span><button id="prep">1 min prep</button><button id="talk">2 min talk</button><button class="ghost" id="pstop">Stop</button></div>
+    <p style="font-size:15px;color:var(--soft);margin:8px 0 0">Rounding-off question: “Do you know anyone who has this skill?”</p>
+   </div>
+   <div class="card part">
+    <h2>Part 3 · Discussion <small style="font:600 15px Nunito;color:var(--soft)">4–5 min</small></h2>
+    <ol>
+     <li>Do you think young people learn new skills more quickly than older people? Why?</li>
+     <li>Should schools teach practical skills, such as cooking or managing money?</li>
+     <li>How has technology changed the way people learn?</li>
+     <li>Some people say talent matters more than practice. Do you agree?</li>
+     <li>Which jobs will need completely new skills in the future?</li>
+    </ol>
+    <p style="font-size:15px;color:var(--soft);margin:8px 0 0">At 5.5 expect opinions with simple reasons. Answers of 6+ give examples and compare points of view.</p>
+   </div>
+  </div>
+  <div class="live">
+   <div class="card">
+    <div class="bar" style="margin:0 0 8px"><h2 style="margin:0">Live score</h2><div class="score" id="sband">–</div></div>
+    <p style="margin:0 0 12px;font-size:15px;color:var(--soft)">Tap the band that fits best for each criterion. You can change it at any point.</p>
+    <div id="crits"></div>
+    <h3 style="font-size:18px">Things you noticed</h3>
+    <div class="ticks" id="ticks"></div>
+    <h3 style="font-size:18px;margin-top:14px">Notes</h3>
+    <textarea id="notes" placeholder="Errors you heard, good phrases, anything to remember"></textarea>
+    <button style="margin-top:10px" data-go="result">See result →</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+@media(max-width:700px){.res{grid-template-columns:minmax(0,1fr)}}
+.res .card b{display:block;font:800 44px Poppins}
+.res .card span{color:var(--soft);font-size:15px}
+.pill{display:inline-block;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px}
+pre{white-space:pre-wrap;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px;font:15px/1.5 Nunito,system-ui,sans-serif}
+</style>
+<section class="tab" id="result">
+ <div class="res">
+  <div class="card"><span>Reading (estimate)</span><b id="xr">–</b><span id="xrs"></span></div>
+  <div class="card"><span>Speaking (estimate)</span><b id="xs">–</b><span id="xss"></span></div>
+  <div class="card"><span>Target</span><b id="xt">5.5</b><span id="xts"></span></div>
+ </div>
+ <div class="card">
+  <div class="bar"><h2 style="margin:0">Summary</h2><div style="display:flex;gap:8px"><button id="copy">Copy summary</button><button class="ghost" id="resetall">New student</button></div></div>
+  <pre id="summary"></pre>
+  <p style="font-size:14px;color:var(--soft);margin:8px 0 0">An estimate from a short check: 13 reading questions and one speaking sample, so allow ±0.5 band. The reading band uses the Academic score table (General Training needs more correct answers for the same band).</p>
+ </div>
+</section>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- reading ---------- */
+const TF=['TRUE','FALSE','NOT GIVEN'];
+const Q=[
+ {g:'tf',t:'Twenty years ago, keeping bees in cities was already common.',a:'FALSE',k:'TFNG'},
+ {g:'tf',t:'The number of registered hives in London more than doubled in ten years.',a:'TRUE',k:'TFNG'},
+ {g:'tf',t:'Beekeepers in Asia also reported that their bees were disappearing.',a:'NOT GIVEN',k:'TFNG'},
+ {g:'tf',t:'Cities are often warmer than the countryside around them.',a:'TRUE',k:'TFNG'},
+ {g:'tf',t:'Most species of bee in Britain live in colonies.',a:'FALSE',k:'TFNG'},
+ {g:'tf',t:'Rooftop hives are more popular in Paris than in London.',a:'NOT GIVEN',k:'TFNG'},
+ {g:'mc',t:'According to paragraph C, one advantage for bees in cities is that',o:['there are fewer animals that attack them.','flowers are available for much of the year.','city beekeepers are more experienced.','hives in cities are larger.'],a:1,k:'Multiple choice'},
+ {g:'mc',t:'What worries some ecologists about urban hives?',o:['Honeybees can be aggressive towards people.','Honey from cities may not be safe to eat.','Wild bees may not find enough food.','Hives are too expensive for most companies.'],a:2,k:'Multiple choice'},
+ {g:'mc',t:'Why do experts recommend planting flowers and building bee hotels?',o:['They are cheaper and help more kinds of insect.','They produce more honey than hives.','The law now requires them.','Schools find them easier to manage.'],a:0,k:'Multiple choice'},
+ {g:'gap',t:'Solitary bees can lay their eggs in simple wooden structures known as ______.',a:['bee hotels','bee hotel'],k:'Sentence completion'},
+ {g:'gap',t:'As well as regular inspections, a hive needs ______.',a:['specialist equipment'],k:'Sentence completion'},
+ {g:'gap',t:'Schools and businesses with rooftop hives often run ______.',a:['workshops','workshop'],k:'Sentence completion'},
+ {g:'gap',t:'Many people say watching bees has made them more aware of ______.',a:['environmental issues'],k:'Sentence completion'}
+];
+const head={0:'Questions 1–6 · Do the statements agree with the text? Choose TRUE, FALSE or NOT GIVEN (the text does not say).',6:'Questions 7–9 · Choose the correct answer, A, B, C or D.',9:'Questions 10–13 · Complete the sentences. Use NO MORE THAN TWO WORDS from the text.'};
+$('#qs').innerHTML=Q.map((q,i)=>{
+ let h=head[i]?`<div class="inst">${head[i]}</div>`:'';
+ let body;
+ if(q.g==='tf')body=`<div class="opts">${TF.map(o=>`<label><input type="radio" name="q${i}" value="${o}">${o}</label>`).join('')}</div>`;
+ else if(q.g==='mc')body=`<div class="opts col">${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"><b>${'ABCD'[j]}</b> ${o}</label>`).join('')}</div>`;
+ else body=`<input type="text" id="q${i}" autocomplete="off" spellcheck="false" aria-label="Answer ${i+1}">`;
+ return h+`<div class="q" id="w${i}"><span class="n">${i+1}</span>${q.t}${body}<div class="fb"></div></div>`;
+}).join('');
+
+const norm=s=>s.toLowerCase().replace(/[‘’'".,!?]/g,'').replace(/^(the|a|an)\s+/,'').replace(/\s+/g,' ').trim();
+const IELTS_A=[[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4],[8,3.5],[6,3],[4,2.5],[2,2],[0,0]];
+const toBand=raw=>{const s=Math.round(raw*40/Q.length);return IELTS_A.find(([m])=>s>=m)[1]};
+let R=null;
+function mark(){
+ let sc=0,miss={};
+ Q.forEach((q,i)=>{
+  let v,ok,show;
+  if(q.g==='gap'){v=$('#q'+i).value;ok=q.a.includes(norm(v));show=q.a[0];}
+  else{const c=$(`input[name=q${i}]:checked`);v=c?c.value:'';ok=q.g==='tf'?v===q.a:v===String(q.a);show=q.g==='tf'?q.a:'ABCD'[q.a];}
+  const w=$('#w'+i);w.classList.toggle('right',ok);w.classList.toggle('wrong',!ok);
+  w.querySelector('.fb').textContent=ok?'✓ Correct':`✗ Answer: ${show}`;
+  if(ok)sc++;else miss[q.k]=(miss[q.k]||0)+1;
+ });
+ R={sc,band:toBand(sc),miss};
+ $('#rscore').textContent=`${sc} / ${Q.length}`;
+ $('#rband').textContent=`Estimated reading band ${R.band.toFixed(1)} (≈ ${Math.round(sc*40/Q.length)}/40)`;
+ stopR();update();
+}
+$('#mark').onclick=mark;
+$('#rreset').onclick=()=>{$$('#qs input[type=radio]').forEach(x=>x.checked=false);$$('#qs input[type=text]').forEach(x=>x.value='');$$('.q').forEach(w=>{w.classList.remove('right','wrong');w.querySelector('.fb').textContent=''});R=null;$('#rscore').textContent='– / 13';$('#rband').textContent='Not marked yet';update()};
+
+/* ---------- timers ---------- */
+const fmt=s=>`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`;
+let rT=null,rLeft=900;
+function stopR(){clearInterval(rT);rT=null;$('#rstart').textContent='Start timer'}
+$('#rstart').onclick=()=>{if(rT){stopR();return}$('#rstart').textContent='Pause';rT=setInterval(()=>{rLeft=Math.max(0,rLeft-1);$('#rclock').textContent=fmt(rLeft);if(!rLeft){stopR();$('#rclock').textContent='Time!'}},1000)};
+let pT=null;
+function runP(sec){clearInterval(pT);let l=sec;$('#pclock').textContent=fmt(l);pT=setInterval(()=>{l--;$('#pclock').textContent=l>0?fmt(l):'Time!';if(l<=0)clearInterval(pT)},1000)}
+$('#prep').onclick=()=>runP(60);$('#talk').onclick=()=>runP(120);$('#pstop').onclick=()=>clearInterval(pT);
+
+/* ---------- speaking ---------- */
+const C=[
+ {id:'fc',n:'Fluency & coherence',d:{4:'Long pauses, slow, very simple linking',5:'Keeps going but repeats, self-corrects, overuses “and/but/so”',6:'Speaks at length; some hesitation; range of linkers, not always right',7:'Speaks at length easily; flexible linking; little effort'}},
+ {id:'lr',n:'Vocabulary',d:{4:'Basic words for familiar topics; frequent wrong words',5:'Enough for familiar topics; little flexibility; paraphrase hit and miss',6:'Enough to discuss topics at length; some wrong choices; paraphrases',7:'Flexible; some less common words and collocations'}},
+ {id:'gr',n:'Grammar',d:{4:'Basic forms; few complex sentences; many errors',5:'Basic forms fairly controlled; complex ones rare and faulty',6:'Mix of simple and complex; errors in complex ones but meaning clear',7:'Range of complex structures; many error-free sentences'}},
+ {id:'pr',n:'Pronunciation',d:{4:'Often hard to understand; frequent mispronunciation',5:'Understandable; mispronounced words cause some strain',6:'Generally clear; some stress/intonation; occasional unclear words',7:'Easy to understand; good stress and intonation'}}
+];
+const S={};
+$('#crits').innerHTML=C.map(c=>`<div class="crit"><h3>${c.n}<span id="v_${c.id}">–</span></h3><div class="bands">${[4,5,6,7].map(b=>`<button aria-pressed="false" data-c="${c.id}" data-b="${b}"><b>${b}</b>${c.d[b]}</button>`).join('')}</div></div>`).join('');
+$('#crits').onclick=e=>{const b=e.target.closest('button');if(!b)return;S[b.dataset.c]=+b.dataset.b;$$(`[data-c=${b.dataset.c}]`).forEach(x=>x.setAttribute('aria-pressed',x===b));$('#v_'+b.dataset.c).textContent=b.dataset.b;update()};
+const TICK=[
+ ['Short answers, needs prompting','Practise extending answers: answer + reason + example.'],
+ ['Long pauses / searching for words','Fluency practice with timed 2-minute talks.'],
+ ['Overuses “and / but / because”','Learn a set of linkers: however, on the other hand, for instance, as a result.'],
+ ['Past tense errors','Revise past simple / present perfect in speaking.'],
+ ['Subject–verb agreement (he go)','Drill third-person -s and agreement.'],
+ ['Avoids complex sentences','Practise relative clauses and conditionals in answers.'],
+ ['Italian word order / calques','Work on false friends and word order.'],
+ ['Word stress / vowel sounds','Pronunciation: word stress and schwa.'],
+ ['Struggled with Part 3 opinions','Practise giving and supporting opinions (I’d say… mainly because…).'],
+ ['Good range of vocabulary','Strength: keep building topic vocabulary.'],
+ ['Confident and natural','Strength: good communicative confidence.']
+];
+$('#ticks').innerHTML=TICK.map((t,i)=>`<label><input type="checkbox" value="${i}">${t[0]}</label>`).join('');
+$('#ticks').onchange=update;$('#notes').oninput=update;$('#sname').oninput=update;$('#target').oninput=update;
+const sBand=()=>{const v=C.map(c=>S[c.id]).filter(Boolean);if(v.length<4)return null;const a=v.reduce((x,y)=>x+y)/4;return Math.floor(a*2+.5)/2};
+
+/* ---------- result ---------- */
+function gapTxt(b,t){if(b==null)return'';const d=b-t;return d>=0?`At or above target (+${d.toFixed(1)})`:`${Math.abs(d).toFixed(1)} below target`}
+function update(){
+ const t=+$('#target').value||5.5,sb=sBand();
+ $('#sband').textContent=sb==null?`${Object.keys(S).length}/4`:sb.toFixed(1);
+ $('#xt').textContent=t.toFixed(1);
+ $('#xr').textContent=R?R.band.toFixed(1):'–';$('#xrs').textContent=R?`${R.sc}/13 correct · ${gapTxt(R.band,t)}`:'Not marked yet';
+ $('#xs').textContent=sb==null?'–':sb.toFixed(1);$('#xss').textContent=sb==null?'Score all four criteria':gapTxt(sb,t);
+ const both=R&&sb!=null?(R.band+sb)/2:null;
+ $('#xts').textContent=both==null?'':(both>=t?'On track for the target in these two skills':'Work needed to reach the target');
+ const ticks=$$('#ticks input:checked').map(x=>TICK[x.value]);
+ const name=$('#sname').value.trim()||'Student';
+ const L=[`IELTS quick check – ${name} – ${new Date().toLocaleDateString('en-GB')}`,`Target: ${t.toFixed(1)}`,'',
+  `READING: ${R?`${R.sc}/13 → estimated band ${R.band.toFixed(1)}`:'not done'}`];
+ if(R&&Object.keys(R.miss).length)L.push('  Mistakes by question type: '+Object.entries(R.miss).map(([k,v])=>`${k} ${v}`).join(', '));
+ L.push('',`SPEAKING: ${sb==null?'not fully scored':`estimated band ${sb.toFixed(1)}`}`);
+ C.forEach(c=>L.push(`  ${c.n}: ${S[c.id]||'–'}`));
+ if(ticks.length){L.push('','OBSERVED');ticks.forEach(x=>L.push('  • '+x[0]));L.push('','NEXT STEPS');ticks.forEach(x=>L.push('  • '+x[1]))}
+ if(R&&R.miss['TFNG']>=3)L.push('  • Reading: practise TRUE/FALSE/NOT GIVEN – the difference between “false” and “not mentioned”.');
+ if(R&&R.miss['Sentence completion']>=2)L.push('  • Reading: copy words exactly from the text and respect the word limit.');
+ const n=$('#notes').value.trim();if(n)L.push('','NOTES',n);
+ $('#summary').textContent=L.join('\n');
+}
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#summary').textContent);$('#copy').textContent='Copied ✓'}catch(e){$('#copy').textContent='Select the text and copy'}setTimeout(()=>$('#copy').textContent='Copy summary',2000)};
+$('#resetall').onclick=()=>{$('#rreset').click();Object.keys(S).forEach(k=>delete S[k]);$$('#crits button').forEach(b=>b.setAttribute('aria-pressed','false'));C.forEach(c=>$('#v_'+c.id).textContent='–');$$('#ticks input').forEach(x=>x.checked=false);$('#notes').value='';$('#sname').value='';stopR();rLeft=900;$('#rclock').textContent='15:00';show('read')};
+
+/* ---------- tabs ---------- */
+function show(id){$$('section.tab').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));if(id==='result')update();scrollTo(0,0)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-tab],[data-go]');if(b)show(b.dataset.tab||b.dataset.go)});
+update();
+}
+</script>
+</body>
+</html>
