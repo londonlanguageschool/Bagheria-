@@ -14,6 +14,7 @@ const H={
   video(id,{start=0,end=0,label='',after=''}={}){
     const url=`https://www.youtube.com/watch?v=${id}${start?`&t=${start}s`:''}`;
     return `<div class="vid"><div class="frame" data-yt="${id}" data-s="${start}" data-e="${end}"><button class="play">▶ Play video here</button></div><div><p><b>${label}</b></p><p><a href="${url}" target="_blank" rel="noopener">Open on YouTube instead</a></p>${after}</div></div>`},
+  audio(dir,track,label=''){return `<div class="aud"><b>🎧 ${track}</b>${label?`<span>${label}</span>`:''}<label>▶ normal <audio controls preload="none" src="audio/${dir}/${track}.mp3"></audio></label><label>🐢 slower <audio controls preload="none" src="audio/${dir}/${track}-slow.mp3"></audio></label></div>`},
   deck(){return `<div class="deck"><div class="cardbig"></div><div class="ctl"><button class="btn" data-a="next">Next card →</button><button class="btn" data-a="hide">Hide / show</button><button class="btn" data-a="mix">Shuffle</button></div><div class="cnt help"></div></div>`},
   strip(t){return `<div class="note-strip">${t}</div>`},
   warn(t){return `<div class="warn">⚠ ${t}</div>`}
@@ -104,7 +105,7 @@ function start(L){
   $('menu').onclick=e=>{const b=e.target.closest('[data-go]');$('menu').classList.remove('on');if(b)render(+b.dataset.go)};
   $('fsb').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
   document.addEventListener('keydown',e=>{
-    if(e.target.closest('input,textarea'))return;
+    if(e.target.closest('input,textarea,audio'))return;
     const k=e.key;
     if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();next()}
     else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
