@@ -20,7 +20,7 @@ window.LLS_PLANS = {
   "Red_Elementary/EFE_3C_Love_me_love_my_dog.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/EFE/EFE_3C_Love_me_love_my_dog.pptx?v=202611201620",
   "Red_Elementary/EFE_PE2_Coffee_to_take_away.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/EFE/EFE_PE2_Coffee_to_take_away.pptx?v=20261023h",
   "Red_Elementary/EFE_4A_Family_photos.pptx": "https://drive.google.com/file/d/192f5B7mAJeR6qhGBv5n4L6fvw6bFcRm-/view",
-  "Red_Elementary/EFE_4B_From_morning_to_night.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/EFE/EFE_4B_From_morning_to_night.pptx?v=20261023j",
+  "Red_Elementary/EFE_4B_From_morning_to_night.pptx": "https://drive.google.com/file/d/1d5x1oYqZcPINVQvet0hFMF6F_SFsqlnu/view",
   "Red_Elementary/EFE_4C_Blue_Zones.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/EFE/EFE_4C_Blue_Zones.pptx?v=20261023j",
   "Red_Elementary/EFE_R3-4_Revise_and_Check_3-4.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/EFE/EFE_R3-4_Revise_and_Check_3-4.pptx?v=20261023k",
   "Red_Elementary/EFE_5A_Vote_for_me.pptx": "https://londonlanguageschool.github.io/Bagheria-/materials/EFE/EFE_5A_Vote_for_me.pptx?v=20261023l",
@@ -560,8 +560,9 @@ window.LLS_PLANS = {
   "title": "From morning to night",
   "focus": "daily routine · prepositions of time and place · linking",
   "file": "Red_Elementary/EFE_4B_From_morning_to_night.pptx",
-    "slides": 14,
-    "pages": "SB pp.32–33",
+    "slides": 15,
+    "pages": "SB pp.32–33 · WB pp.28–29",
+    "homework": "Workbook 4B pp.28–29 · Writing p.114: My favourite day of the week",
   "skills": {}
  },
  {
