@@ -2,8 +2,8 @@
 :root{--cream:#fbf5e6;--paper:#fffdf6;--ink:#141414;--soft:#5b5548;--yel:#ffd23f;--red:#e63022;--blue:#1f5fbf;--line:#e6dcc3;--ok:#0b7a43}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font:clamp(17px,1.6vw,24px)/1.45 Nunito,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
-h1,h2,h3,.mast,.btn,.tag{font-family:Poppins,system-ui,sans-serif}
+body{margin:0;background:var(--cream);color:var(--ink);font:clamp(17px,1.6vw,24px)/1.45 'Comic Sans MS','Comic Neue',Chalkboard,cursive;overflow-x:clip;display:flex;flex-direction:column}
+h1,h2,h3,.mast,.btn,.tag{font-family:'Comic Sans MS','Comic Neue',Chalkboard,cursive}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -16,11 +16,11 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .btn{border:0;border-radius:10px;background:#2b2b2b;color:#fff;padding:6px 12px;min-height:40px;font-weight:700;font-size:15px}
 .btn.on{background:var(--yel);color:var(--ink)}
-.clock{font:800 22px Poppins;background:var(--yel);color:var(--ink);border-radius:10px;padding:2px 12px;min-width:84px;text-align:center}
+.clock{font:800 22px 'Comic Sans MS','Comic Neue',Chalkboard,cursive;background:var(--yel);color:var(--ink);border-radius:10px;padding:2px 12px;min-width:84px;text-align:center}
 .clock.end{background:var(--red);color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
 .score{display:flex;align-items:center;gap:4px;background:#2b2b2b;border-radius:10px;padding:2px 4px}
-.score b{font:800 20px Poppins;min-width:28px;text-align:center}
+.score b{font:800 20px 'Comic Sans MS','Comic Neue',Chalkboard,cursive;min-width:28px;text-align:center}
 .score button{border:0;background:transparent;color:#fff;font-weight:800;min-width:30px;min-height:36px}
 .score .lab{font-size:13px;color:var(--yel);padding:0 4px}
 
@@ -51,7 +51,7 @@ body.it .inst .it{display:block}
 .qa.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:800px){.qa.c2,.qa.c3{grid-template-columns:minmax(0,1fr)}}
 .qa li{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:8px 14px;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
-.qa .n{font:800 1em Poppins;color:var(--red);min-width:1.4em}
+.qa .n{font:800 1em 'Comic Sans MS','Comic Neue',Chalkboard,cursive;color:var(--red);min-width:1.4em}
 .qa .q{flex:1 1 10em}
 .box .qa li{padding:4px 10px;border-width:1px}
 .qa .a{font-weight:800;color:var(--ok);padding:0 8px;min-width:5em}
@@ -61,7 +61,7 @@ body.it .inst .it{display:block}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
 .card{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:12px 14px}
 .card .q{font-weight:700}
-.card .a{display:block;font:800 1.15em Poppins;color:var(--ok);margin-top:6px}
+.card .a{display:block;font:800 1.15em 'Comic Sans MS','Comic Neue',Chalkboard,cursive;color:var(--ok);margin-top:6px}
 
 /* boxes, grammar */
 .boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
@@ -74,7 +74,7 @@ body.it .inst .it{display:block}
 .ex{font-size:1.08em;margin:.35em 0}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--paper);border:2px dashed var(--ink);border-radius:999px;padding:6px 14px;font-weight:700}
-.big{font:800 clamp(28px,4vw,52px)/1.1 Poppins}
+.big{font:800 clamp(28px,4vw,52px)/1.1 'Comic Sans MS','Comic Neue',Chalkboard,cursive}
 .note-strip{margin-top:14px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700}
 .warn{margin-top:10px;font-size:15px;color:var(--red);font-weight:700}
 
@@ -83,17 +83,17 @@ body.it .inst .it{display:block}
 @media(max-width:900px){.vid{grid-template-columns:minmax(0,1fr)}}
 .vid .frame{position:relative;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden}
 .vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.vid .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#111;border:0;font:800 22px Poppins}
+.vid .play{position:absolute;inset:0;display:grid;place-items:center;color:#fff;background:#111;border:0;font:800 22px 'Comic Sans MS','Comic Neue',Chalkboard,cursive}
 .vid a{color:var(--blue);font-weight:700}
 
 /* deck game */
 .deck{display:grid;place-items:center;gap:14px;text-align:center}
 .deck .cardbig{background:var(--paper);border:4px solid var(--ink);border-radius:22px;padding:24px 30px;min-width:min(100%,520px)}
-.deck .word{font:800 clamp(36px,6vw,80px)/1 Poppins}
+.deck .word{font:800 clamp(36px,6vw,80px)/1 'Comic Sans MS','Comic Neue',Chalkboard,cursive}
 .deck .ban{color:var(--red);font-weight:800;margin-top:12px}
 .deck .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .deck .ctl .btn{background:var(--ink)}
-.deck .cover{font:800 26px Poppins;color:var(--soft)}
+.deck .cover{font:800 26px 'Comic Sans MS','Comic Neue',Chalkboard,cursive;color:var(--soft)}
 
 /* bottom nav + notes */
 .nav{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 14px;background:var(--paper);border-top:2px solid var(--line);font-size:15px}
@@ -110,12 +110,12 @@ body.shownotes .notes{display:block}
 .help{font-size:13px;color:var(--soft)}
 @media(max-width:700px){.help{display:none}}
 .aud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--ink);color:#fff;border-radius:14px;padding:10px 14px;margin-bottom:14px}
-.aud b{font-family:Poppins}.aud label{display:flex;align-items:center;gap:6px;font-size:15px}
+.aud b{font-family:'Comic Sans MS','Comic Neue',Chalkboard,cursive}.aud label{display:flex;align-items:center;gap:6px;font-size:15px}
 .aud audio{height:40px;max-width:100%}
 .gap{font-weight:800;color:var(--ok)}
 .rv{background:var(--paper);border:3px solid var(--ink);border-radius:20px;padding:16px 20px;margin:0 0 22px}
 .rv h2{font-size:clamp(26px,3vw,40px)}
 .cm{display:block;margin-top:14px;font-weight:800;font-size:16px}
-.cm textarea,.rvend pre{width:100%;min-height:60px;font:16px/1.4 Nunito,sans-serif;border:2px solid var(--red);border-radius:12px;padding:8px;background:#fff;margin-top:4px}
+.cm textarea,.rvend pre{width:100%;min-height:60px;font:16px/1.4 'Comic Sans MS','Comic Neue',Chalkboard,cursive;border:2px solid var(--red);border-radius:12px;padding:8px;background:#fff;margin-top:4px}
 .rvend pre{white-space:pre-wrap;border-color:var(--ink)}
 a.btn{text-decoration:none;display:inline-flex;align-items:center}
