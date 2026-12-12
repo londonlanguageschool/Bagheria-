@@ -14,7 +14,7 @@ const H={
   video(id,{start=0,end=0,label='',after=''}={}){
     const url=`https://www.youtube.com/watch?v=${id}${start?`&t=${start}s`:''}`;
     return `<div class="vid"><div class="frame" data-yt="${id}" data-s="${start}" data-e="${end}"><button class="play">▶ Play video here</button></div><div><p><b>${label}</b></p><p><a href="${url}" target="_blank" rel="noopener">Open on YouTube instead</a></p>${after}</div></div>`},
-  audio(dir,track,label=''){return `<div class="aud"><b>🎧 ${track}</b>${label?`<span>${label}</span>`:''}<label>▶ normal <audio controls preload="none" src="audio/${dir}/${track}.mp3"></audio></label><label>🐢 slower <audio controls preload="none" src="audio/${dir}/${track}-slow.mp3"></audio></label></div>`},
+  audio(dir,track,label=''){return `<div class="aud" data-aud><button class="disc" aria-label="Play audio ${track}"><span class="lab">▶</span></button><div class="ameta"><b>🎧 Audio ${track}</b>${label?`<span>${label}</span>`:''}<div class="abar"><i></i></div><div class="speeds"><button class="on" data-src="audio/${dir}/${track}.mp3">Normal</button><button data-src="audio/${dir}/${track}-slow.mp3">Slower</button></div></div><audio preload="none" src="audio/${dir}/${track}.mp3"></audio></div>`},
   img(src,alt,w=''){return `<img class="pic" src="${src}" alt="${alt}" style="${w?`max-width:${w}`:''}">`},
   // newspaper cutting / social post look for headlines
   news(h,{kind='paper',src='',sub=''}={}){return kind==='post'?`<div class="post"><div class="ph">📰 ${src||'News'} <span>· 2h</span></div><div class="pt">${h}</div>${sub?`<div class="ps">${sub}</div>`:''}<div class="pf">♡ 1.2k  💬 340  ↗ Share</div></div>`:`<div class="paper"><div class="pm">${src||'THE DAILY NEWS'}</div><div class="pt">${h}</div>${sub?`<div class="ps">${sub}</div>`:''}</div>`},
@@ -33,24 +33,29 @@ function start(L){
   document.title=`${L.code} ${L.title} – LLS lesson`;
   { const t=new URLSearchParams(location.search).get('t')||L.theme||window.LLS_DEFAULT_THEME||''; if(t&&t!=='classic')document.body.classList.add('t-'+t); }
   const key='lls_lesson_'+L.code;
+  document.body.classList.add('gs');
   document.body.innerHTML=`
-  <div class="top">
-    <div class="mast"><span>${esc(L.code)}</span>${esc(L.title)}</div><div class="sub">${esc(L.book)}</div>
-    <div class="tools">
-      <button class="clock" id="clock" title="Start / pause timer (T)">0:00</button>
-      <button class="btn" id="treset" title="Reset timer">↺</button>
-      <div class="score"><span class="lab">A</span><button data-t="0" data-d="-1">−</button><b id="sc0">0</b><button data-t="0" data-d="1">+</button></div>
-      <div class="score"><span class="lab">B</span><button data-t="1" data-d="-1">−</button><b id="sc1">0</b><button data-t="1" data-d="1">+</button></div>
-      ${L.italian?'<button class="btn" id="itb" title="Italian instructions (I)">IT</button>':''}
-      <button class="btn" id="notesb" title="Teacher notes (N)">Notes</button>
-      ${L.plan||L.bio?'<button class="btn" id="stopb" title="Save where you stopped and open the register in the portal" style="background:var(--red)">⏸ I stopped here</button>':''}
-      <button class="btn" id="menub" title="All slides (M)">☰</button>
-      <button class="btn" id="fsb" title="Full screen (F)">⛶</button>
+  <div class="show">
+   <div class="pod a"><div class="name">Team A</div><div class="num" id="sc0">0</div><div class="pm"><button data-t="0" data-d="-1" aria-label="Team A minus one">−</button><button data-t="0" data-d="1" aria-label="Team A plus one">+</button></div><div class="base"></div></div>
+   <div class="centre">
+    <div class="marquee"><span class="badge"><img src="lls-logo.png" alt="London Language School"></span><span class="code">${esc(L.code)}</span><span class="ltitle">${esc(L.title)}</span><span class="book">${esc(L.book)}</span><span class="dots" id="dots"></span></div>
+    <main class="screen" id="main"></main>
+    <div class="foot">
+      <button class="clock" id="clock" title="Start / pause timer (T)">0:00</button><button class="pill" id="treset" title="Reset timer" aria-label="Reset timer">↺</button>
+      <span class="pos" id="pos"></span>
+      <span class="sp"></span>
+      ${L.italian?'<button class="pill" id="itb" title="Italian instructions (I)">IT</button>':''}
+      <button class="pill" id="notesb" title="Teacher notes (N)">Notes</button>
+      <button class="pill" id="menub" title="All slides (M)" aria-label="All slides">☰</button>
+      <button class="pill" id="fsb" title="Full screen (F)" aria-label="Full screen">⛶</button>
+      ${L.plan||L.bio?'<button class="pill stop" id="stopb" title="Save where you stopped">⏸ I stopped here</button>':''}
+      <button class="nav" id="prev" aria-label="Back">‹</button><button class="nav" id="next" aria-label="Next">›</button>
     </div>
+   </div>
+   <div class="pod b"><div class="name">Team B</div><div class="num" id="sc1">0</div><div class="pm"><button data-t="1" data-d="-1" aria-label="Team B minus one">−</button><button data-t="1" data-d="1" aria-label="Team B plus one">+</button></div><div class="base"></div></div>
   </div>
-  <main id="main"></main>
   <div class="notes" id="notes"></div>
-  <div class="nav"><button class="btn" id="prev">← Back</button><div class="prog"><i id="bar"></i></div><span id="pos"></span><span class="help">→ / space: next answer · ← back · T timer · N notes</span><button class="btn" id="next">Next →</button></div>
+  <i id="bar" hidden></i>
   <div class="menu" id="menu"><ol>${L.slides.map((s,i)=>`<li><button data-go="${i}"><b>${i+1}</b>${esc(s.stage||'')} – ${s.title}</button></li>`).join('')}</ol></div>`;
   const $=s=>document.getElementById(s);
   let cur=0,hidden=[];
@@ -66,10 +71,13 @@ function start(L){
 
   /* scores */
   const sc=[0,0];
-  document.querySelectorAll('.score button').forEach(b=>b.onclick=()=>{const t=+b.dataset.t;sc[t]=Math.max(0,sc[t]+(+b.dataset.d));$('sc'+t).textContent=sc[t]});
+  const add=(t,d)=>{sc[t]=Math.max(0,sc[t]+d);const el=$('sc'+t);el.textContent=sc[t];if(d>0){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}};
+  document.querySelectorAll('.pm button').forEach(b=>b.onclick=()=>add(+b.dataset.t,+b.dataset.d));
+  document.addEventListener('click',e=>{const g=e.target.closest('.give button');if(!g)return;e.stopPropagation();add(+g.dataset.t,1);g.parentNode.querySelectorAll('button').forEach(x=>x.classList.add('done'))},true);
 
   /* slide render */
   function render(i,fromEnd){
+    document.querySelectorAll('#main audio').forEach(a=>{try{a.pause()}catch(e){}});
     cur=Math.max(0,Math.min(L.slides.length-1,i));
     const s=L.slides[cur];
     $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div>
@@ -85,19 +93,22 @@ function start(L){
       const p=new URLSearchParams({autoplay:1,rel:0,start:f.dataset.s||0});if(+f.dataset.e)p.set('end',f.dataset.e);
       f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?${p}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`});
     if(s.deck)deck(s.deck);
+    document.querySelectorAll('#main [data-aud]').forEach(w=>{const au=w.querySelector('audio'),d=w.querySelector('.disc'),lab=w.querySelector('.lab'),bar=w.querySelector('.abar i');
+      d.onclick=e=>{e.stopPropagation();au.paused?au.play():au.pause()};au.onplay=()=>{d.classList.add('spin');lab.textContent='❚❚'};au.onpause=()=>{d.classList.remove('spin');lab.textContent='▶'};au.ontimeupdate=()=>{bar.style.width=(au.currentTime/(au.duration||1)*100)+'%'};
+      w.querySelectorAll('.speeds button').forEach(b=>b.onclick=e=>{e.stopPropagation();w.querySelectorAll('.speeds button').forEach(x=>x.classList.toggle('on',x===b));au.src=b.dataset.src;au.play()})});
     document.querySelectorAll('#main [data-match]').forEach(m=>{let pick=null;
       m.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;e.stopPropagation();
         if(b.classList.contains('mw')){m.querySelectorAll('.mw').forEach(x=>x.classList.remove('pick'));b.classList.add('pick');pick=b;return}
         if(!pick)return;if(pick.dataset.k===b.dataset.k){pick.classList.add('ok');b.classList.add('ok');b.prepend(Object.assign(document.createElement('b'),{textContent:pick.querySelector('b').textContent+' '}));pick.classList.remove('pick');pick=null}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600)}};
       const sb=m.nextElementSibling;if(sb&&sb.classList.contains('mshow'))sb.onclick=e=>{e.stopPropagation();m.querySelectorAll('.mw').forEach(w=>{if(w.classList.contains('ok'))return;const d=m.querySelector(`.md[data-k="${w.dataset.k}"]`);w.classList.add('ok');d.classList.add('ok');d.prepend(Object.assign(document.createElement('b'),{textContent:w.querySelector('b').textContent+' '}))})}});
     $('pos').textContent=`${cur+1} / ${L.slides.length}`;
-    $('bar').style.width=`${(cur+1)/L.slides.length*100}%`;
+    $('dots').innerHTML=L.slides.map((_,k)=>`<i class="${k<cur?'d':k===cur?'n':''}"></i>`).join('');
     setT(s.min);
     try{localStorage.setItem(key,cur)}catch(e){}
     if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
     window.scrollTo(0,0);
   }
-  function reveal(el){if(!el.classList.contains('hid'))return;el.classList.remove('hid');el.classList.add('new');hidden=hidden.filter(x=>x!==el)}
+  function reveal(el){if(!el.classList.contains('hid'))return;el.classList.remove('hid');el.classList.add('new');hidden=hidden.filter(x=>x!==el);if(/team/i.test(L.slides[cur].mode||'')&&!el.classList.contains('nohint')&&!el.querySelector('.give'))el.insertAdjacentHTML('beforeend','<span class="give"><button data-t="0">+A</button><button data-t="1">+B</button></span>')}
   function next(){const h=hidden.find(x=>x.classList.contains('hid'));if(h){reveal(h);h.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(cur<L.slides.length-1)render(cur+1)}
   function prev(){if(cur>0)render(cur-1,true)}
 
