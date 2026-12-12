@@ -197,3 +197,16 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center;background:var
 .cm textarea,.rvend pre{width:100%;min-height:60px;font:16px/1.4 var(--body);border:2px solid var(--a);border-radius:12px;padding:8px;background:#fff;margin-top:4px}
 .rvend pre{white-space:pre-wrap;border-color:var(--night)}
 .rvend .btn{border-radius:999px;padding:8px 18px;background:var(--night);color:#fff;font-weight:700}
+
+/* ---------- converted deck rows (slides ported from the PowerPoint decks) ---------- */
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.row>span{display:inline-block}
+.c{background:var(--mist);border-radius:12px;padding:6px 12px}
+.c.r{background:#e9f8ef;color:var(--ok);font-weight:700}
+.cn{background:var(--night);color:#fff;border-radius:9px;min-width:1.8em;height:1.8em;display:inline-grid!important;place-items:center;font:1.05em var(--disp)}
+.ch{font:1.15em var(--disp);color:var(--night);background:none;padding:2px 0}
+.cp{flex:1 1 100%;background:var(--paper);box-shadow:0 0 0 3px var(--line) inset;border-radius:16px;padding:12px 16px;line-height:1.6}
+.cw{background:#ffe9e0;color:#a33b12;border-radius:12px;padding:6px 12px;font-weight:700}
+.exbox{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;background:#fff6d6;border-radius:16px;padding:8px 14px;margin:0 0 12px}
+.exh{font:1.05em var(--disp);color:#9a6b00}
+.exl{font-weight:700}
