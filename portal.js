@@ -13802,6 +13802,6 @@ function llsRenderBiology_() {
   }).join("");
   const list = (B.chapters || []).length ? B.chapters.map((c) => `<a class="bio-ch" href="${escapeAttribute(c.url)}"><b>Ch${escapeHtml(String(c.ch))}</b> ${escapeHtml(c.title)}<span class="muted">${escapeHtml(c.pages || "")}</span></a>`).join("")
     : `<p class="muted">No chapters built as lesson pages yet.</p>`;
-  box.innerHTML = `<div class="bio-classes">${classCards}</div><h3 style="margin:18px 0 8px;">Chapters</h3><div class="bio-chs">${list}</div>
+  box.innerHTML = `<p style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;">${B.sheet ? `<a class="button button-primary" href="${escapeAttribute(B.sheet)}" target="_blank" rel="noopener">📒 Lessons & progress sheet</a>` : ""}${B.folder ? `<a class="button button-secondary" href="${escapeAttribute(B.folder)}" target="_blank" rel="noopener">📁 Biology folder</a>` : ""}</p><div class="bio-classes">${classCards}</div><h3 style="margin:18px 0 8px;">Chapters</h3><div class="bio-chs">${list}</div>
     <p class="muted" style="margin-top:14px;">“⏸ I stopped here” in a chapter saves the class and the book page. It's kept in this browser only – use the same laptop in class.</p>`;
 }

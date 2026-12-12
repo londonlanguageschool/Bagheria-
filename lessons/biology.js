@@ -2,6 +2,8 @@
    classes: the groups at Liceo Garibaldi. Add a line to chapters for every chapter built. */
 window.LLS_BIOLOGY = {
   classes: ["1G", "2G", "4G"],
+  sheet: "https://docs.google.com/spreadsheets/d/14tLl-MOoyxdd-RS3T3kc5LWFhYuTlGxBdtEiybYmUsE/edit",
+  folder: "https://drive.google.com/drive/folders/1DavYZsWm8bd3MOQTQ2JsfkD18zBHxf4k",
   chapters: [
   ]
 };
