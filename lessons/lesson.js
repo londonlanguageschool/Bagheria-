@@ -15,6 +15,13 @@ const H={
     const url=`https://www.youtube.com/watch?v=${id}${start?`&t=${start}s`:''}`;
     return `<div class="vid"><div class="frame" data-yt="${id}" data-s="${start}" data-e="${end}"><button class="play">▶ Play video here</button></div><div><p><b>${label}</b></p><p><a href="${url}" target="_blank" rel="noopener">Open on YouTube instead</a></p>${after}</div></div>`},
   audio(dir,track,label=''){return `<div class="aud"><b>🎧 ${track}</b>${label?`<span>${label}</span>`:''}<label>▶ normal <audio controls preload="none" src="audio/${dir}/${track}.mp3"></audio></label><label>🐢 slower <audio controls preload="none" src="audio/${dir}/${track}-slow.mp3"></audio></label></div>`},
+  img(src,alt,w=''){return `<img class="pic" src="${src}" alt="${alt}" style="${w?`max-width:${w}`:''}">`},
+  // newspaper cutting / social post look for headlines
+  news(h,{kind='paper',src='',sub=''}={}){return kind==='post'?`<div class="post"><div class="ph">📰 ${src||'News'} <span>· 2h</span></div><div class="pt">${h}</div>${sub?`<div class="ps">${sub}</div>`:''}<div class="pf">♡ 1.2k  💬 340  ↗ Share</div></div>`:`<div class="paper"><div class="pm">${src||'THE DAILY NEWS'}</div><div class="pt">${h}</div>${sub?`<div class="ps">${sub}</div>`:''}</div>`},
+  // tap a word, then its meaning; [[word, meaning],...]
+  match(pairs,{seed=3}={}){const idx=pairs.map((_,i)=>i);let x=seed;for(let i=idx.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=x%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]]}
+    return `<div class="match" data-match><div>${pairs.map((p,i)=>`<button class="mw" data-k="${i}"><b>${'ABCDEFGHIJKL'[i]}</b> ${p[0]}</button>`).join('')}</div><div>${idx.map(i=>`<button class="md" data-k="${i}">${pairs[i][1]}</button>`).join('')}</div></div><button class="btn mshow" style="background:var(--ink);margin-top:8px">Show all answers</button>`},
+  steps(list){return `<ol class="steps">${list.map(x=>`<li>${x}</li>`).join('')}</ol>`},
   deck(){return `<div class="deck"><div class="cardbig"></div><div class="ctl"><button class="btn" data-a="next">Next card →</button><button class="btn" data-a="hide">Hide / show</button><button class="btn" data-a="mix">Shuffle</button></div><div class="cnt help"></div></div>`},
   strip(t){return `<div class="note-strip">${t}</div>`},
   warn(t){return `<div class="warn">⚠ ${t}</div>`}
@@ -77,6 +84,11 @@ function start(L){
       const p=new URLSearchParams({autoplay:1,rel:0,start:f.dataset.s||0});if(+f.dataset.e)p.set('end',f.dataset.e);
       f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?${p}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`});
     if(s.deck)deck(s.deck);
+    document.querySelectorAll('#main [data-match]').forEach(m=>{let pick=null;
+      m.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;e.stopPropagation();
+        if(b.classList.contains('mw')){m.querySelectorAll('.mw').forEach(x=>x.classList.remove('pick'));b.classList.add('pick');pick=b;return}
+        if(!pick)return;if(pick.dataset.k===b.dataset.k){pick.classList.add('ok');b.classList.add('ok');b.prepend(Object.assign(document.createElement('b'),{textContent:pick.querySelector('b').textContent+' '}));pick.classList.remove('pick');pick=null}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600)}};
+      const sb=m.nextElementSibling;if(sb&&sb.classList.contains('mshow'))sb.onclick=e=>{e.stopPropagation();m.querySelectorAll('.mw').forEach(w=>{if(w.classList.contains('ok'))return;const d=m.querySelector(`.md[data-k="${w.dataset.k}"]`);w.classList.add('ok');d.classList.add('ok');d.prepend(Object.assign(document.createElement('b'),{textContent:w.querySelector('b').textContent+' '}))})}});
     $('pos').textContent=`${cur+1} / ${L.slides.length}`;
     $('bar').style.width=`${(cur+1)/L.slides.length*100}%`;
     setT(s.min);

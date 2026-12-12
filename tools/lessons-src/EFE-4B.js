@@ -1,4 +1,4 @@
-const {qa,cards,boxes,chips,video,strip,warn,deck}=LLS.H;
+const {qa,cards,boxes,chips,video,strip,warn,deck,audio,img,news,match,steps}=LLS.H;
 const R=s=>`<span class="red">${s}</span>`, U=s=>`<span class="u">${s}</span>`;
 LLS.start({course:'EF-A1A2',plan:'4B',code:'EFE 4B',title:'A day in the life',book:'English File Elementary · 4B From morning to night · SB pp.32–33',slides:[
 {stage:'HOMEWORK + REVISION · 4A',title:'Whose is it? Remember!',mode:'Pairs',min:4,

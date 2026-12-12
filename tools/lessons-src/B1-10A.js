@@ -1,4 +1,4 @@
-const {qa,cards,boxes,chips,video,strip,warn,deck}=LLS.H;
+const {qa,cards,boxes,chips,video,strip,warn,deck,audio,img,news,match,steps}=LLS.H;
 const R=s=>`<span class="red">${s}</span>`, U=s=>`<span class="u">${s}</span>`;
 const quiz=(cat)=>cat.map(([h,qs])=>`<div class="box"><h3>${h}</h3>${qs.map(([q,opts,ok])=>`<p>Can you tell me ${q}</p><p style="margin-left:1em">${opts.map((o,i)=>i===ok?`<span class="r" style="font-weight:800;color:var(--ok)">${'abc'[i]} ${o} ✓</span>`:`${'abc'[i]} ${o}`).join(' · ')}</p>`).join('')}</div>`).join('');
 LLS.start({course:'EF-B1',plan:'10A-1',code:'B1 10A',title:'The icon report',book:'English File B1 · 10A Idols and icons · SB pp.96–97',slides:[
