@@ -1,5 +1,5 @@
 /* LLS lesson pages – shared look (cream + black + yellow + red, palette A) */
-:root{--cream:#fbf5e6;--paper:#fffdf6;--ink:#141414;--soft:#5b5548;--yel:#ffd23f;--red:#e63022;--blue:#1f5fbf;--line:#e6dcc3;--ok:#0b7a43}
+:root{--cream:#fbf5e6;--paper:#fffdf6;--ink:#141414;--soft:#5b5548;--yel:#ffd23f;--red:#e63022;--blue:#1f5fbf;--line:#e6dcc3;--ok:#0b7a43;--bar:#141414;--btn:#2b2b2b;--boxline:#141414;--tag:#e63022;--h2:#141414}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font:clamp(17px,1.6vw,24px)/1.45 'Comic Sans MS','Comic Neue',Chalkboard,cursive;overflow-x:clip;display:flex;flex-direction:column}
@@ -9,17 +9,17 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* top bar */
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--ink);color:#fff;padding:8px 14px;font-size:16px}
+.top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;background:var(--bar);color:#fff;padding:8px 14px;font-size:16px}
 .mast{font-weight:800;font-size:20px;letter-spacing:.5px}
 .mast span{background:var(--red);padding:2px 10px;border-radius:6px;margin-right:8px}
 .sub{color:#d8d2c2}
 .tools{margin-left:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.btn{border:0;border-radius:10px;background:#2b2b2b;color:#fff;padding:6px 12px;min-height:40px;font-weight:700;font-size:15px}
+.btn{border:0;border-radius:10px;background:var(--btn);color:#fff;padding:6px 12px;min-height:40px;font-weight:700;font-size:15px}
 .btn.on{background:var(--yel);color:var(--ink)}
 .clock{font:800 22px 'Comic Sans MS','Comic Neue',Chalkboard,cursive;background:var(--yel);color:var(--ink);border-radius:10px;padding:2px 12px;min-width:84px;text-align:center}
 .clock.end{background:var(--red);color:#fff;animation:pulse 1s infinite}
 @keyframes pulse{50%{transform:scale(1.08)}}
-.score{display:flex;align-items:center;gap:4px;background:#2b2b2b;border-radius:10px;padding:2px 4px}
+.score{display:flex;align-items:center;gap:4px;background:var(--btn);border-radius:10px;padding:2px 4px}
 .score b{font:800 20px 'Comic Sans MS','Comic Neue',Chalkboard,cursive;min-width:28px;text-align:center}
 .score button{border:0;background:transparent;color:#fff;font-weight:800;min-width:30px;min-height:36px}
 .score .lab{font-size:13px;color:var(--yel);padding:0 4px}
@@ -27,9 +27,9 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 /* slide */
 main{flex:1;padding:clamp(12px,2vw,28px);max-width:1500px;width:100%;margin:0 auto}
 .head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;margin-bottom:6px}
-.tag{background:var(--red);color:#fff;font-weight:800;font-size:15px;border-radius:6px;padding:2px 10px}
+.tag{background:var(--tag);color:#fff;font-weight:800;font-size:15px;border-radius:6px;padding:2px 10px}
 .mode{font-weight:800;font-size:16px;color:var(--soft)}
-h2{font-size:clamp(30px,4.2vw,58px);line-height:1.02;margin:4px 0 12px;font-weight:800}
+h2{font-size:clamp(30px,4.2vw,58px);line-height:1.02;margin:4px 0 12px;font-weight:800;color:var(--h2)}
 .inst{background:var(--yel);border-radius:14px;padding:10px 16px;font-weight:700;margin-bottom:16px;max-width:75ch}
 .inst .it{display:none;font-weight:600;font-style:italic;margin-top:4px}
 body.it .inst .it{display:block}
@@ -65,7 +65,7 @@ body.it .inst .it{display:block}
 
 /* boxes, grammar */
 .boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
-.box{background:var(--paper);border:3px solid var(--ink);border-radius:16px;padding:12px 16px}
+.box{background:var(--paper);border:3px solid var(--boxline);border-radius:16px;padding:12px 16px}
 .box h3{margin:0 0 6px;font-size:1.05em}
 .box.y{background:#fff4c2}.box.k{background:var(--ink);color:#fff}
 .box p{margin:.3em 0}
@@ -75,7 +75,7 @@ body.it .inst .it{display:block}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{background:var(--paper);border:2px dashed var(--ink);border-radius:999px;padding:6px 14px;font-weight:700}
 .big{font:800 clamp(28px,4vw,52px)/1.1 'Comic Sans MS','Comic Neue',Chalkboard,cursive}
-.note-strip{margin-top:14px;background:var(--ink);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700}
+.note-strip{margin-top:14px;background:var(--bar);color:#fff;border-radius:12px;padding:8px 14px;font-weight:700}
 .warn{margin-top:10px;font-size:15px;color:var(--red);font-weight:700}
 
 /* video */
@@ -97,7 +97,7 @@ body.it .inst .it{display:block}
 
 /* bottom nav + notes */
 .nav{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px 14px;background:var(--paper);border-top:2px solid var(--line);font-size:15px}
-.nav .btn{background:var(--ink)}
+.nav .btn{background:var(--bar)}
 .prog{flex:1;height:8px;background:var(--line);border-radius:9px;overflow:hidden}
 .prog i{display:block;height:100%;background:var(--red)}
 .notes{display:none;background:#2b2b2b;color:#fff;font-size:16px;padding:12px 18px;white-space:pre-wrap;max-height:35vh;overflow:auto}
@@ -145,3 +145,19 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .stopbox{max-width:520px;margin:12vh auto 0;background:var(--paper);border-radius:20px;padding:20px 24px;text-align:center}
 .stopbox .ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .stopbox .btn{font-size:20px;min-width:80px;background:var(--ink)}
+
+/* ---------- looks (body.t-…) ---------- */
+/* A · Sky: Cole's screenshot – light blue, navy, white rounded cards, red numbers */
+body.t-sky{--cream:#dcf1f8;--paper:#fff;--ink:#1f2d6b;--soft:#4b5b8c;--yel:#fff4cc;--red:#e23a4a;--line:#a8d2ef;--bar:#1f2d6b;--btn:#33479a;--boxline:#a8d2ef;--tag:#e23a4a;--h2:#1f2d6b}
+body.t-sky h2{text-transform:uppercase;letter-spacing:.5px}
+body.t-sky .qa li,body.t-sky .card,body.t-sky .box,body.t-sky .match button,body.t-sky .steps li{border-radius:20px;border-width:3px}
+body.t-sky .inst{border:3px solid #f3d36b}
+body.t-sky .chip{border-style:solid;border-color:var(--line);background:#fff}
+/* B · Christmas card / Home Alone: cream, white cards with soft shadows, red headings */
+body.t-home{--cream:#fff8e7;--paper:#fff;--ink:#1d2433;--soft:#5c6270;--yel:#fff3c4;--red:#c62828;--line:#efe6d2;--bar:#c62828;--btn:#9f1f1f;--boxline:#efe6d2;--tag:#1b5e20;--h2:#c62828}
+body.t-home .qa li,body.t-home .card,body.t-home .box,body.t-home .steps li{border:0;box-shadow:0 2px 10px rgba(0,0,0,.09);border-radius:14px}
+body.t-home .nav{border-top:3px solid #ffc93c}
+/* C · School brand: like the portal and IELTS test – navy, sky blue, yellow */
+body.t-brand{--cream:#f4f9ff;--paper:#fff;--ink:#0f1b3d;--soft:#51607f;--yel:#ffd23f;--red:#e8452c;--line:#dfe9f5;--bar:#16275c;--btn:#22377a;--boxline:#3fb3f0;--tag:#3fb3f0;--h2:#16275c}
+body.t-brand .qa li,body.t-brand .card,body.t-brand .box{border-radius:16px}
+body.t-brand .qa .n{color:#3fb3f0}

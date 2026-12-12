@@ -31,6 +31,7 @@ const H={
 function start(L){
   if(location.hash==='#review')return review(L);
   document.title=`${L.code} ${L.title} – LLS lesson`;
+  { const t=new URLSearchParams(location.search).get('t')||L.theme||window.LLS_DEFAULT_THEME||''; if(t&&t!=='classic')document.body.classList.add('t-'+t); }
   const key='lls_lesson_'+L.code;
   document.body.innerHTML=`
   <div class="top">
