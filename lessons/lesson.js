@@ -22,6 +22,7 @@ const H={
 
 /* ---------- player ---------- */
 function start(L){
+  if(location.hash==='#review')return review(L);
   document.title=`${L.code} ${L.title} – LLS lesson`;
   const key='lls_lesson_'+L.code;
   document.body.innerHTML=`
@@ -120,6 +121,16 @@ function start(L){
   let first=parseInt(location.hash.slice(1))-1;
   if(!(first>=0)){try{first=+localStorage.getItem(key)||0}catch(e){first=0}}
   render(first);
+}
+function review(L){
+  document.title=`REVIEW ${L.code} ${L.title}`;
+  document.body.innerHTML=`<div class="top"><div class="mast"><span>${esc(L.code)}</span>Review: ${esc(L.title)}</div><div class="sub">All slides, answers shown. Write a comment under any slide, then copy.</div><div class="tools"><a class="btn" href="#1" onclick="location.hash='#1';location.reload();return false">Back to teaching</a></div></div>
+  <main>${L.slides.map((s,i)=>`<section class="rv"><div class="head"><span class="tag">Slide ${i+1}</span><span class="tag" style="background:var(--ink)">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span></div><h2>${s.title}</h2>${s.inst?`<div class="inst">${s.inst}</div>`:''}<div class="body">${s.deck?s.deck.map(c=>`<span class="chip">${c[0]}</span> `).join(''):(s.body||'')}</div><label class="cm">💬 Comment on slide ${i+1}<textarea data-i="${i}" placeholder="e.g. too crowded / text too small / wrong answer / missing exercise"></textarea></label></section>`).join('')}
+  <div class="rvend"><button class="btn" id="cp">Copy my comments</button><pre id="out"></pre></div></main>`;
+  document.querySelectorAll('.rv .play').forEach(b=>b.disabled=true);
+  const build=()=>[`REVIEW ${L.code} ${L.title}`,...[...document.querySelectorAll('.rv textarea')].filter(t=>t.value.trim()).map(t=>`Slide ${+t.dataset.i+1} (${L.slides[t.dataset.i].title.replace(/<[^>]+>/g,'')}): ${t.value.trim()}`)].join('\n');
+  const out=document.getElementById('out');document.addEventListener('input',()=>out.textContent=build());
+  document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(build());e.target.textContent='Copied ✓ – paste it in the chat'}catch(_){e.target.textContent='Select the text below and copy it'}};
 }
 window.LLS={H,start};
 })();
