@@ -1,7 +1,7 @@
 const {qa,cards,boxes,chips,video,strip,warn,deck,audio}=LLS.H;
 const R=s=>`<span class="red">${s}</span>`, U=s=>`<span class="u">${s}</span>`, G=s=>`<span class="gap r">${s}</span>`;
 const A=t=>audio('B1-8A-2',t);
-LLS.start({code:'B1 8A-2',title:'Dragons\' Den',book:'English File B1 (green) · 8A The right job for you · SB pp.78–79',slides:[
+LLS.start({course:'EF-B1',plan:'8A-2',code:'B1 8A-2',title:'Dragons\' Den',book:'English File B1 (green) · 8A The right job for you · SB pp.78–79',slides:[
 {stage:'OPENING',title:'You have 3 minutes to sell an idea. What is it?',mode:'Class',min:2,
  inst:'Think for 30 seconds. What would you sell? Have you ever seen a programme like this?',it:'Hai 3 minuti per vendere un\'idea. Qual è?',
  body:boxes([{h:'Today you\'re going to…',html:'<p>👀 read about a TV show for entrepreneurs</p><p>🎧 listen to a contestant\'s story</p><p>🔍 spot -ing and to + infinitive in real speech</p><p>📖 listen to a class story and answer questions</p><p>💬 pitch your own product to the ‘Dragons’</p>'},{c:'y',h:'Example',html:'<p class="r">I\'d sell an app that finds free parking in Palermo – everybody needs it!</p>'}]),

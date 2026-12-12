@@ -35,6 +35,7 @@ function start(L){
       <div class="score"><span class="lab">B</span><button data-t="1" data-d="-1">−</button><b id="sc1">0</b><button data-t="1" data-d="1">+</button></div>
       ${L.italian?'<button class="btn" id="itb" title="Italian instructions (I)">IT</button>':''}
       <button class="btn" id="notesb" title="Teacher notes (N)">Notes</button>
+      ${L.plan?'<button class="btn" id="stopb" title="Save where you stopped and open the register in the portal" style="background:var(--red)">⏸ I stopped here</button>':''}
       <button class="btn" id="menub" title="All slides (M)">☰</button>
       <button class="btn" id="fsb" title="Full screen (F)">⛶</button>
     </div>
@@ -102,6 +103,14 @@ function start(L){
   $('next').onclick=next;$('prev').onclick=prev;
   $('notesb').onclick=()=>{document.body.classList.toggle('shownotes');$('notesb').classList.toggle('on')};
   if($('itb'))$('itb').onclick=()=>{document.body.classList.toggle('it');$('itb').classList.toggle('on')};
+  let armed=0;
+  if($('stopb'))$('stopb').onclick=()=>{
+    const n=cur+1,b=$('stopb');
+    if(armed!==n){armed=n;b.textContent=`Tap again: stopped at slide ${n}?`;setTimeout(()=>{if(armed===n){armed=0;b.textContent='⏸ I stopped here'}},4000);return}
+    try{localStorage.setItem('lls_web_stop',JSON.stringify({course:L.course,plan:L.plan,slide:n,at:Date.now()}))}catch(e){}
+    b.textContent=`✓ Slide ${n} saved – opening the portal…`;
+    setTimeout(()=>{location.href='../portal.html#lesson'},600);
+  };
   $('menub').onclick=()=>$('menu').classList.add('on');
   $('menu').onclick=e=>{const b=e.target.closest('[data-go]');$('menu').classList.remove('on');if(b)render(+b.dataset.go)};
   $('fsb').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};

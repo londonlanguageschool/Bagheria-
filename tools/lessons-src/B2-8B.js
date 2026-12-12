@@ -1,7 +1,7 @@
 const {qa,cards,boxes,chips,video,strip,warn,deck}=LLS.H;
 const R=s=>`<span class="red">${s}</span>`, U=s=>`<span class="u">${s}</span>`;
 const stress=w=>`<div class="card" style="text-align:center"><div class="q">${w[0]}</div><span class="a r">${w[1]}</span></div>`;
-LLS.start({code:'B2 8B',title:'Fake news',book:'English File Upper-intermediate (orange) · 8B Fake news · SB pp.80–83',slides:[
+LLS.start({course:'EF-B2',plan:'8B',code:'B2 8B',title:'Fake news',book:'English File Upper-intermediate (orange) · 8B Fake news · SB pp.80–83',slides:[
 {stage:'HOMEWORK CHECK',title:'First: homework',mode:'Pairs',min:4,
  inst:'Open your Workbook at 8A (Cutting crime). Swap with a partner. Check together. Who has a question?',it:'Aprite il Workbook a 8A. Scambiatelo con un compagno e controllate insieme.',
  body:boxes([{h:'Check',html:'<p>Workbook 8A · Grammar Bank 8A p.146 · Writing</p>'},{c:'y',h:'Only discuss',html:'<p>the answers you DISAGREE on.</p>'}]),

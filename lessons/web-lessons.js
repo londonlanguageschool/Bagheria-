@@ -1,0 +1,8 @@
+/* Web lesson pages, by course + plan id (as in lesson-plans.js). The portal shows "▶ Open lesson page" for these.
+   Add a line here for every new lesson page. */
+window.LLS_WEB_LESSONS = {
+  "EF-B1|8A-2": "lessons/B1-8A-2-dragons-den.html",
+  "EF-B1|10A-1": "lessons/B1-10A-idols-and-icons.html",
+  "EF-B2|8B": "lessons/B2-8B-fake-news.html",
+  "EF-A1A2|4B": "lessons/EFE-4B-morning-to-night.html"
+};

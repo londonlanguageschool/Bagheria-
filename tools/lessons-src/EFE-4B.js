@@ -1,6 +1,6 @@
 const {qa,cards,boxes,chips,video,strip,warn,deck}=LLS.H;
 const R=s=>`<span class="red">${s}</span>`, U=s=>`<span class="u">${s}</span>`;
-LLS.start({code:'EFE 4B',title:'A day in the life',book:'English File Elementary · 4B From morning to night · SB pp.32–33',slides:[
+LLS.start({course:'EF-A1A2',plan:'4B',code:'EFE 4B',title:'A day in the life',book:'English File Elementary · 4B From morning to night · SB pp.32–33',slides:[
 {stage:'HOMEWORK + REVISION · 4A',title:'Whose is it? Remember!',mode:'Pairs',min:4,
  inst:'1 Show your partner Workbook p.26. 2 Answer the riddles – then tap.',it:'1 Mostra al compagno il Workbook p.26. 2 Rispondi agli indovinelli – poi clicca.',
  body:qa([['My mother\'s sister is my…','aunt'],['My brother\'s son is my…','nephew'],['My aunt\'s daughter is my…','cousin'],['My father\'s father is my…','grandfather'],['Whose phone is this? (Anna)','It\'s Anna\'s.']]),

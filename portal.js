@@ -11771,6 +11771,24 @@ function llsPlanTaught_(entries) {
   return out;
 }
 // Lessons started but not finished: { code: {slide, date, teacher} } – only if no later entry finished it.
+// 12 Dec (owner): web lesson pages (lessons/web-lessons.js) – the page link for a course + plan, and the
+// "⏸ I stopped here" button there, which leaves {course, plan, slide, at} in localStorage for the register.
+function llsWebLesson_(cls, plan) {
+  const map = window.LLS_WEB_LESSONS || {};
+  return cls && plan && map[cls.book + "|" + plan.id] ? map[cls.book + "|" + plan.id] : "";
+}
+function llsApplyWebStop_(cls, plan) {
+  let p = null;
+  try { p = JSON.parse(localStorage.getItem("lls_web_stop") || "null"); } catch (_) { return; }
+  if (!p || !cls || !plan) return;
+  if (Date.now() - (Number(p.at) || 0) > 18 * 3600 * 1000) { try { localStorage.removeItem("lls_web_stop"); } catch (_) {} return; }
+  if (p.course !== cls.book || p.plan !== plan.id) return;
+  const n = Number(p.slide);
+  try { localStorage.removeItem("lls_web_stop"); } catch (_) {}
+  if (!(n >= 1 && n <= 400)) return;
+  llsSetProgress_(n, "slide"); llsLesson.stopKindSet = true; llsLesson.noteTouched = true;
+  showToast(`From the lesson page: you stopped at slide ${n}. Check the register, then press Save lesson.`, "success");
+}
 function llsPlanPartial_(taught) {
   const out = {};
   Object.entries(taught).forEach(([code, list]) => {
@@ -11919,6 +11937,8 @@ function llsRenderPlanPanel() {
         <input type="text" id="planSkipOther" maxlength="80" placeholder="Write the reason" hidden>
         <div class="today-form-btns"><button type="button" class="button button-primary" data-plan-save="skip">⏭ Skip: move to the next lesson</button><button type="button" class="button button-secondary" data-plan-form="">Cancel</button></div>
       </div>`) : "";
+  // 12 Dec (owner): "⏸ I stopped here" on a lesson page (lessons/*.html) fills in where the class stopped.
+  llsApplyWebStop_(cls, picked);
   // 14 Oct (owner): simpler step 2 – the lesson, then two questions: what did you teach? did you finish it?
   const showFinish = sel === "plan" || sel === "other" || sel === "after";
   const stopN = Number(value("lessonStopSlide")) || 0;
@@ -11965,6 +11985,7 @@ function llsRenderPlanPanel() {
     om.pcm ? `<a class="row-action" href="${escapeAttribute(om.pcm)}" target="_blank" rel="noopener">🖨 Photocopiables</a>` : ""].join("") : "";
   if (opBox) opBox.innerHTML = opPlan ? `<div class="start-open">
       <span class="start-k">${escapeHtml(opPlan.id)} ${escapeHtml(opPlan.title)}:</span>
+      ${(() => { const wu = llsWebLesson_(cls, opPlan); if (!wu) return ""; const rs = part && part.kind !== "page" && opPlan.id === next.id ? part.slide : 0; return `<a class="button button-primary" href="${escapeAttribute(wu)}#${rs || 1}">▶ Open lesson page${rs ? " at slide " + rs : ""}</a>`; })()}
       ${ovb ? `<button type="button" class="button button-primary" data-view-deck="${escapeAttribute(ovb)}" data-view-title="${escapeAttribute(opPlan.id + " " + opPlan.title)}"${part && part.kind !== "page" && opPlan.id === next.id ? ` data-view-stop="${part.slide}"` : ""}>${part && part.kind !== "page" && opPlan.id === next.id ? "▶ Resume lesson at slide " + part.slide : "▶ Open lesson slides"}</button>` : ""}
       ${om.slides ? `<a class="button button-secondary" href="${escapeAttribute(om.slides)}" target="_blank" rel="noopener">⬇ Download PowerPoint</a>` : ""}
       ${!ovb && !om.slides ? `<span class="muted">No slides for this lesson yet – teach from the book (${escapeHtml(opPlan.pages || "Student's Book")}). At the end, write the <b>page</b> where you stopped.</span>` : ""}

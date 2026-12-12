@@ -1,7 +1,7 @@
 const {qa,cards,boxes,chips,video,strip,warn,deck}=LLS.H;
 const R=s=>`<span class="red">${s}</span>`, U=s=>`<span class="u">${s}</span>`;
 const quiz=(cat)=>cat.map(([h,qs])=>`<div class="box"><h3>${h}</h3>${qs.map(([q,opts,ok])=>`<p>Can you tell me ${q}</p><p style="margin-left:1em">${opts.map((o,i)=>i===ok?`<span class="r" style="font-weight:800;color:var(--ok)">${'abc'[i]} ${o} ✓</span>`:`${'abc'[i]} ${o}`).join(' · ')}</p>`).join('')}</div>`).join('');
-LLS.start({code:'B1 10A',title:'The icon report',book:'English File B1 · 10A Idols and icons · SB pp.96–97',slides:[
+LLS.start({course:'EF-B1',plan:'10A-1',code:'B1 10A',title:'The icon report',book:'English File B1 · 10A Idols and icons · SB pp.96–97',slides:[
 {stage:'HOMEWORK + REVISION',title:'Who said it?',mode:'Pairs',min:5,
  inst:'First: show your Workbook PE5 homework to a partner. Then: Rob, Jenny, Paul or Don? Say the line like them!',
  body:qa([['“It\'s not like you want to marry her.”','Paul'],['“I\'ll even buy the ticket.”','Rob'],['“I don\'t know if this is going to work out.”','Jenny'],['“Can you tell me what you decided at the last meeting?”','Don'],['“Well, that\'s a start, I guess.”','Jenny'],['“What if I proposed to you?”','Rob']],{cols:2})+strip('Bonus point (use the A/B scores at the top) for saying it with the right emotion!'),
