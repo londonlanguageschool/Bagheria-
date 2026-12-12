@@ -6,7 +6,7 @@
 :root{--night:#231a5a;--night2:#2f2477;--gold:#ffc93c;--a:#ff6b5b;--b:#25c2cc;--paper:#fffdf5;--ink:#1d1640;--ok:#27ae60}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:radial-gradient(120% 90% at 50% 0%,#3a2d8f 0%,var(--night) 55%);color:#fff;font:clamp(17px,1.4vw,23px)/1.4 'Comic Sans MS','Comic Neue',cursive;overflow:hidden}
+body{margin:0;background:radial-gradient(120% 90% at 50% 0%,var(--glow,#3a2d8f) 0%,var(--night) 55%);color:#fff;font:clamp(17px,1.4vw,23px)/1.4 'Comic Sans MS','Comic Neue',cursive;overflow:hidden}
 button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 .d{font-family:'Lilita One','Comic Sans MS',cursive;font-weight:400;letter-spacing:.3px}
@@ -14,6 +14,11 @@ button:focus-visible{outline:4px solid var(--gold);outline-offset:3px}
 
 .show{position:fixed;inset:0;display:grid;grid-template-columns:150px minmax(0,1fr) 150px;gap:18px;padding:16px}
 @media(max-width:900px){.show{grid-template-columns:90px minmax(0,1fr) 90px;gap:8px;padding:8px}}
+/* colour options (?p=…) */
+body.p-london{--night:#14204f;--night2:#1d2c66;--glow:#2b3f8c;--gold:#ffd23f;--a:#e63946;--b:#3fb3f0;--paper:#ffffff;--ink:#14204f}
+body.p-sky{--night:#1676c4;--night2:#1d86d9;--glow:#5cc4ff;--gold:#ffd23f;--a:#ff7a1a;--b:#8a4dff;--paper:#ffffff;--ink:#12305a}
+body.p-jungle{--night:#0d5c4f;--night2:#127263;--glow:#1fa58c;--gold:#ffd23f;--a:#ff6b5b;--b:#ffa62b;--paper:#fffdf5;--ink:#0b3b33}
+body.p-candy{--night:#b0186f;--night2:#c42a83;--glow:#ff5fa8;--gold:#ffe066;--a:#ff8a00;--b:#24c6dc;--paper:#ffffff;--ink:#4a0b31}
 /* team podiums */
 .pod{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:10px;padding-bottom:10px}
 .pod .name{font-size:22px}
@@ -162,7 +167,7 @@ const S=[
  body:()=>{const P=[['💍','Tingatang','£500,000','Silver jewellery to show that you\'re single.','out','I\'m out','A failure'],['⌚','Slappie watches','£50,000 for 25%','Cheap watches with straps and faces you can change.','in','Invest','A success'],['🪮','Tangle Teezer','£80,000 for 15%','A brightly coloured hairbrush for untangling hair.','out','I\'m out','…but a huge success!']];
   return `<div class="prods">${P.map((p,i)=>`<div class="prod" data-i="${i}" data-r="${p[4]}"><div class="pic">${p[0]}</div><h3 class="d">${p[1]}</h3><div class="ask d">${p[2]}</div><p>${p[3]}</p><div class="vote">${[0,1].map(t=>`<div data-t="${t}"><b style="background:var(--${t?'b':'a'})">${t?'B':'A'}</b><button data-v="in">Invest</button><button data-v="out">I'm out</button></div>`).join('')}</div><div class="verdict ${p[4]} d">${p[5]}<small>${p[6]}</small></div></div>`).join('')}</div><button class="go d" id="go">Reveal</button>`}}
 ];
-let cur=0;const sc=[0,0];
+let cur=0;const sc=[0,0];{const p=new URLSearchParams(location.search).get('p');if(p)document.body.classList.add('p-'+p)}
 function add(t,d){sc[t]=Math.max(0,sc[t]+d);const el=$('#s'+t);el.textContent=sc[t];el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}
 function render(){const s=S[cur];
  $('#screen').innerHTML=`<h1 class="d">${s.title}</h1><p class="how">${s.how} <i>🇮🇹 ${s.it}</i></p>${s.body()}`;

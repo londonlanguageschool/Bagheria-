@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Game show – choose the colours</title><meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#f3f3f3;font:17px/1.4 'Comic Sans MS','Comic Neue',cursive;color:#141414}
+header{padding:14px 18px;background:#fff;border-bottom:2px solid #ddd;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;position:sticky;top:0;z-index:2}
+h1{margin:0;font-size:24px}
+header button{font:inherit;border:2px solid #141414;background:#fff;border-radius:999px;padding:5px 14px;cursor:pointer}
+header button.on{background:#ffd23f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,560px),1fr));gap:16px;padding:16px}
+.opt{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.12)}
+.opt h2{margin:0;padding:10px 14px;font-size:20px;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.opt h2 a{font-size:15px;color:#1f5fbf}
+.frame{position:relative;width:100%;aspect-ratio:1366/768;overflow:hidden}
+.frame iframe{position:absolute;top:0;left:0;width:1366px;height:768px;border:0;transform-origin:0 0;pointer-events:none}
+.opt p{margin:0;padding:8px 14px 14px;font-size:15px;color:#555}
+</style></head><body>
+<header><h1>Game show: choose the colours</h1><span>Screen:</span>
+<button data-s="1">Opening</button><button data-s="2">Words</button><button data-s="3" class="on">Gaps</button><button data-s="4">Listening</button><button data-s="5">Invest</button></header>
+<div class="grid" id="g"></div>
+<script>
+{
+const P=[['london','1 · London','The logo\'s colours: navy, Big Ben red and sky blue, with yellow.'],['sky','2 · Sky','Bright daytime blue, orange v purple teams.'],['jungle','3 · Jungle','Deep green studio, coral v orange teams.'],['candy','4 · Candy','Pink studio, orange v turquoise teams.'],['','5 · As before','The purple version you chose.']];
+let s=3;const g=document.getElementById('g');
+const fit=()=>document.querySelectorAll('.frame').forEach(f=>f.querySelector('iframe').style.transform=`scale(${f.clientWidth/1366})`);
+function draw(){g.innerHTML=P.map(([p,n,d])=>`<div class="opt"><h2>${n}<a href="design-b.html${p?'?p='+p:''}#${s}" target="_blank" rel="noopener">Open full screen ↗</a></h2><div class="frame"><iframe src="design-b.html${p?'?p='+p:''}#${s}" title="${n}" tabindex="-1"></iframe></div><p>${d}</p></div>`).join('');fit()}
+document.querySelector('header').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;s=+b.dataset.s;document.querySelectorAll('header button').forEach(x=>x.classList.toggle('on',x===b));draw()};
+addEventListener('resize',fit);draw();
+}
+</script></body></html>
