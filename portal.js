@@ -39,7 +39,8 @@ const PAGE_TITLES = {
   enquiries: "Enquiries",
   teachers: "Teachers",
   reports: "Reports",
-  settings: "Settings"
+  settings: "Settings",
+  biology: "Biology (IGCSE)"
 };
 
 const CHART_COLOURS = [
@@ -253,7 +254,7 @@ function navigateTo(page, updateHash = true) {
     page = "dashboard";
   }
   // V22: teachers only see the teaching pages.
-  if (typeof llsIsTeacher === "function" && llsIsTeacher() && LLS_TEACHER_PAGES.indexOf(page) === -1) {
+  if (typeof llsIsTeacher === "function" && llsIsTeacher() && LLS_TEACHER_PAGES.indexOf(page) === -1 && !(page === "biology" && llsIsColin_())) {
     page = "dashboard";
   }
 
@@ -302,6 +303,7 @@ function navigateTo(page, updateHash = true) {
   }
 
   if (page === "timetable" && typeof llsRenderTimetable === "function") llsRenderTimetable();
+  if (page === "biology") llsRenderBiology_();
 
   window.scrollTo({
     top: 0,
@@ -7884,9 +7886,11 @@ function llsApplyRole() {
     if (avatar) avatar.textContent = (session.name || "T").trim().charAt(0).toUpperCase();
   }
   document.querySelectorAll('#userDropdown [data-page-target="settings"]').forEach((b) => { b.hidden = true; });
+  // 12 Dec (owner): Biology (IGCSE) – only in Colin's own teacher login, separate from the school.
+  if (llsIsColin_() && byId("bioNav")) byId("bioNav").hidden = false;
   if (byId("homeworkLogoutButton")) byId("homeworkLogoutButton").hidden = true;
   const page = (location.hash || "").replace("#", "");
-  if (!page || page === "dashboard" || LLS_TEACHER_PAGES.indexOf(page) === -1) navigateTo("lesson");
+  if (!page || page === "dashboard" || (LLS_TEACHER_PAGES.indexOf(page) === -1 && !(page === "biology" && llsIsColin_()))) navigateTo("lesson");
 }
 
 // Teachers: class cards get "Change unit" instead of Edit / delete.
@@ -13770,4 +13774,34 @@ function llsRenderPrevMissing_() {
       ${mine ? "" : `<span class="muted">or ask <strong>${escapeHtml(who || "the teacher")}</strong> what they did</span>`}
     </div></div>`;
   byId("lessonPrevFill")?.addEventListener("click", () => llsGoToLesson(cls.id, prev));
+}
+
+
+/* =========================================================
+   12 Dec 2026 (owner): BIOLOGY (IGCSE) – Colin's own page. Links to the web chapter lessons
+   (lessons/biology.js) and, per class, where he stopped (book page), saved by the
+   "⏸ I stopped here" button in the lesson page (localStorage "lls_bio_stops", this browser only).
+   No registers, grades or school data.
+========================================================= */
+function llsIsColin_() {
+  const s = typeof llsGetTeacherSession === "function" ? llsGetTeacherSession() : null;
+  return !!(s && llsIsTeacher() && String(s.name || "").trim().split(/\s+/)[0].toLowerCase() === "colin");
+}
+function llsRenderBiology_() {
+  const box = byId("bioList"); if (!box) return;
+  const B = window.LLS_BIOLOGY || { classes: [], chapters: [] };
+  let stops = {};
+  try { stops = JSON.parse(localStorage.getItem("lls_bio_stops") || "{}") || {}; } catch (_) { stops = {}; }
+  const chap = (n) => B.chapters.find((c) => Number(c.ch) === Number(n));
+  const when = (t) => t ? new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "";
+  const classCards = (B.classes || []).map((k) => {
+    const st = stops[k]; const c = st && chap(st.ch);
+    return `<div class="bio-class"><strong>${escapeHtml(k)}</strong>${st
+      ? `<span>Stopped at <b>Ch${escapeHtml(String(st.ch))} · p.${escapeHtml(String(st.page || "?"))}</b> (${escapeHtml(when(st.at))})</span>${c ? `<a class="button button-primary" href="${escapeAttribute(c.url)}#${Number(st.slide) || 1}">▶ Continue</a>` : ""}`
+      : `<span class="muted">No stop saved yet on this device.</span>`}</div>`;
+  }).join("");
+  const list = (B.chapters || []).length ? B.chapters.map((c) => `<a class="bio-ch" href="${escapeAttribute(c.url)}"><b>Ch${escapeHtml(String(c.ch))}</b> ${escapeHtml(c.title)}<span class="muted">${escapeHtml(c.pages || "")}</span></a>`).join("")
+    : `<p class="muted">No chapters built as lesson pages yet.</p>`;
+  box.innerHTML = `<div class="bio-classes">${classCards}</div><h3 style="margin:18px 0 8px;">Chapters</h3><div class="bio-chs">${list}</div>
+    <p class="muted" style="margin-top:14px;">“⏸ I stopped here” in a chapter saves the class and the book page. It's kept in this browser only – use the same laptop in class.</p>`;
 }

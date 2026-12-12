@@ -42,7 +42,7 @@ function start(L){
       <div class="score"><span class="lab">B</span><button data-t="1" data-d="-1">−</button><b id="sc1">0</b><button data-t="1" data-d="1">+</button></div>
       ${L.italian?'<button class="btn" id="itb" title="Italian instructions (I)">IT</button>':''}
       <button class="btn" id="notesb" title="Teacher notes (N)">Notes</button>
-      ${L.plan?'<button class="btn" id="stopb" title="Save where you stopped and open the register in the portal" style="background:var(--red)">⏸ I stopped here</button>':''}
+      ${L.plan||L.bio?'<button class="btn" id="stopb" title="Save where you stopped and open the register in the portal" style="background:var(--red)">⏸ I stopped here</button>':''}
       <button class="btn" id="menub" title="All slides (M)">☰</button>
       <button class="btn" id="fsb" title="Full screen (F)">⛶</button>
     </div>
@@ -71,7 +71,7 @@ function start(L){
   function render(i,fromEnd){
     cur=Math.max(0,Math.min(L.slides.length-1,i));
     const s=L.slides[cur];
-    $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span></div>
+    $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div>
       <h2>${s.title}</h2>
       ${s.inst?`<div class="inst">${s.inst}${s.it?`<div class="it">🇮🇹 ${s.it}</div>`:''}</div>`:''}
       <div class="body">${s.body||''}</div>
@@ -116,7 +116,16 @@ function start(L){
   $('notesb').onclick=()=>{document.body.classList.toggle('shownotes');$('notesb').classList.toggle('on')};
   if($('itb'))$('itb').onclick=()=>{document.body.classList.toggle('it');$('itb').classList.toggle('on')};
   let armed=0;
-  if($('stopb'))$('stopb').onclick=()=>{
+  if($('stopb')&&L.bio)$('stopb').onclick=()=>{
+    const n=cur+1,s=L.slides[cur],pg=s.page||'';
+    const d=document.createElement('div');d.className='menu on';
+    d.innerHTML=`<div class="stopbox"><h3>⏸ Stopped at slide ${n}${pg?` · book p.${pg}`:''}</h3><p>Which class?</p><div class="ctl">${L.bio.classes.map(c=>`<button class="btn" data-c="${c}">${c}</button>`).join('')}<button class="btn" data-c="">Cancel</button></div></div>`;
+    document.body.appendChild(d);
+    d.onclick=e=>{const b=e.target.closest('[data-c]');if(!b&&e.target!==d)return;d.remove();if(!b||!b.dataset.c)return;
+      try{const m=JSON.parse(localStorage.getItem('lls_bio_stops')||'{}')||{};m[b.dataset.c]={ch:L.bio.ch,page:pg,slide:n,at:Date.now()};localStorage.setItem('lls_bio_stops',JSON.stringify(m))}catch(err){}
+      $('stopb').textContent=`✓ ${b.dataset.c}: p.${pg||'?'} saved`;setTimeout(()=>{location.href='../portal.html#biology'},600)};
+  };
+  else if($('stopb'))$('stopb').onclick=()=>{
     const n=cur+1,b=$('stopb');
     if(armed!==n){armed=n;b.textContent=`Tap again: stopped at slide ${n}?`;setTimeout(()=>{if(armed===n){armed=0;b.textContent='⏸ I stopped here'}},4000);return}
     try{localStorage.setItem('lls_web_stop',JSON.stringify({course:L.course,plan:L.plan,slide:n,at:Date.now()}))}catch(e){}
@@ -146,7 +155,7 @@ function start(L){
 function review(L){
   document.title=`REVIEW ${L.code} ${L.title}`;
   document.body.innerHTML=`<div class="top"><div class="mast"><span>${esc(L.code)}</span>Review: ${esc(L.title)}</div><div class="sub">All slides, answers shown. Write a comment under any slide, then copy.</div><div class="tools"><a class="btn" href="#1" onclick="location.hash='#1';location.reload();return false">Back to teaching</a></div></div>
-  <main>${L.slides.map((s,i)=>`<section class="rv"><div class="head"><span class="tag">Slide ${i+1}</span><span class="tag" style="background:var(--ink)">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span></div><h2>${s.title}</h2>${s.inst?`<div class="inst">${s.inst}</div>`:''}<div class="body">${s.deck?s.deck.map(c=>`<span class="chip">${c[0]}</span> `).join(''):(s.body||'')}</div><label class="cm">💬 Comment on slide ${i+1}<textarea data-i="${i}" placeholder="e.g. too crowded / text too small / wrong answer / missing exercise"></textarea></label></section>`).join('')}
+  <main>${L.slides.map((s,i)=>`<section class="rv"><div class="head"><span class="tag">Slide ${i+1}</span><span class="tag" style="background:var(--ink)">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div><h2>${s.title}</h2>${s.inst?`<div class="inst">${s.inst}</div>`:''}<div class="body">${s.deck?s.deck.map(c=>`<span class="chip">${c[0]}</span> `).join(''):(s.body||'')}</div><label class="cm">💬 Comment on slide ${i+1}<textarea data-i="${i}" placeholder="e.g. too crowded / text too small / wrong answer / missing exercise"></textarea></label></section>`).join('')}
   <div class="rvend"><button class="btn" id="cp">Copy my comments</button><pre id="out"></pre></div></main>`;
   document.querySelectorAll('.rv .play').forEach(b=>b.disabled=true);
   const build=()=>[`REVIEW ${L.code} ${L.title}`,...[...document.querySelectorAll('.rv textarea')].filter(t=>t.value.trim()).map(t=>`Slide ${+t.dataset.i+1} (${L.slides[t.dataset.i].title.replace(/<[^>]+>/g,'')}): ${t.value.trim()}`)].join('\n');
