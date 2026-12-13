@@ -5,6 +5,7 @@ window.LLS_BIOLOGY = {
   sheet: "https://docs.google.com/spreadsheets/d/14tLl-MOoyxdd-RS3T3kc5LWFhYuTlGxBdtEiybYmUsE/edit",
   folder: "https://drive.google.com/drive/folders/1DavYZsWm8bd3MOQTQ2JsfkD18zBHxf4k",
   chapters: [
-    { ch: 17, title: "Variation and selection", pages: "pp.347–363", url: "lessons/BIO-17-variation-and-selection.html" }
+    { ch: 17, title: "Variation and selection", pages: "pp.347–363", url: "lessons/BIO-17-variation-and-selection.html" },
+    { ch: 18, title: "Organisms and their environment", pages: "pp.370–391", url: "lessons/BIO-18-organisms-and-environment.html" }
   ]
 };
