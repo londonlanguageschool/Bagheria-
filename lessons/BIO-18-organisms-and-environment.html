@@ -20,9 +20,9 @@ LLS.start({bio:{ch:18,classes:['1G','2G','4G']},code:'BIO 18',title:'Organisms a
  body:qa([['A the soil'],['B the Sun'],['C the water']],{nonum:true})+`<div class="box k r" style="margin-top:12px"><h3>B – the Sun</h3><p>Sun → plant (photosynthesis) → insect eats the plant → chameleon eats the insect. Today we follow that energy.</p></div>`+'<h3 style="margin-top:14px">This chapter</h3>'+chips(['1 Food chains and food webs','2 Where energy goes','3 Pyramids of numbers and biomass','4 The carbon cycle','5 How populations grow']),
  note:`FRONT PAGE (3 min). Vote, then tap the answer.
 CCQ: "Can the chameleon make its own food?" (no) "Who can?" (plants).
-THIS PAGE = 2 LESSONS. Hour 1: slides 1–19 (pp.370–379). Hour 2: slides 20–35 (pp.379–391). Use ⏸ I stopped here – it saves the book page per class.
+THIS PAGE = 2 LESSONS. Hour 1: slides 1–19 (pp.370–379). Hour 2: slides 20–36 (pp.379–391). Use ⏸ I stopped here – it saves the book page per class.
 HOUR 1 TIMING: 1 · 2 · (3 optional) · 4–5 words · 6–8 energy + chains · 9–10 food webs · 11–12 energy losses · 13–16 pyramids · (17–18 optional/Extended) · 19 quiz.
-Pages 382–383 (start of 18.3, yeast curve) were not photographed – slide 28 works without them.`},
+Page 383 (yeast curve Fig 18.18) was not photographed – slide 29 works without it.`},
 
 {stage:'GETTING STARTED',title:'Build the biggest food web!',mode:'Teams',min:5,page:'371',
  inst:'1 Team A writes a plant or animal on the board. 2 Team B adds something that EATS it or IS EATEN by it, with an arrow. 3 Keep going, taking turns. A team that can\'t add one in 10 seconds loses the point.',
@@ -128,7 +128,7 @@ Quick maths for strong students: 14 091 ÷ 87 069 ≈ 16% passes from level 1 to
  inst:'Answer from memory – no books! First team with the right answer wins the point.',
  body:qa([['Where does the energy in a food chain come from?','the Sun'],['What do the arrows in a food chain show?','the direction of energy flow (food → eater)'],['Give 2 ways energy is lost between levels.','heat from respiration · parts not eaten · faeces'],['Why is a pyramid of biomass better than a pyramid of numbers?','it takes the size (mass) of the organisms into account'],['Name a decomposer.','fungi or bacteria']]),
  note:`RETRIEVAL (4 min). Start of hour 2.
-HOUR 2 TIMING: 20 · 21 decomposers · 22–25 carbon cycle · 26 exam gap-fill · (27 nitrogen, Extended) · 28–31 populations · 32–34 exam practice · 35 exit.`},
+HOUR 2 TIMING: 20 · 21 decomposers · 22–25 carbon cycle · 26 exam gap-fill · (27 nitrogen, Extended) · 28–32 populations · 33–35 exam practice · 36 exit.`},
 
 {stage:'DECOMPOSERS',title:'What happens to a dead leaf?',mode:'Pairs',min:3,page:'379',
  inst:'A leaf falls in October. By spring it has gone. Where did it go? Choose A, B or C.',
@@ -162,15 +162,19 @@ Small class: use the five corners and only 6–8 atoms.`},
  note:`EXAM (5 min) [6 marks]. Trap: starch is in PLANTS; animals store glycogen.
 7b [4 marks] = slide 23 story: no decay (little oxygen) → buried → heat + pressure, millions of years → coal/oil/gas → burnt (combustion) → CO₂.`},
 
-{stage:'OPTIONAL · EXTENDED',title:'The nitrogen cycle',mode:'Whole class',min:6,page:'381',
+{stage:'OPTIONAL · EXTENDED',title:'The nitrogen cycle',mode:'Whole class',min:6,page:'381–382',
  inst:'Air is 78% nitrogen gas (N₂), but plants and animals can\'t use it – it\'s too unreactive. Fig 18.15 p.381: tap a process, then what it does.',
- body:match([['nitrogen fixation','N₂ → ammonia or nitrate (bacteria in root nodules, lightning)'],['feeding','proteins in plants → proteins in animals'],['decomposition','dead bodies and waste → ammonia'],['nitrification','ammonia → nitrate (bacteria)'],['denitrification','nitrate → N₂ back to the air']])+strip('Why do living things need nitrogen? To make PROTEINS (and DNA). Artificial fertilisers: N₂ + H₂ → ammonia in a factory.'),
- note:`EXTENDED (6 min) – skip with Core-only groups. Exam Q5 p.389 = C nitrification. Q9b p.391 uses this.`},
+ body:match([['nitrogen fixation','N₂ → ammonia or nitrate (bacteria in root nodules, lightning)'],['feeding','proteins in plants → proteins in animals'],['decomposition','dead bodies and waste → ammonia'],['nitrification','ammonium ions → nitrate ions (nitrifying bacteria)'],['denitrification','nitrate → N₂ back to the air (denitrifying bacteria)']])+qa([['Q9a p.382 Why is nitrogen fixation important?','It turns unreactive N₂ into ammonium/nitrate that plants can use to make amino acids and proteins.'],['Q9b p.382 Why is nitrification important?','It turns ammonium ions (from decomposition and excretion) into nitrates that plants can absorb and use again.']],{stack:true})+strip('Why do living things need nitrogen? To make PROTEINS (and DNA). Artificial fertilisers: N₂ + H₂ → ammonia in a factory.'),
+ note:`EXTENDED (6 min) – skip with Core-only groups. p.382: nitrogen-fixing bacteria live in the soil and in root nodules of peas, beans and clover. Q10 p.382 (4 microbe steps): fixation, decomposition, nitrification, denitrification. Exam Q5 p.389 = C nitrification. Q9b p.391 uses this.`},
 
+{stage:'18.3 POPULATIONS',title:'Why isn\'t the world full of greenfly?',mode:'Pairs',min:3,page:'382',
+ inst:'If ALL the babies of ONE female greenfly survived and reproduced, in one year she could have 600 000 000 000 descendants (p.382). Why doesn\'t this happen? Think of 3 reasons.',
+ body:`<p class="big" style="text-align:center">1 greenfly → <span style="color:#D62828">600 000 000 000</span> in a year?</p>`+qa([['Reason 1','not enough FOOD for all of them'],['Reason 2','PREDATORS eat them (e.g. ladybirds)'],['Reason 3','DISEASE kills some']],{stack:true})+strip('Most populations go up and down (fluctuate) but stay about the same size over many years.'),
+ note:`HOOK (3 min). Pairs think, then tap the 3 reasons. These are the three factors on the hares-and-lynx slide – link forward.`},
 {stage:'POPULATIONS',title:'The S-shaped curve',mode:'Pairs',min:6,page:'384',
  inst:'A few organisms arrive in a new place. Their population grows like this. Match each part of the curve (A–D) to its name.',
  body:`<svg viewBox="0 0 520 230" style="width:100%;max-width:420px;background:#fff;border-radius:14px;display:block;margin:0 auto 10px" role="img" aria-label="S-shaped population growth curve with four parts A to D"><line x1="40" y1="200" x2="500" y2="200" stroke="#111" stroke-width="2"/><line x1="40" y1="200" x2="40" y2="15" stroke="#111" stroke-width="2"/><text x="270" y="224" font-size="14" text-anchor="middle">time</text><text x="16" y="110" font-size="14" transform="rotate(-90 16 110)" text-anchor="middle">population size</text><path d="M40 195 C90 194 110 190 140 175 C190 140 200 70 250 50 C290 38 340 36 390 38 C430 42 460 80 495 120" fill="none" stroke="#2D7A46" stroke-width="5"/><g font-size="22" font-weight="700" fill="#D62828"><text x="80" y="180">A</text><text x="188" y="120">B</text><text x="320" y="28">C</text><text x="470" y="80">D</text></g></svg>`+qa([['A slow start – few organisms to reproduce','lag phase'],['B grows very fast – reproducing at the maximum rate','log (exponential) phase'],['C levels off – birth rate = death rate','stationary phase'],['D falls – death rate is higher than birth rate','death phase']],{nonum:true})+strip('This S-shaped curve is a SIGMOID growth curve ("sigma" = Greek letter s).'),
- note:`PRESENTATION + TASK (6 min). Pp.382–383 (yeast in a flask, Fig 18.18) were not photographed – this slide uses p.384 + the summary on p.387. Curve drawn by us, not the book figure.
+ note:`PRESENTATION + TASK (6 min). p.383 (yeast in a flask, Fig 18.18) was not photographed – this slide uses p.384 + the summary on p.387. Curve drawn by us, not the book figure.
 Why does it level off? Not enough food, competition, toxins (yeast make ethanol). Why D? Food runs out / poisoned by waste.`},
 
 {stage:'WHAT CONTROLS IT?',title:'Hares and lynx',mode:'Pairs',min:5,page:'384–385',
