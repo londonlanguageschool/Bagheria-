@@ -14,7 +14,7 @@ const H={
   video(id,{start=0,end=0,label='',after=''}={}){
     const url=`https://www.youtube.com/watch?v=${id}${start?`&t=${start}s`:''}`;
     return `<div class="vid"><div class="frame" data-yt="${id}" data-s="${start}" data-e="${end}"><button class="play">▶ Play video here</button></div><div><p><b>${label}</b></p><p><a href="${url}" target="_blank" rel="noopener">Open on YouTube instead</a></p>${after}</div></div>`},
-  audio(dir,track,label=''){return `<div class="aud" data-aud><button class="disc" aria-label="Play audio ${track}"><span class="lab">▶</span></button><div class="ameta"><b>🎧 ${label||('Audio '+track)}</b><div class="abar"><i></i></div><div class="speeds"><button class="on" data-src="audio/${dir}/${track}.mp3">Normal</button><button data-src="audio/${dir}/${track}-slow.mp3">Slower</button></div></div><audio preload="none" src="audio/${dir}/${track}.mp3"></audio></div>`},
+  audio(dir,track,label=''){return `<div class="aud" data-aud><button class="disc" aria-label="Play audio ${track}"><span class="lab">▶</span></button><div class="ameta"><b>🎧 ${label||('Audio '+track)}</b><div class="abar"><i></i></div><div class="atime"><span class="cur">0:00</span> / <span class="dur">–:––</span></div><div class="actl"><button data-j="restart" title="Start again" aria-label="Start again">⏮</button><button data-j="-5" title="Back 5 seconds" aria-label="Back 5 seconds">⏪ 5s</button><button data-j="5" title="Forward 5 seconds" aria-label="Forward 5 seconds">5s ⏩</button></div><div class="speeds"><button class="on" data-src="audio/${dir}/${track}.mp3" data-rate="1">Normal</button><button data-src="audio/${dir}/${track}.mp3" data-rate="0.85">Slow</button><button data-src="audio/${dir}/${track}-slow.mp3" data-rate="1" data-fb="0.72">Slower</button></div></div><audio preload="metadata" src="audio/${dir}/${track}.mp3"></audio></div>`},
   img(src,alt,w=''){return `<img class="pic" src="${src}" alt="${alt}" style="${w?`max-width:${w}`:''}">`},
   // newspaper cutting / social post look for headlines
   news(h,{kind='paper',src='',sub=''}={}){return kind==='post'?`<div class="post"><div class="ph">📰 ${src||'News'} <span>· 2h</span></div><div class="pt">${h}</div>${sub?`<div class="ps">${sub}</div>`:''}<div class="pf">♡ 1.2k  💬 340  ↗ Share</div></div>`:`<div class="paper"><div class="pm">${src||'THE DAILY NEWS'}</div><div class="pt">${h}</div>${sub?`<div class="ps">${sub}</div>`:''}</div>`},
@@ -36,7 +36,7 @@ function start(L){
   document.body.classList.add('gs');
   document.body.innerHTML=`
   <div class="show">
-   <div class="pod a"><div class="name">Team A</div><div class="num" id="sc0">0</div><div class="pm"><button data-t="0" data-d="-1" aria-label="Team A minus one">−</button><button data-t="0" data-d="1" aria-label="Team A plus one">+</button></div><div class="base"></div></div>
+   <div class="side l" id="sideL"></div>
    <div class="centre">
     <div class="marquee"><span class="badge"><img src="lls-logo.png" alt="London Language School"></span><span class="code">${esc(L.code)}</span><span class="ltitle">${esc(L.title)}</span><span class="book">${esc(L.book)}</span><span class="dots" id="dots"></span></div>
     <main class="screen" id="main"></main>
@@ -45,6 +45,7 @@ function start(L){
       <span class="pos" id="pos"></span>
       <span class="sp"></span>
       ${L.italian?'<button class="pill" id="itb" title="Italian instructions (I)">IT</button>':''}
+      <button class="pill" id="teamsb" title="Number of teams and their names">👥 Teams</button>
       <button class="pill" id="notesb" title="Teacher notes (N)">Notes</button>
       <button class="pill" id="menub" title="All slides (M)" aria-label="All slides">☰</button>
       <button class="pill" id="fsb" title="Full screen (F)" aria-label="Full screen">⛶</button>
@@ -52,7 +53,7 @@ function start(L){
       <button class="nav" id="prev" aria-label="Back">‹</button><button class="nav" id="next" aria-label="Next">›</button>
     </div>
    </div>
-   <div class="pod b"><div class="name">Team B</div><div class="num" id="sc1">0</div><div class="pm"><button data-t="1" data-d="-1" aria-label="Team B minus one">−</button><button data-t="1" data-d="1" aria-label="Team B plus one">+</button></div><div class="base"></div></div>
+   <div class="side r" id="sideR"></div>
   </div>
   <div class="notes" id="notes"></div>
   <i id="bar" hidden></i>
@@ -73,11 +74,40 @@ function start(L){
   if($('tmute')){if(!T)$('tmute').hidden=true;else{$('tmute').onclick=()=>{T.toggleMute();muteIcon()};muteIcon()}}
   $('clock').onclick=toggleT;$('treset').onclick=()=>setT(L.slides[cur].min);
 
-  /* scores */
-  const sc=[0,0];
-  const add=(t,d)=>{sc[t]=Math.max(0,sc[t]+d);const el=$('sc'+t);el.textContent=sc[t];if(d>0){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}};
-  document.querySelectorAll('.pm button').forEach(b=>b.onclick=()=>add(+b.dataset.t,+b.dataset.d));
+  /* scores – 2 to 6 teams, names set by the teacher (kept for this lesson in this tab only) */
+  const TK='lls_teams_'+L.code, LET='ABCDEF';
+  let teams;
+  try{teams=JSON.parse(sessionStorage.getItem(TK)||'null')}catch(e){teams=null}
+  if(!Array.isArray(teams)||teams.length<2)teams=[{n:'Team A',s:0},{n:'Team B',s:0}];
+  const saveTeams=()=>{try{sessionStorage.setItem(TK,JSON.stringify(teams))}catch(e){}};
+  function drawTeams(){
+    const many=teams.length>2;
+    const pod=(t,i)=>`<div class="pod t${i}${many?' sm':''}"><div class="name" title="${esc(t.n)}">${esc(t.n)}</div><div class="num" id="sc${i}">${t.s}</div><div class="pm"><button data-t="${i}" data-d="-1" aria-label="${esc(t.n)} minus one">−</button><button data-t="${i}" data-d="1" aria-label="${esc(t.n)} plus one">+</button></div>${many?'':'<div class="base"></div>'}</div>`;
+    $('sideL').innerHTML=teams.map(pod).filter((_,i)=>i%2===0).join('');
+    $('sideR').innerHTML=teams.map(pod).filter((_,i)=>i%2===1).join('');
+    document.querySelectorAll('.side .pm button').forEach(b=>b.onclick=()=>add(+b.dataset.t,+b.dataset.d));
+    document.querySelectorAll('#main .give').forEach(g=>g.outerHTML=giveHTML());
+  }
+  const giveHTML=()=>`<span class="give">${teams.map((t,i)=>`<button data-t="${i}" class="t${i}" title="Point to ${esc(t.n)}">+${esc(LET[i])}</button>`).join('')}</span>`;
+  const add=(t,d)=>{if(!teams[t])return;teams[t].s=Math.max(0,teams[t].s+d);saveTeams();const el=$('sc'+t);el.textContent=teams[t].s;if(d>0){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}};
   document.addEventListener('click',e=>{const g=e.target.closest('.give button');if(!g)return;e.stopPropagation();add(+g.dataset.t,1);g.parentNode.querySelectorAll('button').forEach(x=>x.classList.add('done'))},true);
+  $('teamsb').onclick=()=>{
+    const d=document.createElement('div');d.className='menu on';
+    const rows=n=>Array.from({length:n},(_,i)=>`<label class="trow"><span class="sw t${i}">${LET[i]}</span><input data-i="${i}" maxlength="18" value="${esc((teams[i]&&teams[i].n)||'Team '+LET[i])}"></label>`).join('');
+    d.innerHTML=`<div class="stopbox teambox"><h3>👥 Teams</h3><p>How many teams?</p><div class="ctl tcount">${[2,3,4,5,6].map(n=>`<button class="btn${n===teams.length?' on':''}" data-n="${n}">${n}</button>`).join('')}</div><p>Names <span class="help">(short names fit best)</span></p><div class="tnames">${rows(teams.length)}</div><div class="ctl"><button class="btn" data-ok="1">Save</button><button class="btn ghost" data-zero="1">Scores to 0</button><button class="btn ghost" data-x="1">Cancel</button></div></div>`;
+    document.body.appendChild(d);
+    let n=teams.length;
+    d.onclick=e=>{
+      if(e.target===d||e.target.closest('[data-x]')){d.remove();return}
+      const c=e.target.closest('[data-n]');
+      if(c){const cur=[...d.querySelectorAll('.tnames input')].map(x=>x.value);n=+c.dataset.n;d.querySelectorAll('.tcount .btn').forEach(b=>b.classList.toggle('on',b===c));d.querySelector('.tnames').innerHTML=rows(n);d.querySelectorAll('.tnames input').forEach((x,i)=>{if(cur[i]!=null)x.value=cur[i]});return}
+      if(e.target.closest('[data-zero]')){teams.forEach(t=>t.s=0);saveTeams();drawTeams();d.remove();return}
+      if(e.target.closest('[data-ok]')){const names=[...d.querySelectorAll('.tnames input')].map((x,i)=>x.value.trim()||'Team '+LET[i]);teams=names.map((nm,i)=>({n:nm,s:(teams[i]&&teams[i].s)||0}));saveTeams();drawTeams();d.remove()}
+    };
+    d.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')d.querySelector('[data-ok]').click();if(e.key==='Escape')d.remove()};
+    setTimeout(()=>{const f=d.querySelector('.tnames input');if(f)f.focus()},50);
+  };
+  drawTeams();
 
   /* slide render */
   function render(i,fromEnd){
@@ -99,9 +129,19 @@ function start(L){
     document.querySelectorAll('#main .lx').forEach(x=>x.onclick=e=>{e.stopPropagation();x.classList.toggle('show')});
     document.querySelectorAll('#main .scale').forEach(sc=>sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();sc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
     if(s.deck)deck(s.deck);
-    document.querySelectorAll('#main [data-aud]').forEach(w=>{const au=w.querySelector('audio'),d=w.querySelector('.disc'),lab=w.querySelector('.lab'),bar=w.querySelector('.abar i');
-      d.onclick=e=>{e.stopPropagation();au.paused?au.play():au.pause()};au.onplay=()=>{d.classList.add('spin');lab.textContent='❚❚'};au.onpause=()=>{d.classList.remove('spin');lab.textContent='▶'};au.ontimeupdate=()=>{bar.style.width=(au.currentTime/(au.duration||1)*100)+'%'};
-      w.querySelectorAll('.speeds button').forEach(b=>b.onclick=e=>{e.stopPropagation();w.querySelectorAll('.speeds button').forEach(x=>x.classList.toggle('on',x===b));au.src=b.dataset.src;au.play()})});
+    document.querySelectorAll('#main [data-aud]').forEach(w=>{const au=w.querySelector('audio'),d=w.querySelector('.disc'),lab=w.querySelector('.lab'),barW=w.querySelector('.abar'),bar=barW.querySelector('i'),tc=w.querySelector('.atime .cur'),td=w.querySelector('.atime .dur');
+      const fmt=t=>isFinite(t)?`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`:'–:––';
+      let rate=1;
+      const upd=()=>{bar.style.width=(au.currentTime/(au.duration||1)*100)+'%';tc.textContent=fmt(au.currentTime);td.textContent=fmt(au.duration)};
+      d.onclick=e=>{e.stopPropagation();au.paused?au.play():au.pause()};au.onplay=()=>{au.playbackRate=rate;d.classList.add('spin');lab.textContent='❚❚'};au.onpause=()=>{d.classList.remove('spin');lab.textContent='▶'};au.ontimeupdate=upd;au.onloadedmetadata=()=>{au.playbackRate=rate;upd()};
+      /* drag or click the bar to move through the recording */
+      const seek=e=>{const r=barW.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX);if(!au.duration)return;au.currentTime=Math.max(0,Math.min(1,(x-r.left)/r.width))*au.duration;upd()};
+      let drag=false;barW.onpointerdown=e=>{e.stopPropagation();drag=true;try{barW.setPointerCapture(e.pointerId)}catch(_){}seek(e)};barW.onpointermove=e=>{if(drag)seek(e)};barW.onpointerup=barW.onpointercancel=()=>{drag=false};barW.onclick=e=>e.stopPropagation();
+      w.querySelectorAll('.actl button').forEach(b=>b.onclick=e=>{e.stopPropagation();const j=b.dataset.j;if(j==='restart'){au.currentTime=0;if(au.paused)au.play()}else au.currentTime=Math.max(0,Math.min((au.duration||0),au.currentTime+(+j)));upd()});
+      w.querySelectorAll('.speeds button').forEach(b=>b.onclick=e=>{e.stopPropagation();w.querySelectorAll('.speeds button').forEach(x=>x.classList.toggle('on',x===b));
+        const frac=au.duration?au.currentTime/au.duration:0,playing=!au.paused,src=new URL(b.dataset.src,location.href).href;rate=+b.dataset.rate||1;
+        const go=()=>{if(frac&&au.duration)au.currentTime=frac*au.duration;au.playbackRate=rate;if(playing||frac===0)au.play()};
+        if(au.src!==src){au.onerror=()=>{if(b.dataset.fb&&!au.src.endsWith('.mp3#fb')){au.onerror=null;rate=+b.dataset.fb;au.src=w.querySelector('.speeds button').dataset.src;au.addEventListener('loadedmetadata',go,{once:true})}};au.src=src;au.addEventListener('loadedmetadata',go,{once:true})}else go()})});
     document.querySelectorAll('#main [data-match]').forEach(m=>{let pick=null;
       m.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;e.stopPropagation();
         if(b.classList.contains('mw')){m.querySelectorAll('.mw').forEach(x=>x.classList.remove('pick'));b.classList.add('pick');pick=b;return}
@@ -114,7 +154,7 @@ function start(L){
     if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
     window.scrollTo(0,0);
   }
-  function reveal(el){if(!el.classList.contains('hid'))return;el.classList.remove('hid');el.classList.add('new');hidden=hidden.filter(x=>x!==el);if(/team/i.test(L.slides[cur].mode||'')&&!el.classList.contains('nohint')&&!el.querySelector('.give'))el.insertAdjacentHTML('beforeend','<span class="give"><button data-t="0">+A</button><button data-t="1">+B</button></span>')}
+  function reveal(el){if(!el.classList.contains('hid'))return;el.classList.remove('hid');el.classList.add('new');hidden=hidden.filter(x=>x!==el);if(/team/i.test(L.slides[cur].mode||'')&&!el.classList.contains('nohint')&&!el.querySelector('.give'))el.insertAdjacentHTML('beforeend',giveHTML())}
   function next(){const h=hidden.find(x=>x.classList.contains('hid'));if(h){reveal(h);h.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(cur<L.slides.length-1)render(cur+1)}
   function prev(){if(cur>0)render(cur-1,true)}
 

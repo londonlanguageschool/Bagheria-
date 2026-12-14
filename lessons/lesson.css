@@ -25,14 +25,20 @@ h1,h2,h3{line-height:1.08}
 .pod{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;color:#fff}
 .pod .name{font:22px var(--disp)}
 .pod .num{width:100%;aspect-ratio:1;border-radius:22px;display:grid;place-items:center;font:clamp(44px,4.6vw,80px) var(--disp);color:#fff;box-shadow:0 10px 0 rgba(0,0,0,.2),inset 0 -8px 0 rgba(0,0,0,.15)}
-.pod.a .num{background:var(--a)}.pod.b .num{background:var(--b)}
+.side{display:flex;flex-direction:column;justify-content:flex-end;gap:12px;min-height:0}
+.t0{--tc:var(--a)}.t1{--tc:var(--b)}.t2{--tc:#16a34a}.t3{--tc:#e0367a}.t4{--tc:#0e9fae}.t5{--tc:#d97706}
+.pod .num{background:var(--tc,var(--a))}
+.pod .name{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center}
+.pod.sm .name{font-size:17px}
+.pod.sm .num{aspect-ratio:auto;height:clamp(60px,10vh,96px);font-size:clamp(34px,3.4vw,54px);border-radius:16px}
+.pod.sm .pm button{width:40px;height:32px;font-size:18px}
 .pod .num.bump{animation:bump .45s}
 @keyframes bump{40%{transform:scale(1.15) rotate(-3deg)}}
 .pod .pm{display:flex;gap:6px}
 .pod .pm button{width:44px;height:40px;border-radius:12px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:20px}
 .pod .base{width:100%;height:110px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,.04))}
 .centre{display:flex;flex-direction:column;min-height:0}
-.marquee{display:flex;align-items:center;gap:12px;padding:0 4px 12px;color:#fff;min-height:0}
+.marquee{display:flex;align-items:center;gap:12px;padding:0 4px 26px;color:#fff;min-height:0}
 .badge{background:#fff;border-radius:14px;padding:4px 8px;display:flex;flex:none}
 .badge img{height:54px;width:auto;display:block}
 .marquee .code{font:20px var(--disp);background:var(--gold);color:var(--ink);border-radius:10px;padding:2px 10px;flex:none}
@@ -76,7 +82,7 @@ body.it .inst .it{display:block}
 @keyframes flip{0%{transform:rotateX(90deg)}100%{transform:none}}
 .give{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}
 .give button{width:34px;height:28px;border-radius:8px;font-size:13px;font-weight:700;color:#fff}
-.give button[data-t="0"]{background:var(--a)}.give button[data-t="1"]{background:var(--b)}
+.give button{background:var(--tc,var(--a))}
 .give button.done{opacity:.25;pointer-events:none}
 
 /* ---------- question / answer list ---------- */
@@ -136,7 +142,12 @@ body.it .inst .it{display:block}
 .ameta b{display:block;font:26px var(--disp);color:var(--night)}
 .ameta span{font-size:16px;color:var(--soft)}
 .abar{height:8px;width:min(380px,40vw);background:var(--line);border-radius:6px;margin:8px 0;overflow:hidden}.abar i{display:block;height:100%;width:0;background:var(--a)}
-.speeds{display:flex;gap:6px}
+.speeds{display:flex;gap:6px;flex-wrap:wrap}
+.abar{cursor:pointer;touch-action:none;height:14px!important;position:relative}
+.atime{font-size:15px;color:var(--soft);margin:-2px 0 6px}
+.actl{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
+.actl button{border-radius:999px;padding:4px 12px;background:var(--mist);font-size:16px;font-weight:700}
+.actl button:hover,.speeds button:hover{background:var(--line)}
 .speeds button{border-radius:999px;padding:4px 14px;background:var(--mist);font-size:16px}
 .speeds button.on{background:var(--night);color:#fff}
 
@@ -224,7 +235,7 @@ body.t-pro{--night:#0f2a43;--night2:#18405f;--glow:#2b6c8f;--gold:#e0a526;--ink:
   --body:'Segoe UI','Helvetica Neue',Arial,sans-serif;--disp:Georgia,'Times New Roman',serif}
 body.t-pro.gs{background:linear-gradient(135deg,#0c2236 0%,#163a56 60%,#1e4c6b 100%)}
 body.t-pro .show{grid-template-columns:minmax(0,1fr);padding:16px 28px}
-body.t-pro .pod{display:none}
+body.t-pro .pod,body.t-pro .side,body.t-pro #teamsb{display:none}
 body.t-pro .screen{border-radius:10px;box-shadow:0 30px 60px -25px rgba(0,0,0,.6);border-top:6px solid var(--gold)}
 body.t-pro h2{font-weight:700;letter-spacing:-.01em;color:var(--night)}
 body.t-pro .tag{background:transparent;color:var(--gold);padding:0;font-size:14px;letter-spacing:.12em;text-transform:uppercase}
@@ -245,3 +256,13 @@ textarea.ed{width:100%;min-height:120px;font:inherit;border:1.5px dashed var(--s
 .vs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}.vs .v{font:2em var(--disp);color:var(--gold)}
 .vs figure{margin:0}.vs img{width:100%;height:34vh;object-fit:cover;border-radius:8px}.vs figcaption{font-size:11px;color:var(--soft)}
 .lang{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}.lang div{background:var(--mist);border-radius:8px;padding:10px 14px}.lang b{display:block;color:var(--night);font-size:.85em;text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+
+/* team settings (14 Dec) */
+.teambox{max-width:520px}
+.teambox .tcount .btn.on{background:var(--gold);color:var(--ink)}
+.teambox .btn.ghost{background:var(--mist);color:var(--ink)}
+.tnames{display:grid;gap:8px;margin:6px 0 14px}
+.trow{display:flex;align-items:center;gap:10px}
+.trow .sw{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;font:18px var(--disp);background:var(--tc)}
+.trow input{flex:1;font:inherit;padding:6px 10px;border:2px solid var(--line);border-radius:10px}
+.teambox .btn{width:auto;text-align:center}
