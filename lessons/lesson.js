@@ -41,7 +41,7 @@ function start(L){
     <div class="marquee"><span class="badge"><img src="lls-logo.png" alt="London Language School"></span><span class="code">${esc(L.code)}</span><span class="ltitle">${esc(L.title)}</span><span class="book">${esc(L.book)}</span><span class="dots" id="dots"></span></div>
     <main class="screen" id="main"></main>
     <div class="foot">
-      <button class="clock" id="clock" title="Start / pause timer (T)">0:00</button><button class="pill" id="treset" title="Reset timer" aria-label="Reset timer">↺</button>
+      <button class="clock" id="clock" title="Start / pause timer (T)">0:00</button><button class="pill" id="treset" title="Reset timer" aria-label="Reset timer">↺</button><button class="pill" id="tmute" title="Last-30-seconds tension sound on/off" aria-label="Tension sound on or off">🔊</button>
       <span class="pos" id="pos"></span>
       <span class="sp"></span>
       ${L.italian?'<button class="pill" id="itb" title="Italian instructions (I)">IT</button>':''}
@@ -64,9 +64,13 @@ function start(L){
   let left=0,run=null;
   const show=()=>{$('clock').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
   const stop=()=>{clearInterval(run);run=null};
-  const beep=()=>{try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}};
-  const setT=m=>{stop();left=Math.round((m||0)*60);$('clock').classList.remove('end');show()};
-  const toggleT=()=>{if(run){stop();return}if(left<=0)setT(L.slides[cur].min||3);run=setInterval(()=>{left--;show();if(left<=0){stop();$('clock').classList.add('end');beep()}},1000)};
+  const T=window.LLSTension;
+  const beep=()=>{if(T){T.end();return}try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}};
+  const tense=()=>$('clock').classList.toggle('lls-tense',!!run&&left>0&&left<=30);
+  const setT=m=>{stop();left=Math.round((m||0)*60);$('clock').classList.remove('end');show();tense()};
+  const toggleT=()=>{if(run){stop();tense();return}if(left<=0)setT(L.slides[cur].min||3);if(T)T.unlock();run=setInterval(()=>{left--;show();if(T)T.tick(left);if(left<=0){stop();$('clock').classList.add('end');beep()}tense()},1000);tense()};
+  const muteIcon=()=>{const b=$('tmute');if(b)b.textContent=T&&T.muted()?'🔇':'🔊'};
+  if($('tmute')){if(!T)$('tmute').hidden=true;else{$('tmute').onclick=()=>{T.toggleMute();muteIcon()};muteIcon()}}
   $('clock').onclick=toggleT;$('treset').onclick=()=>setT(L.slides[cur].min);
 
   /* scores */

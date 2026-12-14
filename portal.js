@@ -9220,8 +9220,8 @@ function llsPlayRender_() {
     ${setBar}
     <div class="lp-mid">${mid}</div>
     <div class="lp-bar">
-      <div class="lp-timer${c.left <= 10 ? " lp-low" : ""}">${mm}:${ss}</div>
-      <button type="button" data-lp="time">${c.run ? "⏸ Pause" : "⏱ Start"}</button><button type="button" data-lp="reset">↺</button>
+      <div class="lp-timer${c.left <= 10 ? " lp-low" : ""}${c.run && c.left > 0 && c.left <= 30 ? " lls-tense" : ""}">${mm}:${ss}</div>
+      <button type="button" data-lp="time">${c.run ? "⏸ Pause" : "⏱ Start"}</button><button type="button" data-lp="reset">↺</button>${window.LLSTension ? `<button type="button" data-lp="mute" title="Last-30-seconds tension sound on/off">${LLSTension.muted() ? "🔇" : "🔊"}</button>` : ""}
       ${isCard && items.length && !c.own ? `<button type="button" data-lp="next">▶ Next card</button><button type="button" data-lp="show">👁 Show</button>` : ""}
       ${hasAns && !c.own ? `<button type="button" data-lp="ans">${c.ans ? "🙈 Hide answers" : "✅ Answers"}</button>` : ""}
       <div class="lp-teams">${["A", "B"].map((t, k) => `<div class="lp-team lp-t${k}"><b>Team ${t}</b><span>${c.sc[k]}</span><button type="button" data-lp="sc:${k}:1">+1</button><button type="button" data-lp="sc:${k}:-1">−1</button></div>`).join("")}</div>
@@ -9230,21 +9230,23 @@ function llsPlayRender_() {
 function llsPlayTick_() {
   const c = llsPlayCtx; if (!c) return;
   c.left = Math.max(0, c.left - 1);
+  if (window.LLSTension) LLSTension.tick(c.left);
   if (!c.left) { c.run = false; clearInterval(c.t); c.t = null; llsPlayBeep_(); }
   llsPlayRender_();
 }
-function llsPlayBeep_() { try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(); o.frequency.value = 880; o.connect(a.destination); o.start(); o.stop(a.currentTime + 0.6); } catch (_) {} }
+function llsPlayBeep_() { if (window.LLSTension) { LLSTension.end(); return; } try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(); o.frequency.value = 880; o.connect(a.destination); o.start(); o.stop(a.currentTime + 0.6); } catch (_) {} }
 document.addEventListener("click", (e) => {
   const pb = e.target.closest && e.target.closest("[data-sg-play]");
   if (pb) { e.preventDefault(); llsPlayOpen_(pb.getAttribute("data-sg-play")); return; }
   const b = e.target.closest && e.target.closest("#llsPlay [data-lp]"); if (!b || !llsPlayCtx) return;
   const c = llsPlayCtx, a = b.getAttribute("data-lp");
   if (a === "close") return llsPlayClose_();
-  if (a === "time") { c.run = !c.run; if (c.run) { if (!c.left) c.left = llsPlaySecs_(c.g); c.t = setInterval(llsPlayTick_, 1000); } else { clearInterval(c.t); c.t = null; } }
+  if (a === "time") { c.run = !c.run; if (c.run) { if (window.LLSTension) LLSTension.unlock(); if (!c.left) c.left = llsPlaySecs_(c.g); c.t = setInterval(llsPlayTick_, 1000); } else { clearInterval(c.t); c.t = null; } }
   if (a === "reset") { c.run = false; clearInterval(c.t); c.t = null; c.left = llsPlaySecs_(c.g); }
   if (a === "next") { const n = llsPlayItems_(c).length; if (n) { c.i = (c.i + 1) % n; c.shown = false; c.ans = false; } }
   if (a === "show") { if (c.i < 0) c.i = 0; c.shown = !c.shown; }
   if (a === "ans") c.ans = !c.ans;
+  if (a === "mute" && window.LLSTension) LLSTension.toggleMute();
   if (a === "own") c.own = true;
   if (a.startsWith("set:")) { c.set = +a.slice(4); c.own = false; c.i = -1; c.shown = false; c.ans = false; }
   if (a.startsWith("done:")) { const k = c.set + ":" + a.slice(5); c.done[k] = !c.done[k]; }
