@@ -204,7 +204,7 @@ function start(L){
     let ro=null;try{ro=JSON.parse(localStorage.getItem('lls_web_roster')||'null')}catch(e){}
     if(ro&&(ro.course!==L.course||ro.plan!==L.plan||Date.now()-(+ro.at||0)>18*3600*1000||!Array.isArray(ro.students)))ro=null;
     const go=(extra)=>{try{localStorage.setItem('lls_web_stop',JSON.stringify(Object.assign({course:L.course,plan:L.plan,slide:n,at:Date.now()},extra||{})))}catch(e){}
-      b.textContent=`Opening the portal (not saved yet)…`;setTimeout(()=>{location.href='../portal.html#lesson'},500)};
+      b.textContent=(extra&&extra.autoSave)?'Opening the portal to save…':'Opening the portal (not saved yet)…';setTimeout(()=>{location.href='../portal.html#lesson'},500)};
     if(!ro){
       /* page not opened from the portal: no class list here – say so, never jump straight to the portal */
       const d=document.createElement('div');d.className='menu on';
@@ -223,14 +223,19 @@ function start(L){
       <p class="endstop">Stopped at <b>slide ${n}</b> of ${L.slides.length}</p>
       <div class="endh"><b>Register</b> <span class="help">How did they do? ⭐ Excellent · 👍 Good · 🙂 OK · 🤝 Needs support</span><button class="btn ghost" data-all="1">Everyone here</button></div>
       <div class="endreg">${ro.students.map((st,i)=>`<div class="er" data-i="${i}" data-st="Present" data-rt=""><span class="ern">${esc(st.name)}</span><span class="ers">${ST.map(([v,t])=>`<button data-s="${v}" class="${v==='Present'?'on':''}">${t}</button>`).join('')}</span><span class="err">${RT.map(([v,e])=>`<button data-r="${v}" title="${v}">${e}</button>`).join('')}</span></div>`).join('')||'<p class="help">No students on this class list.</p>'}</div>
-      <div class="endh"><b>Homework</b></div>
-      <div class="endhw"><button class="on" data-h="auto">📘 This lesson's homework</button><button data-h="none">✗ No homework</button><button data-h="text">✏️ Something else</button></div>
-      <input class="endhwt" maxlength="160" placeholder="e.g. Workbook p.56 ex. 1–3" hidden>
-      <div class="ctl"><button class="btn" data-ok="1">Fill in the portal →</button><button class="btn ghost" data-x="1">Cancel</button></div>
-      <p class="help">Nothing is saved yet. The portal opens with all of this filled in – check it, then press <b>Save lesson</b> there (or leave without saving).</p></div>`;
+      <div class="endh"><b>Homework</b><span class="endhwyn"><button class="on" data-yn="set">✅ Set homework</button><button data-yn="none">✗ No homework</button></span></div>
+      <div class="endhwbox">
+        ${(ro.hw||[]).map((h,i)=>`<label class="eh"><input type="checkbox" data-hw="${i}" checked> <span>${esc(h)}</span></label>`).join('')}
+        <label class="eh"><input type="checkbox" data-hw="other"${(ro.hw||[]).length?'':' checked'}> <span>✏️ Something else</span></label>
+        <input class="endhwt" maxlength="160" placeholder="e.g. Workbook p.56 ex. 1–3"${(ro.hw||[]).length?' hidden':''}>
+        <textarea class="endhwc" maxlength="400" rows="2" placeholder="💬 Comment for the students (optional), e.g. Learn the 8 shopping words for a quiz"></textarea>
+      </div>
+      <p class="endwarn" hidden></p>
+      <div class="ctl"><button class="btn" data-ok="save">💾 Save lesson</button><button class="btn ghost" data-ok="check">Check in the portal first</button><button class="btn ghost" data-x="1">Cancel</button></div>
+      <p class="help">💾 Save lesson opens the portal and saves it there with all of this. “Check in the portal first” fills it in without saving.</p></div>`;
     document.body.appendChild(d);
     let hw='auto';
-    const paint=r=>{const st=r.dataset.st,off=!(st==='Present'||st==='Late');r.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x.dataset.s===st));r.querySelectorAll('[data-r]').forEach(x=>{x.classList.toggle('on',x.dataset.r===r.dataset.rt);x.disabled=off});r.classList.toggle('off',off)};
+    const paint=r=>{const st=r.dataset.st,off=!(st==='Present'||st==='Late');r.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x.dataset.s===st));r.querySelectorAll('[data-r]').forEach(x=>{x.classList.toggle('on',x.dataset.r===r.dataset.rt);x.disabled=off});r.classList.toggle('off',off);if(off||r.dataset.rt)r.classList.remove('need');const w=d.querySelector('.endwarn');if(w&&!d.querySelector('.er.need'))w.hidden=true};
     d.querySelectorAll('.er').forEach(paint);
     d.onclick=e=>{
       if(e.target===d||e.target.closest('[data-x]')){d.remove();return}
@@ -238,12 +243,24 @@ function start(L){
       if(r&&e.target.closest('[data-s]')){r.dataset.st=e.target.closest('[data-s]').dataset.s;if(!(r.dataset.st==='Present'||r.dataset.st==='Late'))r.dataset.rt='';paint(r);return}
       if(r&&e.target.closest('[data-r]')){const v=e.target.closest('[data-r]').dataset.r;r.dataset.rt=r.dataset.rt===v?'':v;paint(r);return}
       if(e.target.closest('[data-all]')){d.querySelectorAll('.er').forEach(x=>{x.dataset.st='Present';paint(x)});return}
-      const h=e.target.closest('[data-h]');
-      if(h){hw=h.dataset.h;d.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('on',x===h));const t=d.querySelector('.endhwt');t.hidden=hw!=='text';if(hw==='text')t.focus();return}
-      if(e.target.closest('[data-ok]')){
+      const yn=e.target.closest('[data-yn]');
+      if(yn){d.querySelectorAll('[data-yn]').forEach(x=>x.classList.toggle('on',x===yn));d.querySelector('.endhwbox').hidden=yn.dataset.yn==='none';return}
+      const ot=e.target.closest('[data-hw="other"]');
+      if(ot){const t=d.querySelector('.endhwt');t.hidden=!ot.checked;if(ot.checked)t.focus();return}
+      const ok=e.target.closest('[data-ok]');
+      if(ok){
+        const warn=d.querySelector('.endwarn');
+        const unr=[...d.querySelectorAll('.er')].filter(x=>(x.dataset.st==='Present'||x.dataset.st==='Late')&&!x.dataset.rt);
+        d.querySelectorAll('.er').forEach(x=>x.classList.toggle('need',unr.includes(x)));
+        if(ok.dataset.ok==='save'&&unr.length){warn.hidden=false;warn.textContent=`Choose ⭐ 👍 🙂 or 🤝 for: ${unr.map(x=>x.querySelector('.ern').textContent).join(', ')}`;unr[0].scrollIntoView({block:'nearest'});return}
+        const none=d.querySelector('[data-yn="none"]').classList.contains('on');
+        const picks=[...d.querySelectorAll('input[data-hw]')].filter(x=>x.checked&&x.dataset.hw!=='other').map(x=>ro.hw[+x.dataset.hw]);
+        const oth=d.querySelector('[data-hw="other"]').checked?d.querySelector('.endhwt').value.trim():'';
+        if(oth)picks.push(oth);
+        const com=d.querySelector('.endhwc').value.trim();
+        if(!none&&!picks.length&&ok.dataset.ok==='save'){warn.hidden=false;warn.textContent='Tick the homework, write it in “Something else”, or choose ✗ No homework.';return}
         const reg={};d.querySelectorAll('.er').forEach(x=>{const st=ro.students[+x.dataset.i];reg[st.id]={status:x.dataset.st,rating:x.dataset.rt}});
-        const t=d.querySelector('.endhwt').value.trim();
-        go({register:reg,homework:{mode:hw==='text'&&!t?'auto':hw,text:t}});d.remove();
+        go({register:reg,homework:none?{mode:'none'}:{mode:'pick',title:picks.join(' · '),text:com},autoSave:ok.dataset.ok==='save'});d.remove();
       }
     };
     d.onkeydown=e=>e.stopPropagation();

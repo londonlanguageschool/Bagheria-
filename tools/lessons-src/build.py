@@ -17,10 +17,10 @@ for src,key,out,it in [('B1-10A','09cba19e','B1-10A-idols-and-icons',0),('B2-8B'
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLS lesson</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lesson.css?v=15"></head><body>
+<link rel="stylesheet" href="lesson.css?v=16"></head><body>
 <p style="padding:20px">Loading lesson…</p>
 <script src="../tension-clock.js?v=1"></script>
-<script src="lesson.js?v=17"></script>
+<script src="lesson.js?v=18"></script>
 <script>
 window.LLS_PICS={json.dumps(pics_for(src),ensure_ascii=False)};
 const NOTES={json.dumps(notes.get(key,[]) if key else [],ensure_ascii=False)};

@@ -11798,8 +11798,10 @@ function llsApplyWebStop_(cls, plan) {
   llsSetProgress_(n, "slide"); llsLesson.stopKindSet = true; llsLesson.noteTouched = true;
   // 14 Dec (owner): the lesson page's end-of-lesson panel also sends the register and the homework choice.
   if (p.register && typeof p.register === "object") { llsLesson.webReg = p.register; llsApplyWebReg_(); }
-  if (p.homework && p.homework.mode) setTimeout(() => llsApplyWebHw_(p.homework), 900);
-  showToast(p.register ? `From the lesson page: slide ${n}, register and homework filled in. Nothing is saved until you press Save lesson.` : `From the lesson page: you stopped at slide ${n}. Nothing is saved until you press Save lesson.`, "success");
+  llsLesson.webHwDone = !(p.homework && p.homework.mode);
+  if (p.homework && p.homework.mode) setTimeout(() => { llsApplyWebHw_(p.homework); llsLesson.webHwDone = true; }, 900);
+  if (p.autoSave && p.register) setTimeout(llsWebAutoSave_, 1200);
+  showToast(p.autoSave ? `From the lesson page: slide ${n}, register and homework – saving now…` : p.register ? `From the lesson page: slide ${n}, register and homework filled in. Nothing is saved until you press Save lesson.` : `From the lesson page: you stopped at slide ${n}. Nothing is saved until you press Save lesson.`, "success");
 }
 // Fills the register rows from the lesson page (once the rows exist; called again after the register is drawn).
 function llsApplyWebReg_() {
@@ -11819,7 +11821,24 @@ function llsApplyWebReg_() {
 function llsApplyWebHw_(hw) {
   if (hw.mode === "none") { const sel = byId("lessonHwSet"); if (sel) { sel.value = "none"; sel.dispatchEvent(new Event("change", { bubbles: true })); } return; }
   const sel = byId("lessonHwSet"); if (sel && sel.value === "none") { sel.value = "set"; sel.dispatchEvent(new Event("change", { bubbles: true })); }
-  if (hw.mode === "text" && String(hw.text || "").trim()) { setValue("lessonHwTitle", String(hw.text).trim().slice(0, 160)); llsHwAuto_ = ""; byId("lessonHwTitle")?.classList.remove("needs"); }
+  const title = hw.mode === "pick" ? String(hw.title || "").trim() : hw.mode === "text" ? String(hw.text || "").trim() : "";
+  if (title) {
+    // the teacher chose on the lesson page: use exactly that (the tick list here is hidden so it can't change it)
+    setValue("lessonHwTitle", title.slice(0, 160)); llsHwAuto_ = ""; byId("lessonHwTitle")?.classList.remove("needs");
+    const pk = byId("lessonHwPick"); if (pk) pk.hidden = true; const tw = byId("lessonHwTitleWrap"); if (tw) tw.hidden = false;
+  }
+  if (hw.mode === "pick" && String(hw.text || "").trim()) setValue("lessonHwText", String(hw.text).trim().slice(0, 400));
+}
+// 14 Dec (owner: "select the homework, add a comment, hit save and we're good"): 💾 Save lesson on the lesson page
+// presses the portal's own Save lesson once everything is filled in, so the usual checks and saving are used.
+function llsWebAutoSave_() {
+  let tries = 0;
+  const t = setInterval(() => {
+    tries++;
+    const ready = document.querySelectorAll("#lessonRegister .reg-row").length && !llsLesson.webReg && llsLesson.webHwDone;
+    if (ready) { clearInterval(t); const b = byId("lessonSaveButton"); if (b && !b.disabled) { b.scrollIntoView({ behavior: "smooth", block: "center" }); b.click(); } return; }
+    if (tries > 40) { clearInterval(t); showToast("Couldn't save automatically – check the register and homework, then press 💾 Save lesson.", "error"); }
+  }, 500);
 }
 // 14 Dec (owner): opening a lesson page from the portal hands it this class's list (first name + surname initial and
 // the student ID only, this browser only, 18 h) so the page's end-of-lesson panel can take the register.
@@ -11829,7 +11848,10 @@ document.addEventListener("click", (e) => {
   const [classId, course, plan] = a.dataset.webRoster.split("|");
   try {
     const students = llsStudentsForClass(classId).map((st) => ({ id: String(st["Student ID"] || "").trim(), name: [String(st["First Name"] || "").trim(), String(st["Surname"] || "").trim().slice(0, 1) ? String(st["Surname"]).trim().slice(0, 1) + "." : ""].join(" ").trim() || String(st["Student ID"] || "") })).filter((x) => x.id);
-    localStorage.setItem("lls_web_roster", JSON.stringify({ course, plan, classId, at: Date.now(), students }));
+    const cls = (typeof llsLessonClasses === "function" ? llsLessonClasses() : []).find((c) => c.id === classId) || (state.classes || []).find((c) => c.id === classId);
+    let hw = [];
+    try { const pl = cls && (typeof llsPlansFor_ === "function" ? llsPlansFor_(cls) : []).find((x) => x.id === plan); hw = (pl ? llsDeckHw_(cls, pl) : []).map(String).slice(0, 8); } catch (_) {}
+    localStorage.setItem("lls_web_roster", JSON.stringify({ course, plan, classId, at: Date.now(), students, hw }));
   } catch (_) {}
 }, true);
 function llsPlanPartial_(taught) {
