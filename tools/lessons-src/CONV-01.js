@@ -75,6 +75,6 @@ LLS.start({theme:'pro',conv:{student:'Giovanni',n:1},code:'TALK 1',title:'Will a
  note:'Send the homework by WhatsApp straight after class.'},
 
 {stage:'Credits',title:'Picture & video credits',mode:'',min:0,
- body:`<p style="font-size:.8em">Video: Anthony Goldbloom, “The jobs we'll lose to machines – and the ones we won't”, TED 2016 (ted.com). Photos via Wikimedia Commons: cashier checkout – Extra Coop, Bergen (Commons user, see file page); self-checkout – EDEKA Tauberbischofsheim (Commons user, see file page); opening photo – see caption. Reading text written by London Language School.</p>`,
+ body:`<p style="font-size:.8em">Video: Anthony Goldbloom, “The jobs we'll lose to machines – and the ones we won't”, TED 2016 (ted.com). Photos via Wikimedia Commons: supermarket cashier – Wolfmann, CC BY-SA 4.0; self-checkout – Triplec85, CC BY-SA 4.0; robot arm – Henrysz, CC BY 4.0. Reading text written by London Language School.</p>`,
  note:''}
 ]});

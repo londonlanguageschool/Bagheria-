@@ -20,16 +20,10 @@
    "CC BY 2.0"
   ],
   "cake": [
-   "Slice of chocolate cake.jpg",
-   "A slice of chocolate cake",
-   "Ruth Hartnup",
-   "CC BY 2.0"
-  ],
-  "pitch": [
-   "Fintech World Cup at Port City Colombo.jpg",
-   "Business people presenting an idea on stage",
-   "PortCCX",
-   "CC BY-SA 4.0"
+   "Piece of chocolate cake on a white plate decorated with chocolate sauce.jpg",
+   "A piece of chocolate cake",
+   "Daria Yakovleva",
+   "CC0"
   ],
   "speaker": [
    "LANDEURO Keynote Speaker- Ukraine Digital Transformation (9182469).jpg",
@@ -91,12 +85,6 @@
    "Mattlas3r",
    "CC BY-SA 4.0"
   ],
-  "uke": [
-   "Girl Playing Ukulele in Asheville.jpg",
-   "A girl playing the ukulele",
-   "Stilfehler",
-   "CC BY-SA 4.0"
-  ],
   "salsa": [
    "Salsa dancing.jpg",
    "A couple dancing salsa",
@@ -115,12 +103,6 @@
    "Nesnad",
    "CC BY 4.0"
   ],
-  "teenphone": [
-   "Playing with the mobile phone (33969026432).jpg",
-   "A young person on a mobile phone",
-   "Pedro Ribeiro Simões",
-   "CC BY 2.0"
-  ],
   "barber": [
    "Barber cutting hair with comb. Back view of man in barber shop.jpg",
    "A hairdresser cutting a man's hair",
@@ -136,8 +118,8 @@
   "robotarm": [
    "Robotic Arm Polishing Guitars at Martin Guitar Factory.jpg",
    "A robot arm working in a factory",
-   "Wikimedia Commons user",
-   "see file page"
+   "Henrysz",
+   "CC BY 4.0"
   ]
  },
  "PREP-4A-4B": {
@@ -147,7 +129,6 @@
   "8": "cake"
  },
  "B1-8A-2": {
-  "4": "pitch",
   "12": "speaker"
  },
  "B1-8B-1": {
@@ -163,15 +144,14 @@
   "12": "palermo"
  },
  "B1-4B-1": {
-  "1": "juggle",
-  "4": "uke",
-  "9": "salsa",
-  "15": "ukeclass"
+  "1": "ukeclass",
+  "4": "juggle",
+  "9": "salsa"
  },
  "EFE-4C": {
   "1": "okinawa",
   "3": "calendar",
-  "6": "teenphone",
+  "6": "phone3",
   "9": "barber"
  },
  "CONV-01": {
