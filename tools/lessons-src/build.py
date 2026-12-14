@@ -1,5 +1,14 @@
 import json,sys
 notes=json.load(open('notes.json'))
+import urllib.parse
+try: PICS=json.load(open('lessons-src/pics.json'))
+except FileNotFoundError: PICS={}
+def pics_for(src):
+    lib=PICS.get('_lib',{});out={}
+    for n,k in PICS.get(src,{}).items():
+        f,alt,who,lic=lib[k];q=urllib.parse.quote(f.replace(' ','_'))
+        out[n]={'src':'https://commons.wikimedia.org/wiki/Special:FilePath/'+q+'?width=900','alt':alt,'credit':' · '.join(x for x in [who,lic,'Wikimedia Commons'] if x),'link':'https://commons.wikimedia.org/wiki/File:'+q}
+    return out
 for src,key,out,it in [('B1-10A','09cba19e','B1-10A-idols-and-icons',0),('B2-8B','9dc8528d','B2-8B-fake-news',1),('EFE-4B','70a7ed8a','EFE-4B-morning-to-night',1),('B1-8A-2','dd','B1-8A-2-dragons-den',1),('B1-8B-1',None,'B1-8B-1-have-a-nice-day',0),('B1-4A-2',None,'B1-4A-2-bad-manners',0),('B1-4B-1',None,'B1-4B-1-yes-i-can',0),('EFE-4C',None,'EFE-4C-blue-zones',0),('BIO-17',None,'BIO-17-variation-and-selection',0),('BIO-18',None,'BIO-18-organisms-and-environment',0),('PREP-4A-4B',None,'PREP-4A-4B-champions',1)]:
     try: body=open(f'lessons-src/{src}.js').read()
     except FileNotFoundError: continue
@@ -8,10 +17,11 @@ for src,key,out,it in [('B1-10A','09cba19e','B1-10A-idols-and-icons',0),('B2-8B'
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLS lesson</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lesson.css?v=9"></head><body>
+<link rel="stylesheet" href="lesson.css?v=10"></head><body>
 <p style="padding:20px">Loading lesson…</p>
-<script src="lesson.js?v=9"></script>
+<script src="lesson.js?v=10"></script>
 <script>
+window.LLS_PICS={json.dumps(pics_for(src),ensure_ascii=False)};
 const NOTES={json.dumps(notes.get(key,[]) if key else [],ensure_ascii=False)};
 {body}
 </script></body></html>'''

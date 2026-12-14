@@ -83,7 +83,7 @@ function start(L){
     $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div>
       <h2>${s.title}</h2>
       ${s.inst?`<div class="inst">${s.inst}${s.it?`<div class="it">🇮🇹 ${s.it}</div>`:''}</div>`:''}
-      <div class="body">${s.body||''}</div>
+      ${(()=>{const P=(window.LLS_PICS||{})[cur+1];return P?`<div class="body haspic"><div class="bmain">${s.body||''}</div><figure class="spic"><img src="${P.src}" alt="${P.alt}" onerror="const f=this.closest('figure');f.parentNode.classList.remove('haspic');f.remove()"><figcaption><a href="${P.link}" target="_blank" rel="noopener">📷 ${P.credit}</a></figcaption></figure></div>`:`<div class="body">${s.body||''}</div>`})()}
       ${s.ref?`<div class="ref">${s.ref}</div>`:''}`;
     $('notes').textContent=s.note||'No notes for this slide.';
     hidden=[...document.querySelectorAll('#main .r')];
