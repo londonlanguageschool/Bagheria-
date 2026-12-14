@@ -114,6 +114,8 @@ function start(L){
     document.querySelectorAll('#main audio').forEach(a=>{try{a.pause()}catch(e){}});
     cur=Math.max(0,Math.min(L.slides.length-1,i));
     const s=L.slides[cur];
+    /* layout variety (Cole 14 Dec): 4 looks in turn, never the same twice in a row; a slide can pick one with look:0-3 */
+    { const m=$('main'),v=s.look!=null?s.look:(cur%4); m.className='screen v'+v; }
     $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div>
       <h2>${s.title}</h2>
       ${s.inst?`<div class="inst">${s.inst}${s.it?`<div class="it">🇮🇹 ${s.it}</div>`:''}</div>`:''}
