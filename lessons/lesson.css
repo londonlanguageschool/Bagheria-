@@ -300,3 +300,18 @@ body:not(.t-pro) .screen.v3 .inst{background:#fff8dc;border:0;border-radius:4px;
 .endhw{display:flex;gap:6px;flex-wrap:wrap}
 .endhwt{width:100%;margin-top:8px;font:inherit;padding:6px 10px;border:2px solid var(--line);border-radius:10px}
 .endbox .ctl{margin-top:14px}
+
+/* ---------- whole-studio scenes by activity (14 Dec) – sky = default (reading/listening) ---------- */
+body.gs{transition:background .5s}
+body.gs.sc-sunset{background:radial-gradient(120% 90% at 50% 0%,#ffb36b 0%,#e8505b 60%,#b3305f 100%)}
+body.gs.sc-forest{background:radial-gradient(120% 90% at 50% 0%,#7fe3a1 0%,#1f9d6b 55%,#11694a 100%)}
+body.gs.sc-grape{background:radial-gradient(120% 90% at 50% 0%,#c3a2ff 0%,#6d3fd6 55%,#432093 100%)}
+body.gs.sc-night{background:radial-gradient(120% 90% at 50% 0%,#3d5a8a 0%,#16284a 60%,#0b1530 100%)}
+body.gs.sc-sunset .screen{box-shadow:0 0 0 8px #f0716a,0 0 0 12px var(--gold),0 30px 60px -20px rgba(0,0,0,.45)}
+body.gs.sc-forest .screen{box-shadow:0 0 0 8px #2fb37a,0 0 0 12px #fff27a,0 30px 60px -20px rgba(0,0,0,.45)}
+body.gs.sc-grape .screen{box-shadow:0 0 0 8px #8457ea,0 0 0 12px #7ff0d0,0 30px 60px -20px rgba(0,0,0,.45)}
+body.gs.sc-night .screen{box-shadow:0 0 0 8px #2b4677,0 0 0 12px var(--gold),0 30px 60px -20px rgba(0,0,0,.5)}
+body.gs.sc-grape .screen .head .tag{background:#6d3fd6}
+body.gs.sc-forest .screen .head .tag{background:#1f9d6b}
+body.gs.sc-sunset .screen .head .tag{background:#e8505b}
+body.gs.sc-night .screen .head .tag{background:#16284a}

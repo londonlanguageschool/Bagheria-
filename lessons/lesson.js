@@ -116,6 +116,10 @@ function start(L){
     const s=L.slides[cur];
     /* layout variety (Cole 14 Dec): 4 looks in turn, never the same twice in a row; a slide can pick one with look:0-3 */
     { const m=$('main'),v=s.look!=null?s.look:(cur%4); m.className='screen v'+v; }
+    /* 14 Dec (Cole: "the whole page, not just the box"): the whole studio changes colour with the activity */
+    { const t=((s.stage||'')+' '+(s.mode||'')).toLowerCase();
+      const sc=s.scene||(/speak|communication|discuss|debate|role|you decide/.test(t)?'forest':/game|quiz|race|warm|lead-in|hook|front page/.test(t)?'sunset':/grammar|vocab|pronunc|words|bank/.test(t)?'grape':/exam|test|answer|key|check|exit|homework|revision|review|wrap/.test(t)?'night':'sky');
+      document.body.classList.remove('sc-sky','sc-sunset','sc-forest','sc-grape','sc-night');document.body.classList.add('sc-'+sc); }
     $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div>
       <h2>${s.title}</h2>
       ${s.inst?`<div class="inst">${s.inst}${s.it?`<div class="it">🇮🇹 ${s.it}</div>`:''}</div>`:''}
