@@ -11799,7 +11799,7 @@ function llsApplyWebStop_(cls, plan) {
   // 14 Dec (owner): the lesson page's end-of-lesson panel also sends the register and the homework choice.
   if (p.register && typeof p.register === "object") { llsLesson.webReg = p.register; llsApplyWebReg_(); }
   if (p.homework && p.homework.mode) setTimeout(() => llsApplyWebHw_(p.homework), 900);
-  showToast(p.register ? `From the lesson page: slide ${n}, register and homework filled in. Check them, then press Save lesson.` : `From the lesson page: you stopped at slide ${n}. Check the register, then press Save lesson.`, "success");
+  showToast(p.register ? `From the lesson page: slide ${n}, register and homework filled in. Nothing is saved until you press Save lesson.` : `From the lesson page: you stopped at slide ${n}. Nothing is saved until you press Save lesson.`, "success");
 }
 // Fills the register rows from the lesson page (once the rows exist; called again after the register is drawn).
 function llsApplyWebReg_() {

@@ -20,7 +20,7 @@ for src,key,out,it in [('B1-10A','09cba19e','B1-10A-idols-and-icons',0),('B2-8B'
 <link rel="stylesheet" href="lesson.css?v=15"></head><body>
 <p style="padding:20px">Loading lesson…</p>
 <script src="../tension-clock.js?v=1"></script>
-<script src="lesson.js?v=16"></script>
+<script src="lesson.js?v=17"></script>
 <script>
 window.LLS_PICS={json.dumps(pics_for(src),ensure_ascii=False)};
 const NOTES={json.dumps(notes.get(key,[]) if key else [],ensure_ascii=False)};

@@ -154,7 +154,7 @@ function start(L){
         if(!pick)return;if(pick.dataset.k===b.dataset.k){pick.classList.add('ok');b.classList.add('ok');b.prepend(Object.assign(document.createElement('b'),{textContent:pick.querySelector('b').textContent+' '}));pick.classList.remove('pick');pick=null}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600)}};
       const sb=m.nextElementSibling;if(sb&&sb.classList.contains('mshow'))sb.onclick=e=>{e.stopPropagation();m.querySelectorAll('.mw').forEach(w=>{if(w.classList.contains('ok'))return;const d=m.querySelector(`.md[data-k="${w.dataset.k}"]`);w.classList.add('ok');d.classList.add('ok');d.prepend(Object.assign(document.createElement('b'),{textContent:w.querySelector('b').textContent+' '}))})}});
     $('pos').textContent=`${cur+1} / ${L.slides.length}`;
-    if($('stopb')&&L.plan&&!L.bio&&!L.conv&&typeof stopLabel==='function'&&!/✓|Tap/.test($('stopb').textContent))$('stopb').textContent=stopLabel();
+    if($('stopb')&&L.plan&&!L.bio&&!L.conv&&typeof stopLabel==='function'&&!/✓|Tap/.test($('stopb').textContent)&&!/Opening/.test($('stopb').textContent))$('stopb').textContent=stopLabel();
     $('dots').innerHTML=L.slides.map((_,k)=>`<i class="${k<cur?'d':k===cur?'n':''}"></i>`).join('');
     setT(s.min);
     try{localStorage.setItem(key,cur)}catch(e){}
@@ -204,10 +204,18 @@ function start(L){
     let ro=null;try{ro=JSON.parse(localStorage.getItem('lls_web_roster')||'null')}catch(e){}
     if(ro&&(ro.course!==L.course||ro.plan!==L.plan||Date.now()-(+ro.at||0)>18*3600*1000||!Array.isArray(ro.students)))ro=null;
     const go=(extra)=>{try{localStorage.setItem('lls_web_stop',JSON.stringify(Object.assign({course:L.course,plan:L.plan,slide:n,at:Date.now()},extra||{})))}catch(e){}
-      b.textContent=`✓ Saved – opening the register…`;setTimeout(()=>{location.href='../portal.html#lesson'},500)};
+      b.textContent=`Opening the portal (not saved yet)…`;setTimeout(()=>{location.href='../portal.html#lesson'},500)};
     if(!ro){
-      if(armed!==n){armed=n;b.textContent=`Tap again: stopped at slide ${n}?`;setTimeout(()=>{if(armed===n){armed=0;b.textContent=stopLabel()}},4000);return}
-      go();return;
+      /* page not opened from the portal: no class list here – say so, never jump straight to the portal */
+      const d=document.createElement('div');d.className='menu on';
+      d.innerHTML=`<div class="stopbox endbox"><h3>⏸ Stopped at slide ${n}</h3>
+        <p>To take the <b>register</b> here, open this page from the portal: <b>Start lesson → ▶ Open lesson page</b>.</p>
+        <p class="help">Nothing is saved from this page. The portal only saves when you press <b>Save lesson</b> there.</p>
+        <div class="ctl"><button class="btn" data-ok="1">Send slide ${n} to the portal →</button><button class="btn ghost" data-x="1">Cancel</button></div></div>`;
+      document.body.appendChild(d);
+      d.onclick=e=>{if(e.target===d||e.target.closest('[data-x]')){d.remove();return}if(e.target.closest('[data-ok]')){d.remove();go()}};
+      d.onkeydown=e=>e.stopPropagation();
+      return;
     }
     const ST=[['Present','✓ Here'],['Late','Late'],['Absent','Absent'],['Excused','Excused']],RT=[['Excellent','⭐'],['Good','👍'],['OK','🙂'],['Needs support','🤝']];
     const d=document.createElement('div');d.className='menu on';
@@ -218,8 +226,8 @@ function start(L){
       <div class="endh"><b>Homework</b></div>
       <div class="endhw"><button class="on" data-h="auto">📘 This lesson's homework</button><button data-h="none">✗ No homework</button><button data-h="text">✏️ Something else</button></div>
       <input class="endhwt" maxlength="160" placeholder="e.g. Workbook p.56 ex. 1–3" hidden>
-      <div class="ctl"><button class="btn" data-ok="1">Save to register →</button><button class="btn ghost" data-x="1">Cancel</button></div>
-      <p class="help">The portal opens with all of this filled in. Check it, then press <b>Save lesson</b>.</p></div>`;
+      <div class="ctl"><button class="btn" data-ok="1">Fill in the portal →</button><button class="btn ghost" data-x="1">Cancel</button></div>
+      <p class="help">Nothing is saved yet. The portal opens with all of this filled in – check it, then press <b>Save lesson</b> there (or leave without saving).</p></div>`;
     document.body.appendChild(d);
     let hw='auto';
     const paint=r=>{const st=r.dataset.st,off=!(st==='Present'||st==='Late');r.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x.dataset.s===st));r.querySelectorAll('[data-r]').forEach(x=>{x.classList.toggle('on',x.dataset.r===r.dataset.rt);x.disabled=off});r.classList.toggle('off',off)};
