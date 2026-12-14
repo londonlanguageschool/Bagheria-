@@ -48,7 +48,7 @@ function start(L){
       <button class="pill" id="notesb" title="Teacher notes (N)">Notes</button>
       <button class="pill" id="menub" title="All slides (M)" aria-label="All slides">☰</button>
       <button class="pill" id="fsb" title="Full screen (F)" aria-label="Full screen">⛶</button>
-      ${L.plan||L.bio?'<button class="pill stop" id="stopb" title="Save where you stopped">⏸ I stopped here</button>':''}
+      ${L.plan||L.bio||L.conv?'<button class="pill stop" id="stopb" title="Save where you stopped">⏸ I stopped here</button>':''}
       <button class="nav" id="prev" aria-label="Back">‹</button><button class="nav" id="next" aria-label="Next">›</button>
     </div>
    </div>
@@ -92,6 +92,8 @@ function start(L){
     document.querySelectorAll('#main [data-yt]').forEach(f=>f.querySelector('.play').onclick=()=>{
       const p=new URLSearchParams({autoplay:1,rel:0,start:f.dataset.s||0});if(+f.dataset.e)p.set('end',f.dataset.e);
       f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?${p}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`});
+    document.querySelectorAll('#main .lx').forEach(x=>x.onclick=e=>{e.stopPropagation();x.classList.toggle('show')});
+    document.querySelectorAll('#main .scale').forEach(sc=>sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();sc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
     if(s.deck)deck(s.deck);
     document.querySelectorAll('#main [data-aud]').forEach(w=>{const au=w.querySelector('audio'),d=w.querySelector('.disc'),lab=w.querySelector('.lab'),bar=w.querySelector('.abar i');
       d.onclick=e=>{e.stopPropagation();au.paused?au.play():au.pause()};au.onplay=()=>{d.classList.add('spin');lab.textContent='❚❚'};au.onpause=()=>{d.classList.remove('spin');lab.textContent='▶'};au.ontimeupdate=()=>{bar.style.width=(au.currentTime/(au.duration||1)*100)+'%'};
@@ -137,6 +139,12 @@ function start(L){
       try{const m=JSON.parse(localStorage.getItem('lls_bio_stops')||'{}')||{};m[b.dataset.c]={ch:L.bio.ch,page:pg,slide:n,at:Date.now()};localStorage.setItem('lls_bio_stops',JSON.stringify(m))}catch(err){}
       $('stopb').textContent=`✓ ${b.dataset.c}: p.${pg||'?'} saved`;setTimeout(()=>{location.href='../portal.html#biology'},600)};
   };
+  else if($('stopb')&&L.conv)$('stopb').onclick=()=>{
+    const n=cur+1,b=$('stopb');
+    if(armed!==n){armed=n;b.textContent=`Tap again: stopped at slide ${n}?`;setTimeout(()=>{if(armed===n){armed=0;b.textContent='⏸ I stopped here'}},4000);return}
+    try{const m=JSON.parse(localStorage.getItem('lls_conv_stops')||'{}')||{};m[L.conv.student||'student']={n:L.conv.n,url:location.pathname.split('/').pop(),title:L.title,slide:n,at:Date.now()};localStorage.setItem('lls_conv_stops',JSON.stringify(m))}catch(e){}
+    b.textContent=`✓ Slide ${n} saved – opening the portal…`;setTimeout(()=>{location.href='../portal.html#conversation'},600);
+  };
   else if($('stopb'))$('stopb').onclick=()=>{
     const n=cur+1,b=$('stopb');
     if(armed!==n){armed=n;b.textContent=`Tap again: stopped at slide ${n}?`;setTimeout(()=>{if(armed===n){armed=0;b.textContent='⏸ I stopped here'}},4000);return}
@@ -148,7 +156,7 @@ function start(L){
   $('menu').onclick=e=>{const b=e.target.closest('[data-go]');$('menu').classList.remove('on');if(b)render(+b.dataset.go)};
   $('fsb').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
   document.addEventListener('keydown',e=>{
-    if(e.target.closest('input,textarea,audio'))return;
+    if(e.target.closest('input,textarea,audio,[contenteditable]'))return;
     const k=e.key;
     if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();next()}
     else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}

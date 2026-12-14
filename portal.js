@@ -40,7 +40,8 @@ const PAGE_TITLES = {
   teachers: "Teachers",
   reports: "Reports",
   settings: "Settings",
-  biology: "Biology (IGCSE)"
+  biology: "Biology (IGCSE)",
+  conversation: "Conversation lessons"
 };
 
 const CHART_COLOURS = [
@@ -304,6 +305,7 @@ function navigateTo(page, updateHash = true) {
 
   if (page === "timetable" && typeof llsRenderTimetable === "function") llsRenderTimetable();
   if (page === "biology") llsRenderBiology_();
+  if (page === "conversation") llsRenderConversation_();
 
   window.scrollTo({
     top: 0,
@@ -7858,7 +7860,7 @@ document.addEventListener("DOMContentLoaded", () => {
    the office (admin) sees everything and can open any view.
 ========================================================= */
 
-const LLS_TEACHER_PAGES = ["lesson", "classes", "timetable"]; // 27 Sept: register, feedback, homework and quizzes all on ★ Lesson
+const LLS_TEACHER_PAGES = ["lesson", "classes", "timetable", "conversation"]; // 27 Sept: register, feedback, homework and quizzes all on ★ Lesson
 
 function llsCoachRequestLabel(student) {
   if (!student?.coachRequest) return "";
@@ -13804,4 +13806,23 @@ function llsRenderBiology_() {
     : `<p class="muted">No chapters built as lesson pages yet.</p>`;
   box.innerHTML = `<p style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;">${B.sheet ? `<a class="button button-primary" href="${escapeAttribute(B.sheet)}" target="_blank" rel="noopener">📒 Lessons & progress sheet</a>` : ""}${B.folder ? `<a class="button button-secondary" href="${escapeAttribute(B.folder)}" target="_blank" rel="noopener">📁 Biology folder</a>` : ""}</p><div class="bio-classes">${classCards}</div><h3 style="margin:18px 0 8px;">Chapters</h3><div class="bio-chs">${list}</div>
     <p class="muted" style="margin-top:14px;">“⏸ I stopped here” in a chapter saves the class and the book page. It's kept in this browser only – use the same laptop in class.</p>`;
+}
+
+/* 14 Dec (owner): CONVERSATION LESSONS – B2 1-to-1 course (lessons/conversation.js).
+   "⏸ I stopped here" in a conversation lesson saves lesson + slide (localStorage "lls_conv_stops", this browser only). */
+function llsRenderConversation_() {
+  const box = byId("convList"); if (!box) return;
+  const C = window.LLS_CONVERSATION || { lessons: [] };
+  let stops = {};
+  try { stops = JSON.parse(localStorage.getItem("lls_conv_stops") || "{}") || {}; } catch (_) { stops = {}; }
+  const st = stops[C.student || "student"];
+  const when = (t) => t ? new Date(t).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" }) : "";
+  const stopHtml = st
+    ? `<div class="bio-class"><strong>${escapeHtml(C.student || "")}</strong><span>Stopped at <b>Lesson ${escapeHtml(String(st.n))} · slide ${escapeHtml(String(st.slide))}</b> (${escapeHtml(when(st.at))})</span><a class="button button-primary" href="lessons/${escapeAttribute(st.url)}#${Number(st.slide) || 1}">▶ Continue</a></div>`
+    : `<div class="bio-class"><strong>${escapeHtml(C.student || "")}</strong><span class="muted">No stop saved yet on this device.</span></div>`;
+  const list = (C.lessons || []).map((l) => l.url
+    ? `<a class="bio-ch" href="${escapeAttribute(l.url)}"><b>${escapeHtml(String(l.n))}</b> ${escapeHtml(l.title)}<span class="muted">${escapeHtml(l.theme || "")}</span></a>`
+    : `<div class="bio-ch" style="opacity:.55"><b>${escapeHtml(String(l.n))}</b> ${escapeHtml(l.title)}<span class="muted">${escapeHtml(l.theme || "")} · coming soon</span></div>`).join("");
+  box.innerHTML = `<p class="muted" style="margin:0 0 10px;">${escapeHtml(C.level || "")}</p><div class="bio-classes">${stopHtml}</div><h3 style="margin:18px 0 8px;">Lessons</h3><div class="bio-chs">${list}</div>
+    <p class="muted" style="margin-top:14px;">“⏸ I stopped here” in a lesson saves where you stopped. It's kept in this browser only – use the same laptop in class.</p>`;
 }

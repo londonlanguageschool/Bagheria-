@@ -114,6 +114,11 @@
           <span>Classes</span>
         </button>
 
+        <button class="nav-item" data-page="conversation" type="button">
+          <span class="nav-icon" aria-hidden="true">💬</span>
+          <span>Conversation lessons</span>
+        </button>
+
         <button class="nav-item" data-page="biology" id="bioNav" type="button" hidden>
           <span class="nav-icon" aria-hidden="true">🧬</span>
           <span>Biology</span>
@@ -549,6 +554,13 @@
         <!-- =========================
              TIMETABLE (29 Sept): the week on one screen, like the board
         ========================== -->
+        <section class="page" id="page-conversation">
+          <div class="panel" style="padding:18px;">
+            <p class="section-label" style="margin:0 0 8px;">💬 Conversation lessons · B2 · 1-to-1</p>
+            <div id="convList"></div>
+          </div>
+        </section>
+
         <section class="page" id="page-biology">
           <div class="panel" style="padding:18px;">
             <p class="section-label" style="margin:0 0 8px;">🧬 IGCSE Biology · Liceo Garibaldi</p>
@@ -2492,12 +2504,13 @@
   <script src="lesson-plans.js?v=20261212a"></script>
   <script src="lessons/web-lessons.js?v=3"></script>
   <script src="lessons/biology.js?v=4"></script>
+  <script src="lessons/conversation.js?v=1"></script>
   <script src="deck-homework.js?v=20261023n"></script>
   <script src="class-homework.js?v=20261015b"></script>
   <script src="workbook.js?v=20261120a"></script>
   <script src="workbook-ex.js?v=20261203a"></script>
   <script src="closed-days.js?v=20261027b"></script>
-  <script src="portal.js?v=20261212c"></script>
+  <script src="portal.js?v=20261214c"></script>
   <script src="resources.js?v=20261014a"></script>
   <script src="activities.js?v=20261117a"></script>
   <script src="activities-kits.js?v=20261117a"></script>

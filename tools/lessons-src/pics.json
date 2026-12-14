@@ -1,33 +1,180 @@
 {
  "_about": "Pictures for lesson pages (Cole, 14 Dec: a picture at every topic change). Key = source file; inner key = slide number (1-based). Photos are hot-linked from Wikimedia Commons with credit line; they need internet in class.",
  "_lib": {
-  "bmx": ["Dirt jump IMG 7609.jpg", "A BMX rider jumping in the air", "Fischer.H", "CC BY-SA 4.0"],
-  "podium": ["Medal ceremony for the women's team sprint.jpg", "Champions on the podium at a medal ceremony", "Veronika S", "CC BY-SA 2.0"],
-  "park": ["Picnic in the park. (15132797376).jpg", "People in a park on a sunny day", "Flickr user from Canada", "CC BY 2.0"],
-  "cake": ["Slice of chocolate cake.jpg", "A slice of chocolate cake", "Ruth Hartnup", "CC BY 2.0"],
-  "pitch": ["Fintech World Cup at Port City Colombo.jpg", "Business people presenting an idea on stage", "PortCCX", "CC BY-SA 4.0"],
-  "speaker": ["LANDEURO Keynote Speaker- Ukraine Digital Transformation (9182469).jpg", "A speaker presenting to an audience", "US Army / C. Osburn", "Public domain"],
-  "boutique": ["Man examines clothing in a boutique while shopping for fashionable attire in a trendy store setting.jpg", "A man looking at clothes in a shop", "Shixart1985", "CC BY 2.0"],
-  "shopper": ["Woman shopping in a store looking at products on shelves while browsing for items.jpg", "A woman shopping in a store", "Shixart1985", "CC BY 2.0"],
-  "receipt": ["Receipt from the store (PNG).jpg", "A shop receipt", "Виктор Пинчук", "CC BY 4.0"],
-  "hotel": ["Reception desk at Hotel Esplanade in Stockholm.jpg", "A hotel reception desk", "JIP", "CC BY-SA 4.0"],
-  "familymeal": ["Family eating meal.jpg", "A family eating a meal together", "National Cancer Institute", "Public domain"],
-  "phone3": ["Three people, one phone - IMG 1505 (8571247015).jpg", "Three people looking at one phone", "AFS-USA", "CC BY 2.0"],
-  "xmas": ["A Family Christmas.jpg", "A family together at Christmas", "Sasu Photography Studio", "CC BY-SA 4.0"],
-  "palermo": ["Ballarò, gente en el mercado, Palermo, Sicilia, Italia, 2015.JPG", "Ballarò market in Palermo", "Benjamín Núñez González", "CC BY-SA 4.0"],
-  "juggle": ["Juggling beanbags.jpg", "Someone juggling", "Mattlas3r", "CC BY-SA 4.0"],
-  "uke": ["Girl Playing Ukulele in Asheville.jpg", "A girl playing the ukulele", "Stilfehler", "CC BY-SA 4.0"],
-  "salsa": ["Salsa dancing.jpg", "A couple dancing salsa", "", "Public domain"],
-  "ukeclass": ["Boys learning to play ukulele in Baozhong Junior High School 20121130.jpg", "Students learning to play the ukulele", "Baozhong Junior High", "CC BY 2.0"],
-  "calendar": ["Desk calendar 2022 July 11 - 03-53PM.jpeg", "A desk calendar", "Nesnad", "CC BY 4.0"],
-  "teenphone": ["Playing with the mobile phone (33969026432).jpg", "A young person on a mobile phone", "Pedro Ribeiro Simões", "CC BY 2.0"],
-  "barber": ["Barber cutting hair with comb. Back view of man in barber shop.jpg", "A hairdresser cutting a man's hair", "Nenad Stojkovic", "CC BY 2.0"],
-  "okinawa": ["Furuzamami beach Okinawa Zamami.jpg", "A beach on the island of Okinawa, Japan", "Hashi photo", "CC BY 3.0"]
+  "bmx": [
+   "Dirt jump IMG 7609.jpg",
+   "A BMX rider jumping in the air",
+   "Fischer.H",
+   "CC BY-SA 4.0"
+  ],
+  "podium": [
+   "Medal ceremony for the women's team sprint.jpg",
+   "Champions on the podium at a medal ceremony",
+   "Veronika S",
+   "CC BY-SA 2.0"
+  ],
+  "park": [
+   "Picnic in the park. (15132797376).jpg",
+   "People in a park on a sunny day",
+   "Flickr user from Canada",
+   "CC BY 2.0"
+  ],
+  "cake": [
+   "Slice of chocolate cake.jpg",
+   "A slice of chocolate cake",
+   "Ruth Hartnup",
+   "CC BY 2.0"
+  ],
+  "pitch": [
+   "Fintech World Cup at Port City Colombo.jpg",
+   "Business people presenting an idea on stage",
+   "PortCCX",
+   "CC BY-SA 4.0"
+  ],
+  "speaker": [
+   "LANDEURO Keynote Speaker- Ukraine Digital Transformation (9182469).jpg",
+   "A speaker presenting to an audience",
+   "US Army / C. Osburn",
+   "Public domain"
+  ],
+  "boutique": [
+   "Man examines clothing in a boutique while shopping for fashionable attire in a trendy store setting.jpg",
+   "A man looking at clothes in a shop",
+   "Shixart1985",
+   "CC BY 2.0"
+  ],
+  "shopper": [
+   "Woman shopping in a store looking at products on shelves while browsing for items.jpg",
+   "A woman shopping in a store",
+   "Shixart1985",
+   "CC BY 2.0"
+  ],
+  "receipt": [
+   "Receipt from the store (PNG).jpg",
+   "A shop receipt",
+   "Виктор Пинчук",
+   "CC BY 4.0"
+  ],
+  "hotel": [
+   "Reception desk at Hotel Esplanade in Stockholm.jpg",
+   "A hotel reception desk",
+   "JIP",
+   "CC BY-SA 4.0"
+  ],
+  "familymeal": [
+   "Family eating meal.jpg",
+   "A family eating a meal together",
+   "National Cancer Institute",
+   "Public domain"
+  ],
+  "phone3": [
+   "Three people, one phone - IMG 1505 (8571247015).jpg",
+   "Three people looking at one phone",
+   "AFS-USA",
+   "CC BY 2.0"
+  ],
+  "xmas": [
+   "A Family Christmas.jpg",
+   "A family together at Christmas",
+   "Sasu Photography Studio",
+   "CC BY-SA 4.0"
+  ],
+  "palermo": [
+   "Ballarò, gente en el mercado, Palermo, Sicilia, Italia, 2015.JPG",
+   "Ballarò market in Palermo",
+   "Benjamín Núñez González",
+   "CC BY-SA 4.0"
+  ],
+  "juggle": [
+   "Juggling beanbags.jpg",
+   "Someone juggling",
+   "Mattlas3r",
+   "CC BY-SA 4.0"
+  ],
+  "uke": [
+   "Girl Playing Ukulele in Asheville.jpg",
+   "A girl playing the ukulele",
+   "Stilfehler",
+   "CC BY-SA 4.0"
+  ],
+  "salsa": [
+   "Salsa dancing.jpg",
+   "A couple dancing salsa",
+   "",
+   "Public domain"
+  ],
+  "ukeclass": [
+   "Boys learning to play ukulele in Baozhong Junior High School 20121130.jpg",
+   "Students learning to play the ukulele",
+   "Baozhong Junior High",
+   "CC BY 2.0"
+  ],
+  "calendar": [
+   "Desk calendar 2022 July 11 - 03-53PM.jpeg",
+   "A desk calendar",
+   "Nesnad",
+   "CC BY 4.0"
+  ],
+  "teenphone": [
+   "Playing with the mobile phone (33969026432).jpg",
+   "A young person on a mobile phone",
+   "Pedro Ribeiro Simões",
+   "CC BY 2.0"
+  ],
+  "barber": [
+   "Barber cutting hair with comb. Back view of man in barber shop.jpg",
+   "A hairdresser cutting a man's hair",
+   "Nenad Stojkovic",
+   "CC BY 2.0"
+  ],
+  "okinawa": [
+   "Furuzamami beach Okinawa Zamami.jpg",
+   "A beach on the island of Okinawa, Japan",
+   "Hashi photo",
+   "CC BY 3.0"
+  ],
+  "robotarm": [
+   "Robotic Arm Polishing Guitars at Martin Guitar Factory.jpg",
+   "A robot arm working in a factory",
+   "Wikimedia Commons user",
+   "see file page"
+  ]
  },
- "PREP-4A-4B": {"1":"bmx","2":"podium","6":"park","8":"cake"},
- "B1-8A-2": {"4":"pitch","12":"speaker"},
- "B1-8B-1": {"1":"boutique","3":"shopper","13":"receipt","16":"hotel"},
- "B1-4A-2": {"1":"familymeal","4":"phone3","11":"xmas","12":"palermo"},
- "B1-4B-1": {"1":"juggle","4":"uke","9":"salsa","15":"ukeclass"},
- "EFE-4C": {"1":"okinawa","3":"calendar","6":"teenphone","9":"barber"}
+ "PREP-4A-4B": {
+  "1": "bmx",
+  "2": "podium",
+  "6": "park",
+  "8": "cake"
+ },
+ "B1-8A-2": {
+  "4": "pitch",
+  "12": "speaker"
+ },
+ "B1-8B-1": {
+  "1": "boutique",
+  "3": "shopper",
+  "13": "receipt",
+  "16": "hotel"
+ },
+ "B1-4A-2": {
+  "1": "familymeal",
+  "4": "phone3",
+  "11": "xmas",
+  "12": "palermo"
+ },
+ "B1-4B-1": {
+  "1": "juggle",
+  "4": "uke",
+  "9": "salsa",
+  "15": "ukeclass"
+ },
+ "EFE-4C": {
+  "1": "okinawa",
+  "3": "calendar",
+  "6": "teenphone",
+  "9": "barber"
+ },
+ "CONV-01": {
+  "1": "robotarm"
+ }
 }
