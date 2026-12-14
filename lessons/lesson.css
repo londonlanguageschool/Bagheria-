@@ -277,3 +277,26 @@ body:not(.t-pro) .screen.v2 .inst::after{content:"";position:absolute;left:46px;
 body:not(.t-pro) .screen.v3{background:linear-gradient(90deg,var(--a) 0 12px,#fff 12px)}
 body:not(.t-pro) .screen.v3 h2{color:var(--a);border-bottom:4px solid var(--line);padding-bottom:6px}
 body:not(.t-pro) .screen.v3 .inst{background:#fff8dc;border:0;border-radius:4px;transform:rotate(.6deg);box-shadow:0 8px 16px -8px rgba(0,0,0,.35)}
+
+/* end-of-lesson panel (14 Dec) */
+.endbox{max-width:820px;text-align:left;margin-top:4vh}
+.endbox h3{text-align:center;margin:0 0 4px}
+.endstop{text-align:center;margin:0 0 10px}
+.endh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 6px}
+.endh .btn{margin-left:auto;font-size:16px!important;padding:4px 12px!important}
+.endbox .btn{width:auto;text-align:center}
+.endbox .btn.ghost{background:var(--mist);color:var(--ink)}
+.endreg{display:grid;gap:6px;max-height:44vh;overflow:auto}
+.er{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid var(--line);border-radius:14px;padding:6px 10px}
+.er.off .ern{opacity:.5}
+.ern{flex:1 1 160px;font-weight:700}
+.ers,.err{display:flex;gap:4px}
+.menu .er button,.menu .endhw button{width:auto;text-align:center;border-radius:999px;padding:4px 12px;background:#fff;border:2px solid var(--line);font-size:15px;font-weight:700}
+.menu .er .err button{padding:2px 8px;font-size:18px}
+.menu .er button.on,.menu .endhw button.on{border-color:var(--ink);background:var(--gold)}
+.menu .er .ers button[data-s="Present"].on{background:#dcf5e6;border-color:var(--ok)}
+.menu .er .ers button[data-s="Absent"].on{background:#fde2e2;border-color:var(--no)}
+.menu .er button:disabled{opacity:.3}
+.endhw{display:flex;gap:6px;flex-wrap:wrap}
+.endhwt{width:100%;margin-top:8px;font:inherit;padding:6px 10px;border:2px solid var(--line);border-radius:10px}
+.endbox .ctl{margin-top:14px}

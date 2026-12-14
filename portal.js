@@ -8688,6 +8688,7 @@ function llsDrawRegister(regBody, students, saved) {
   });
   llsLessonCount();
   byId("lessonAllHere").hidden = !students.length;
+  if (llsLesson.webReg) llsApplyWebReg_();
 }
 
 function llsRenderLessonHomework(classSize) {
@@ -11795,8 +11796,42 @@ function llsApplyWebStop_(cls, plan) {
   try { localStorage.removeItem("lls_web_stop"); } catch (_) {}
   if (!(n >= 1 && n <= 400)) return;
   llsSetProgress_(n, "slide"); llsLesson.stopKindSet = true; llsLesson.noteTouched = true;
-  showToast(`From the lesson page: you stopped at slide ${n}. Check the register, then press Save lesson.`, "success");
+  // 14 Dec (owner): the lesson page's end-of-lesson panel also sends the register and the homework choice.
+  if (p.register && typeof p.register === "object") { llsLesson.webReg = p.register; llsApplyWebReg_(); }
+  if (p.homework && p.homework.mode) setTimeout(() => llsApplyWebHw_(p.homework), 900);
+  showToast(p.register ? `From the lesson page: slide ${n}, register and homework filled in. Check them, then press Save lesson.` : `From the lesson page: you stopped at slide ${n}. Check the register, then press Save lesson.`, "success");
 }
+// Fills the register rows from the lesson page (once the rows exist; called again after the register is drawn).
+function llsApplyWebReg_() {
+  const reg = llsLesson.webReg; if (!reg) return;
+  const rows = [...document.querySelectorAll("#lessonRegister .reg-row")];
+  if (!rows.length) return;
+  rows.forEach((row) => {
+    const r = reg[row.dataset.student]; if (!r) return;
+    const st = ["Present", "Late", "Absent", "Excused"].includes(r.status) ? r.status : "Present";
+    const rating = ["Present", "Late"].includes(st) && ["Excellent", "Good", "OK", "Needs support"].includes(r.rating) ? r.rating : "";
+    row.dataset.touched = "1"; row.classList.remove("needs");
+    llsSetRegisterRow(row, st, llsJoinRating(rating, row.querySelector(".reg-note")?.value || ""));
+  });
+  llsLesson.webReg = null;
+  llsLessonCount();
+}
+function llsApplyWebHw_(hw) {
+  if (hw.mode === "none") { const sel = byId("lessonHwSet"); if (sel) { sel.value = "none"; sel.dispatchEvent(new Event("change", { bubbles: true })); } return; }
+  const sel = byId("lessonHwSet"); if (sel && sel.value === "none") { sel.value = "set"; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+  if (hw.mode === "text" && String(hw.text || "").trim()) { setValue("lessonHwTitle", String(hw.text).trim().slice(0, 160)); llsHwAuto_ = ""; byId("lessonHwTitle")?.classList.remove("needs"); }
+}
+// 14 Dec (owner): opening a lesson page from the portal hands it this class's list (first name + surname initial and
+// the student ID only, this browser only, 18 h) so the page's end-of-lesson panel can take the register.
+document.addEventListener("click", (e) => {
+  const a = e.target && e.target.closest && e.target.closest("a[data-web-roster]");
+  if (!a) return;
+  const [classId, course, plan] = a.dataset.webRoster.split("|");
+  try {
+    const students = llsStudentsForClass(classId).map((st) => ({ id: String(st["Student ID"] || "").trim(), name: [String(st["First Name"] || "").trim(), String(st["Surname"] || "").trim().slice(0, 1) ? String(st["Surname"]).trim().slice(0, 1) + "." : ""].join(" ").trim() || String(st["Student ID"] || "") })).filter((x) => x.id);
+    localStorage.setItem("lls_web_roster", JSON.stringify({ course, plan, classId, at: Date.now(), students }));
+  } catch (_) {}
+}, true);
 function llsPlanPartial_(taught) {
   const out = {};
   Object.entries(taught).forEach(([code, list]) => {
@@ -11993,8 +12028,8 @@ function llsRenderPlanPanel() {
     om.pcm ? `<a class="row-action" href="${escapeAttribute(om.pcm)}" target="_blank" rel="noopener">🖨 Photocopiables</a>` : ""].join("") : "";
   if (opBox) opBox.innerHTML = opPlan ? `<div class="start-open">
       <span class="start-k">${escapeHtml(opPlan.id)} ${escapeHtml(opPlan.title)}:</span>
-      ${(() => { const wu = llsWebLesson_(cls, opPlan); if (!wu) return ""; const rs = part && part.kind !== "page" && opPlan.id === next.id ? part.slide : 0; return `<a class="button button-primary" href="${escapeAttribute(wu)}#${rs || 1}">▶ Open lesson page${rs ? " at slide " + rs : ""}</a>`; })()}
-      ${ovb ? `<button type="button" class="button button-primary" data-view-deck="${escapeAttribute(ovb)}" data-view-title="${escapeAttribute(opPlan.id + " " + opPlan.title)}"${part && part.kind !== "page" && opPlan.id === next.id ? ` data-view-stop="${part.slide}"` : ""}>${part && part.kind !== "page" && opPlan.id === next.id ? "▶ Resume lesson at slide " + part.slide : "▶ Open lesson slides"}</button>` : ""}
+      ${(() => { const wu = llsWebLesson_(cls, opPlan); if (!wu) return ""; const rs = part && part.kind !== "page" && opPlan.id === next.id ? part.slide : 0; return `<a class="button button-primary" data-web-roster="${escapeAttribute(cls.id)}|${escapeAttribute(cls.book)}|${escapeAttribute(opPlan.id)}" href="${escapeAttribute(wu)}#${rs || 1}">▶ ${rs ? "Continue lesson from slide " + rs : "Open lesson page"}</a>`; })()}
+      ${ovb && !llsWebLesson_(cls, opPlan) ? `<button type="button" class="button button-primary" data-view-deck="${escapeAttribute(ovb)}" data-view-title="${escapeAttribute(opPlan.id + " " + opPlan.title)}"${part && part.kind !== "page" && opPlan.id === next.id ? ` data-view-stop="${part.slide}"` : ""}>${part && part.kind !== "page" && opPlan.id === next.id ? "▶ Resume lesson at slide " + part.slide : "▶ Open lesson slides"}</button>` : ""}
       ${om.slides ? `<a class="button button-secondary" href="${escapeAttribute(om.slides)}" target="_blank" rel="noopener">⬇ Download PowerPoint</a>` : ""}
       ${!ovb && !om.slides ? `<span class="muted">No slides for this lesson yet – teach from the book (${escapeHtml(opPlan.pages || "Student's Book")}). At the end, write the <b>page</b> where you stopped.</span>` : ""}
     </div>

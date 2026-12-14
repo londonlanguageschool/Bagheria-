@@ -150,6 +150,7 @@ function start(L){
         if(!pick)return;if(pick.dataset.k===b.dataset.k){pick.classList.add('ok');b.classList.add('ok');b.prepend(Object.assign(document.createElement('b'),{textContent:pick.querySelector('b').textContent+' '}));pick.classList.remove('pick');pick=null}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600)}};
       const sb=m.nextElementSibling;if(sb&&sb.classList.contains('mshow'))sb.onclick=e=>{e.stopPropagation();m.querySelectorAll('.mw').forEach(w=>{if(w.classList.contains('ok'))return;const d=m.querySelector(`.md[data-k="${w.dataset.k}"]`);w.classList.add('ok');d.classList.add('ok');d.prepend(Object.assign(document.createElement('b'),{textContent:w.querySelector('b').textContent+' '}))})}});
     $('pos').textContent=`${cur+1} / ${L.slides.length}`;
+    if($('stopb')&&L.plan&&!L.bio&&!L.conv&&typeof stopLabel==='function'&&!/✓|Tap/.test($('stopb').textContent))$('stopb').textContent=stopLabel();
     $('dots').innerHTML=L.slides.map((_,k)=>`<i class="${k<cur?'d':k===cur?'n':''}"></i>`).join('');
     setT(s.min);
     try{localStorage.setItem(key,cur)}catch(e){}
@@ -193,11 +194,49 @@ function start(L){
   };
   else if($('stopb'))$('stopb').onclick=()=>{
     const n=cur+1,b=$('stopb');
-    if(armed!==n){armed=n;b.textContent=`Tap again: stopped at slide ${n}?`;setTimeout(()=>{if(armed===n){armed=0;b.textContent='⏸ I stopped here'}},4000);return}
-    try{localStorage.setItem('lls_web_stop',JSON.stringify({course:L.course,plan:L.plan,slide:n,at:Date.now()}))}catch(e){}
-    b.textContent=`✓ Slide ${n} saved – opening the portal…`;
-    setTimeout(()=>{location.href='../portal.html#lesson'},600);
+    /* 14 Dec (Cole): end-of-lesson panel – where you stopped + register + homework, then the portal fills it in
+       and the teacher just presses Save. The class list comes from the portal (only when the page was opened
+       from it, same browser, logged in) – it is never part of the public lesson file. */
+    let ro=null;try{ro=JSON.parse(localStorage.getItem('lls_web_roster')||'null')}catch(e){}
+    if(ro&&(ro.course!==L.course||ro.plan!==L.plan||Date.now()-(+ro.at||0)>18*3600*1000||!Array.isArray(ro.students)))ro=null;
+    const go=(extra)=>{try{localStorage.setItem('lls_web_stop',JSON.stringify(Object.assign({course:L.course,plan:L.plan,slide:n,at:Date.now()},extra||{})))}catch(e){}
+      b.textContent=`✓ Saved – opening the register…`;setTimeout(()=>{location.href='../portal.html#lesson'},500)};
+    if(!ro){
+      if(armed!==n){armed=n;b.textContent=`Tap again: stopped at slide ${n}?`;setTimeout(()=>{if(armed===n){armed=0;b.textContent=stopLabel()}},4000);return}
+      go();return;
+    }
+    const ST=[['Present','✓ Here'],['Late','Late'],['Absent','Absent'],['Excused','Excused']],RT=[['Excellent','⭐'],['Good','👍'],['OK','🙂'],['Needs support','🤝']];
+    const d=document.createElement('div');d.className='menu on';
+    d.innerHTML=`<div class="stopbox endbox"><h3>⏸ End of lesson</h3>
+      <p class="endstop">Stopped at <b>slide ${n}</b> of ${L.slides.length}</p>
+      <div class="endh"><b>Register</b> <span class="help">How did they do? ⭐ Excellent · 👍 Good · 🙂 OK · 🤝 Needs support</span><button class="btn ghost" data-all="1">Everyone here</button></div>
+      <div class="endreg">${ro.students.map((st,i)=>`<div class="er" data-i="${i}" data-st="Present" data-rt=""><span class="ern">${esc(st.name)}</span><span class="ers">${ST.map(([v,t])=>`<button data-s="${v}" class="${v==='Present'?'on':''}">${t}</button>`).join('')}</span><span class="err">${RT.map(([v,e])=>`<button data-r="${v}" title="${v}">${e}</button>`).join('')}</span></div>`).join('')||'<p class="help">No students on this class list.</p>'}</div>
+      <div class="endh"><b>Homework</b></div>
+      <div class="endhw"><button class="on" data-h="auto">📘 This lesson's homework</button><button data-h="none">✗ No homework</button><button data-h="text">✏️ Something else</button></div>
+      <input class="endhwt" maxlength="160" placeholder="e.g. Workbook p.56 ex. 1–3" hidden>
+      <div class="ctl"><button class="btn" data-ok="1">Save to register →</button><button class="btn ghost" data-x="1">Cancel</button></div>
+      <p class="help">The portal opens with all of this filled in. Check it, then press <b>Save lesson</b>.</p></div>`;
+    document.body.appendChild(d);
+    let hw='auto';
+    const paint=r=>{const st=r.dataset.st,off=!(st==='Present'||st==='Late');r.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x.dataset.s===st));r.querySelectorAll('[data-r]').forEach(x=>{x.classList.toggle('on',x.dataset.r===r.dataset.rt);x.disabled=off});r.classList.toggle('off',off)};
+    d.querySelectorAll('.er').forEach(paint);
+    d.onclick=e=>{
+      if(e.target===d||e.target.closest('[data-x]')){d.remove();return}
+      const r=e.target.closest('.er');
+      if(r&&e.target.closest('[data-s]')){r.dataset.st=e.target.closest('[data-s]').dataset.s;if(!(r.dataset.st==='Present'||r.dataset.st==='Late'))r.dataset.rt='';paint(r);return}
+      if(r&&e.target.closest('[data-r]')){const v=e.target.closest('[data-r]').dataset.r;r.dataset.rt=r.dataset.rt===v?'':v;paint(r);return}
+      if(e.target.closest('[data-all]')){d.querySelectorAll('.er').forEach(x=>{x.dataset.st='Present';paint(x)});return}
+      const h=e.target.closest('[data-h]');
+      if(h){hw=h.dataset.h;d.querySelectorAll('[data-h]').forEach(x=>x.classList.toggle('on',x===h));const t=d.querySelector('.endhwt');t.hidden=hw!=='text';if(hw==='text')t.focus();return}
+      if(e.target.closest('[data-ok]')){
+        const reg={};d.querySelectorAll('.er').forEach(x=>{const st=ro.students[+x.dataset.i];reg[st.id]={status:x.dataset.st,rating:x.dataset.rt}});
+        const t=d.querySelector('.endhwt').value.trim();
+        go({register:reg,homework:{mode:hw==='text'&&!t?'auto':hw,text:t}});d.remove();
+      }
+    };
+    d.onkeydown=e=>e.stopPropagation();
   };
+  const stopLabel=()=>cur===L.slides.length-1?'✅ End lesson':'⏸ I stopped here';
   $('menub').onclick=()=>$('menu').classList.add('on');
   $('menu').onclick=e=>{const b=e.target.closest('[data-go]');$('menu').classList.remove('on');if(b)render(+b.dataset.go)};
   $('fsb').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
