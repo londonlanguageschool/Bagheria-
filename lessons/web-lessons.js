@@ -9,5 +9,7 @@ window.LLS_WEB_LESSONS = {
   "EF-B1|8B-1": "lessons/B1-8B-1-have-a-nice-day.html",
   "EF-B1|4A-2": "lessons/B1-4A-2-bad-manners.html",
   "EF-B1|4B-1": "lessons/B1-4B-1-yes-i-can.html",
-  "PREP|4A-4B": "lessons/PREP-4A-4B-champions.html"
+  "PREP|4A-4B": "lessons/PREP-4A-4B-champions.html",
+  "EF-B1|10A-2": "lessons/B1-10A-2-british-design-icons.html",
+  "EF-A2B1|4C": "lessons/A2B1-4C-weekendvy.html"
 };
