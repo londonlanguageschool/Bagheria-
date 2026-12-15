@@ -325,3 +325,15 @@ body.gs.sc-night .screen .head .tag{background:#16284a}
 .endhwc{width:100%;font:inherit;padding:6px 10px;border:2px solid var(--line);border-radius:10px;resize:vertical}
 .endwarn{background:#fde2e2;color:#8a1c1c;border-radius:10px;padding:6px 10px;font-weight:700;margin:10px 0 0}
 .er.need{border-color:var(--no);background:#fff5f5}
+/* 15 Dec: teacher-set timer (− / + / ⏱ Set) */
+.foot .pill.tadj{width:40px;padding:0;font:24px var(--disp);line-height:1}
+.tsetbox .tpre{flex-wrap:wrap;gap:6px}
+.menu .tsetbox .btn{width:auto;text-align:center}
+.menu .tsetbox .tpre .btn{min-width:56px;padding:6px 10px}
+.menu .tsetbox .tpre .btn.on{background:var(--gold);color:var(--ink)}
+.tsetbox h3{margin:0 0 12px}
+.tsetbox .tcustom{justify-content:center;display:flex;gap:16px;flex-wrap:wrap;margin:12px 0}
+.tsetbox .tcustom input{width:86px;font-size:24px;padding:6px 8px;border:2px solid #ccc;border-radius:10px;margin-left:6px;text-align:center}
+#main .head .mode .tm{white-space:nowrap}
+.tsetbox .btn.ghost{background:var(--mist);color:var(--ink)}
+.tsetbox .eh{justify-content:center;margin:6px 0}

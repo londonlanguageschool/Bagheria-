@@ -41,7 +41,7 @@ function start(L){
     <div class="marquee"><span class="badge"><img src="lls-logo.png" alt="London Language School"></span><span class="code">${esc(L.code)}</span><span class="ltitle">${esc(L.title)}</span><span class="book">${esc(L.book)}</span><span class="dots" id="dots"></span></div>
     <main class="screen" id="main"></main>
     <div class="foot">
-      <button class="clock" id="clock" title="Start / pause timer (T)">0:00</button><button class="pill" id="treset" title="Reset timer" aria-label="Reset timer">↺</button><button class="pill" id="tmute" title="Last-30-seconds tension sound on/off" aria-label="Tension sound on or off">🔊</button>
+      <button class="pill tadj" id="tminus" title="1 minute less (−)" aria-label="One minute less">−</button><button class="clock" id="clock" title="Start / pause timer (T)">0:00</button><button class="pill tadj" id="tplus" title="1 minute more (+)" aria-label="One minute more">+</button><button class="pill" id="tset" title="Choose the time for this activity">⏱ Set</button><button class="pill" id="treset" title="Reset timer" aria-label="Reset timer">↺</button><button class="pill" id="tmute" title="Last-30-seconds tension sound on/off" aria-label="Tension sound on or off">🔊</button>
       <span class="pos" id="pos"></span>
       <span class="sp"></span>
       ${L.italian?'<button class="pill" id="itb" title="Italian instructions (I)">IT</button>':''}
@@ -69,10 +69,42 @@ function start(L){
   const beep=()=>{if(T){T.end();return}try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}};
   const tense=()=>$('clock').classList.toggle('lls-tense',!!run&&left>0&&left<=30);
   const setT=m=>{stop();left=Math.round((m||0)*60);$('clock').classList.remove('end');show();tense()};
-  const toggleT=()=>{if(run){stop();tense();return}if(left<=0)setT(L.slides[cur].min||3);if(T)T.unlock();run=setInterval(()=>{left--;show();if(T)T.tick(left);if(left<=0){stop();$('clock').classList.add('end');beep()}tense()},1000);tense()};
+  /* 15 Dec (Cole): the teacher decides the timing. − / + change it by a minute (also while it runs),
+     ⏱ Set picks any time, and the chosen time can be kept for that slide (this browser, this lesson). */
+  const TMK='lls_tmin_'+L.code;
+  let tmine={};try{tmine=JSON.parse(localStorage.getItem(TMK)||'{}')||{}}catch(e){tmine={}}
+  const slideMin=i=>tmine[i]!=null?tmine[i]:L.slides[i].min;
+  const fmtM=m=>{const s=Math.round(m*60);return s%60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s/60} min`};
+  const headTime=()=>{const el=document.querySelector('#main .head .mode .tm');if(el){const m=slideMin(cur);el.textContent=m?` · ${fmtM(m)}${tmine[cur]!=null?' ✎':''}`:''}};
+  const adjT=d=>{left=Math.max(0,left+d*60);if(left>0)$('clock').classList.remove('end');if(left===0&&run){stop()}show();tense()};
+  const saveMine=(i,m)=>{if(m==null)delete tmine[i];else tmine[i]=m;try{localStorage.setItem(TMK,JSON.stringify(tmine))}catch(e){}headTime()};
+  function setBox(){
+    const d=document.createElement('div');d.className='menu on';
+    const now=left>0?left:Math.round((slideMin(cur)||3)*60),book=L.slides[cur].min;
+    d.innerHTML=`<div class="stopbox tsetbox"><h3>⏱ Time for this activity</h3>
+      <div class="ctl tpre">${[1,2,3,4,5,6,8,10,12,15,20].map(n=>`<button class="btn ghost" data-m="${n}">${n}</button>`).join('')}</div>
+      <p class="tcustom"><label>Minutes <input type="number" min="0" max="90" step="1" id="tsm" value="${Math.floor(now/60)}"></label> <label>Seconds <input type="number" min="0" max="59" step="5" id="tss" value="${now%60}"></label></p>
+      <label class="eh"><input type="checkbox" id="tkeep" checked> <span>Use this time for slide ${cur+1} next time too</span></label>
+      <p class="help">${book?`Lesson plan suggests ${fmtM(book)}.`:'The lesson plan has no time for this slide.'}${tmine[cur]!=null?' You changed it before.':''}</p>
+      <div class="ctl"><button class="btn" data-ok="1">Set</button><button class="btn" data-ok="go">Set and start ▶</button>${tmine[cur]!=null&&book?`<button class="btn ghost" data-book="1">Back to ${fmtM(book)}</button>`:''}<button class="btn ghost" data-x="1">Cancel</button></div></div>`;
+    document.body.appendChild(d);
+    const sm=d.querySelector('#tsm'),ss=d.querySelector('#tss');
+    const apply=startIt=>{const sec=Math.max(0,Math.min(90*60,(parseInt(sm.value)||0)*60+(parseInt(ss.value)||0)));if(!sec)return;const m=sec/60;
+      if(d.querySelector('#tkeep').checked)saveMine(cur,m);setT(m);d.remove();if(startIt)toggleT()};
+    d.onclick=e=>{
+      if(e.target===d||e.target.closest('[data-x]')){d.remove();return}
+      const p=e.target.closest('[data-m]');if(p){sm.value=p.dataset.m;ss.value=0;d.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b===p));return}
+      if(e.target.closest('[data-book]')){saveMine(cur,null);setT(book);d.remove();return}
+      const ok=e.target.closest('[data-ok]');if(ok)apply(ok.dataset.ok==='go');
+    };
+    d.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')apply(false);if(e.key==='Escape')d.remove()};
+    setTimeout(()=>{sm.focus();sm.select()},50);
+  }
+  const toggleT=()=>{if(run){stop();tense();return}if(left<=0)setT(slideMin(cur)||3);if(T)T.unlock();run=setInterval(()=>{left--;show();if(T)T.tick(left);if(left<=0){stop();$('clock').classList.add('end');beep()}tense()},1000);tense()};
   const muteIcon=()=>{const b=$('tmute');if(b)b.textContent=T&&T.muted()?'🔇':'🔊'};
   if($('tmute')){if(!T)$('tmute').hidden=true;else{$('tmute').onclick=()=>{T.toggleMute();muteIcon()};muteIcon()}}
-  $('clock').onclick=toggleT;$('treset').onclick=()=>setT(L.slides[cur].min);
+  $('clock').onclick=toggleT;$('treset').onclick=()=>setT(slideMin(cur));
+  $('tminus').onclick=()=>adjT(-1);$('tplus').onclick=()=>adjT(1);$('tset').onclick=setBox;
 
   /* scores – 2 to 6 teams, names set by the teacher (kept for this lesson in this tab only) */
   const TK='lls_teams_'+L.code, LET='ABCDEF';
@@ -120,7 +152,7 @@ function start(L){
     { const t=((s.stage||'')+' '+(s.mode||'')).toLowerCase();
       const sc=s.scene||(/speak|communication|discuss|debate|role|you decide/.test(t)?'forest':/game|quiz|race|warm|lead-in|hook|front page/.test(t)?'sunset':/grammar|vocab|pronunc|words|bank/.test(t)?'grape':/exam|test|answer|key|check|exit|homework|revision|review|wrap/.test(t)?'night':'sky');
       document.body.classList.remove('sc-sky','sc-sunset','sc-forest','sc-grape','sc-night');document.body.classList.add('sc-'+sc); }
-    $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div>
+    $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}<span class="tm"></span></span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div>
       <h2>${s.title}</h2>
       ${s.inst?`<div class="inst">${s.inst}${s.it?`<div class="it">🇮🇹 ${s.it}</div>`:''}</div>`:''}
       ${(()=>{const P=(window.LLS_PICS||{})[cur+1];return P?`<div class="body haspic"><div class="bmain">${s.body||''}</div><figure class="spic"><img src="${P.src}" alt="${P.alt}" onerror="const f=this.closest('figure');f.parentNode.classList.remove('haspic');f.remove()"><figcaption><a href="${P.link}" target="_blank" rel="noopener">📷 ${P.credit}</a></figcaption></figure></div>`:`<div class="body">${s.body||''}</div>`})()}
@@ -156,7 +188,7 @@ function start(L){
     $('pos').textContent=`${cur+1} / ${L.slides.length}`;
     if($('stopb')&&L.plan&&!L.bio&&!L.conv&&typeof stopLabel==='function'&&!/✓|Tap/.test($('stopb').textContent)&&!/Opening/.test($('stopb').textContent))$('stopb').textContent=stopLabel();
     $('dots').innerHTML=L.slides.map((_,k)=>`<i class="${k<cur?'d':k===cur?'n':''}"></i>`).join('');
-    setT(s.min);
+    setT(slideMin(cur));headTime();
     try{localStorage.setItem(key,cur)}catch(e){}
     if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
     window.scrollTo(0,0);
@@ -275,6 +307,8 @@ function start(L){
     if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();next()}
     else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
     else if(k==='t'||k==='T')toggleT();
+    else if(k==='+'||k==='=')adjT(1);
+    else if(k==='-'||k==='_')adjT(-1);
     else if(k==='n'||k==='N')$('notesb').click();
     else if((k==='i'||k==='I')&&$('itb'))$('itb').click();
     else if(k==='m'||k==='M')$('menub').click();
