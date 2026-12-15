@@ -12,5 +12,7 @@ window.LLS_WEB_LESSONS = {
   "PREP|4A-4B": "lessons/PREP-4A-4B-champions.html",
   "EF-B1|10A-2": "lessons/B1-10A-2-british-design-icons.html",
   "EF-A2B1|4C": "lessons/A2B1-4C-weekendvy.html",
-  "KB3|U1-3": "lessons/KB3-U1-3-family-matters.html"
+  "KB3|U1-3": "lessons/KB3-U1-3-family-matters.html",
+  "KB3|U1-4": "lessons/KB3-U1-4-aunt-mays-a-doctor.html",
+  "KB3|U1-5": "lessons/KB3-U1-5-the-pet-thief.html"
 };

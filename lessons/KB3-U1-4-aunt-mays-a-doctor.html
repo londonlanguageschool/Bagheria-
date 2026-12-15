@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLS lesson</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson.css?v=17"></head><body>
+<p style="padding:20px">Loading lesson…</p>
+<script src="../tension-clock.js?v=1"></script>
+<script src="lesson.js?v=19"></script>
+<script>
+window.LLS_PICS={};
+const NOTES=[];
+const {qa,cards,boxes,chips,video,strip,warn,deck,audio,img,news,match,steps}=LLS.H;
+const R=s=>`<span class="red">${s}</span>`, U=s=>`<span class="u">${s}</span>`;
+LLS.start({italian:true,course:'KB3',plan:'U1-4',code:'Movers U1-4',title:'Aunt May\'s a doctor',book:'Kid\'s Box 3 · Unit 1 · PB pp.12–13 · AB pp.12–13',theme:'',slides:[
+{stage:'HOMEWORK CHECK · REVISION · AB p.12 · ex.1',title:'Do you enjoy shopping?',mode:'Class',min:4,scene:'night',
+ inst:'Last lesson (PB p.12): <b>Do you…? Does she…?</b> Open your Activity Book at p.12, ex.1. Say <b>a</b> or <b>b</b>. Tap to check.',it:'Ultima lezione: Do you…? Does she…? Aprite l\'Activity Book a p.12, es.1. Dite a o b.',
+ body:qa([['Do you enjoy shopping?','b) No, I don\'t. (example)'],['Does Grandma like painting?','b) Yes, she loves painting.'],['Does Stella want to be a doctor?','a) Yes, she does.'],['Do you enjoy playing tennis?','b) No, but Aunt May enjoys it.'],['Does Dotty like having a bath?','a) No, she doesn\'t.'],['Do you want to ride your bike?','a) Yes, I do.']],{stack:true})+strip('<b>Do you</b> …? → Yes, I <b>do</b>. / No, I <b>don\'t</b>. · <b>Does she</b> …? → Yes, she <b>does</b>. / No, she <b>doesn\'t</b>.'),
+ ref:'Kid\'s Box 3 · Activity Book p.12 ex.1 (revises PB p.12 – Helen\'s lesson)',note:'HOMEWORK / REVISION (4 min). Helen finished PB p.12. If AB p.12 was homework, check it; if not, do it now orally. Push: "Does she…?" → "Yes, she DOES" (not "Yes, she do").'},
+{stage:'REVISION · AB p.12 · ex.2',title:'He wants to ride it',mode:'Pairs',min:3,look:1,scene:'night',
+ inst:'AB p.12, ex.2. Match the sentences. Say the number and the letter. Tap to check.',it:'AB p.12, es.2. Abbinate le frasi: dite numero e lettera.',
+ body:qa([['🚲 Uncle Fred\'s got a bike.','e – He wants to ride it. (example)'],['📷 Grandpa\'s got a camera.','b – He wants to take a photo.'],['🏀 Simon\'s got a ball.','f – He wants to play basketball.'],['🎸 Mr Star\'s got a guitar.','d – He wants to play it.'],['📚 Stella\'s got a book.','a – She wants to read it.'],['🥚 Grandma\'s got some eggs.','c – She wants to make a cake.']],{cols:2}),
+ ref:'Kid\'s Box 3 · Activity Book p.12 ex.2',note:'3 min. Answers: 1 e 2 b 3 f 4 d 5 a 6 c. Quick follow-up: "What do YOU want to do after school?" → "I want to…".'},
+{stage:'WARM-UP · AB p.13 · ex.2',title:'Do you enjoy singing?',mode:'Class',min:5,look:2,scene:'sunset',
+ inst:'1. Stand up with your Activity Book (p.13, ex.2).<br>2. Ask 3 friends: <b>Do you enjoy …?</b><br>3. Write ✓ or ✗ in the table.',it:'1. In piedi con l\'Activity Book (p.13, es.2). 2. Chiedete a 3 compagni: Do you enjoy…? 3. Scrivete ✓ o ✗.',
+ body:boxes([{c:'y',h:'Example',html:'<p class="big">A: Do you enjoy singing? 🎵</p><p class="big">B: Yes, I do. ✓ / No, I don\'t. ✗</p>'},{h:'Ideas for your own columns',html:chips(['🎲 playing games','🎨 painting','⚽ playing football','🍰 making cakes','📺 watching TV','🚲 riding a bike'])}])+strip('Then tell the class: "Marco enjoys singing. Sara doesn\'t enjoy …"'),
+ ref:'Kid\'s Box 3 · Activity Book p.13 ex.2',note:'WARM-UP (5 min). Mingle survey – 3 friends each, then 2–3 children report: "Marco enjoys singing" (third person -s!). Keep it moving; it is also the bridge to today\'s song (what the family likes doing).'},
+{stage:'VOCABULARY · AB p.13 · ex.1',title:'Words for people',mode:'Pairs',min:6,look:3,scene:'grape',
+ inst:'These words are in today\'s song! AB p.13, ex.1: find the words in the word search and write them. Tap to check.',it:'Queste parole sono nella canzone di oggi! AB p.13, es.1: trovate le parole e scrivetele.',
+ body:qa([['elvcre','clever 🧠'],['haynugt','naughty 😈'],['utqei','quiet 🤫'],['rebad','beard 🧔'],['unyfn','funny 😂'],['lucyr','curly ➰'],['gittshra','straight 📏'],['aifr','fair 👱']],{cols:4})+strip('Point at the photos in your Activity Book: <b>She\'s quiet. He\'s got a beard. She\'s got curly hair.</b>'),
+ ref:'Kid\'s Box 3 · Activity Book p.13 ex.1',note:'PRE-TEACH (6 min) before the song. Pairs unjumble, then tap one at a time and drill. CCQs: naughty = cattivello; quiet = tranquillo/silenzioso; fair hair = capelli biondi; straight ≠ curly. Mime each (finger to lips = quiet).'},
+{stage:'READING · LISTENING · PB p.13 · ex.1 · track 12',title:'Who is it?',mode:'Pairs',min:7,look:0,
+ inst:'1. Books open at p.13. Look at the picture of the Star family.<br>2. Read and complete the song with a name.<br>3. Listen (<b>track 12</b>) and check. Tap to see the answers.',it:'1. Libro a p.13. 2. Leggete e completate con un nome. 3. Ascoltate (traccia 12) e controllate.',
+ body:qa([['A farmer with a short, fair beard','Uncle Fred (example)'],['Quiet – wants to paint all day','Grandma'],['Funny – curly grey hair','Grandpa'],['Can be naughty – loves Lock and Key','Simon'],['Clever – doesn\'t like TV','Stella'],['Isn\'t quiet – very small','Suzy']],{stack:true})+strip('🎧 Track 12 · Kid\'s Box 3 class audio (book app) · Aunt May\'s a doctor – she\'s got straight black hair'),
+ ref:'Kid\'s Box 3 · PB p.13 ex.1 · track 12',note:'PB p.13 ex.1 (7 min). Pairs guess from the picture and the words they just learnt, then play track 12 to check. Clues on screen are paraphrased – the song text is in the book. Answers: 1 Uncle Fred (example) 2 Grandma 3 Grandpa 4 Simon 5 Stella 6 Suzy.'},
+{stage:'SONG · PB p.13 · ex.2 · track 13',title:'Sing and do karaoke!',mode:'Class',min:5,look:1,scene:'sunset',
+ inst:'Listen and sing (<b>track 13</b>). Then karaoke: teams take turns to sing a verse – no music!',it:'Ascoltate e cantate (traccia 13). Poi karaoke: le squadre cantano a turno.',
+ body:boxes([{c:'y',h:'Do the actions!',html:'<p>🩺 doctor · 🚜 farmer · 🤫 quiet · 🎨 paint · 😂 funny · ➰ curly · 😈 naughty · 🧠 clever · 📺 TV · 🤏 small</p>'},{h:'Karaoke',html:steps(['Sing it all together once with track 13.','Team A sings the first half, Team B the second.','Swap! Best team singer = 1 point ⭐'])}])+strip('🎧 Track 13 · Kid\'s Box 3 class audio (book app) · song text: PB p.13'),
+ ref:'Kid\'s Box 3 · PB p.13 ex.2 · track 13',note:'SONG (5 min). Read the words from the book. Use the action mimes so the young ones remember the adjectives. Award team points with the scoreboard.'},
+{stage:'GRAMMAR · STUDY · PB p.13',title:'She\'s my mother\'s sister',mode:'Class',min:5,look:2,scene:'grape',
+ inst:'Look at the STUDY box on p.13. Two ways to say the same person! Tap to see.',it:'Guardate il riquadro STUDY a p.13. Due modi per dire la stessa persona.',
+ body:boxes([{h:'Study',html:`<p class="big">She\'s my aunt.</p><p class="big">= She\'s my mother${R('\'s')} sister.</p><p class="big">He\'s my grandfather.</p><p class="big">= He\'s my father${R('\'s')} father.</p>`},{c:'y',h:'Your turn – say it another way',html:qa([['She\'s my grandmother.','She\'s my mother\'s / father\'s mother.'],['He\'s my uncle.','He\'s my mother\'s / father\'s brother.'],['She\'s my cousin.','She\'s my aunt\'s / uncle\'s daughter.']],{stack:true})}])+strip(`my mother${R("'s")} sister = la sorella di mia madre`),
+ ref:'Kid\'s Box 3 · PB p.13 STUDY box (possessive \'s)',note:'GRAMMAR (5 min). The \'s shows "belongs to": my mother\'s sister = la sorella di mia madre (word order is the opposite of Italian!). Tap the answers one at a time. Cousin is extra – skip if the class is young.'},
+{stage:'GAME · FAMILY RIDDLES',title:'Who am I?',mode:'Teams',min:5,look:3,scene:'sunset',
+ inst:'Listen to the riddle. Teams race to say the family word. First correct team = 1 point!',it:'Ascoltate l\'indovinello. Le squadre fanno a gara: chi dice prima la parola giusta vince 1 punto.',
+ body:cards([['I\'m your mother\'s mother.','grandmother 👵'],['I\'m your father\'s brother.','uncle 👨'],['I\'m your mother\'s son.','brother 👦'],['I\'m your grandfather\'s son.','father / uncle 👨'],['I\'m your father\'s sister.','aunt 👩'],['I\'m your grandmother\'s daughter.','mother / aunt 👩']])+strip('Then a child makes a riddle for the class: "I\'m your …\'s …"'),
+ ref:'Kid\'s Box 3 · PB p.13 STUDY box – practice',note:'GAME (5 min). Read the card, teams shout, tap to reveal. Cards 4 and 6 have two answers – both get the point. Finish with 2–3 riddles made by the children.'},
+{stage:'SPEAKING · PB p.13 · ex.3',title:'Draw your family tree',mode:'Pairs',min:8,look:0,scene:'forest',
+ inst:'1. Draw your family tree in your notebook (like the one on p.13).<br>2. Show your partner and talk about your family.<br>3. Partner: ask one question!',it:'1. Disegnate il vostro albero genealogico sul quaderno. 2. Mostratelo al compagno e parlate della vostra famiglia. 3. Il compagno fa una domanda.',
+ body:boxes([{c:'y',h:'Example',html:'<p class="big">This is my aunt, Rosa. She\'s my mum\'s sister.</p><p class="big">She\'s funny. She\'s got curly hair.</p><p class="r">Partner: <b>Does she enjoy singing?</b> – Yes, she does!</p>'},{h:'Use',html:'<p>He\'s / She\'s my … \'s …</p><p>He\'s / She\'s funny · quiet · clever · naughty</p><p>He\'s / She\'s got straight · curly · fair hair / a beard</p>'}]),
+ ref:'Kid\'s Box 3 · PB p.13 ex.3',note:'SPEAKING (8 min). Give 4 minutes to draw (only 6–8 people, names only – no artwork!). Then pairs talk. Monitor for \'s and has got. 2 volunteers show the class.'},
+{stage:'BYE-BYE · HOMEWORK',title:'One sentence before you go!',mode:'Class',min:2,look:1,scene:'night',
+ inst:'Before you go: say ONE sentence about a person in your family tree.',it:'Prima di andare: dite UNA frase su una persona del vostro albero.',
+ body:boxes([{h:'Say it!',html:'<p class="big">"My uncle\'s got a beard."</p><p class="big">"My grandma is my dad\'s mother."</p>'},{c:'y',h:'🏠 Homework',html:'<p><b>Activity Book p.13</b> – finish ex.1 (word search + words)</p><p><b>Notebook</b> – finish your family tree + write 3 sentences</p>'}])+strip('Next lesson: Unit 1 · PB pp.14–15 · Lock\'s sounds and spelling + Lock & Key'),
+ ref:'Kid\'s Box 3 · Activity Book p.13',note:'EXIT (2 min). Homework: AB p.13 ex.1 (if not finished in class) + family tree with 3 sentences (He\'s/She\'s my …\'s …). Next: PB pp.14–15.'}
+]});
+
+</script></body></html>
