@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLS lesson</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson.css?v=17"></head><body>
+<p style="padding:20px">Loading lesson…</p>
+<script src="../tension-clock.js?v=1"></script>
+<script src="lesson.js?v=19"></script>
+<script>
+window.LLS_PICS={};
+const NOTES=[];
+const {qa,cards,boxes,chips,video,strip,warn,deck,audio,img,news,match,steps}=LLS.H;
+const R=s=>`<span class="red">${s}</span>`;
+LLS.start({italian:true,course:'KB3',plan:'U2-1',code:'Movers U2-1',title:'Home sweet home',book:'Kid\'s Box 3 · Unit 2 · PB pp.18–19 · AB pp.18–19',theme:'',slides:[
+{stage:'HOMEWORK CHECK · AB pp.16–17',title:'Maths homework',mode:'Class',min:3,scene:'night',
+ inst:'Homework: Activity Book p.16 ex.3 and p.17 ex.2. Tell the class one answer.',it:'Compiti: Activity Book p.16 es.3 e p.17 es.2. Dite una risposta alla classe.',
+ body:boxes([{h:'Say it like this',html:'<p class="big">"My guess was 15 cm. The pencil is 17 cm."</p><p class="big">"The thief has got a black beard."</p>'}]),
+ ref:'Kid\'s Box 3 · Activity Book pp.16–17',note:'HOMEWORK (3 min). Quick round – 4 or 5 children.'},
+{stage:'WARM-UP',title:'Where do you live?',mode:'Class',min:3,scene:'sunset',
+ inst:'Stand up if…! Listen to your teacher.',it:'Alzatevi se…! Ascoltate l\'insegnante.',
+ body:cards([['…you live in a house.','🏠'],['…you live in a flat.','🏢'],['…your home has got a garden.','🌳'],['…your home has got a lift.','🛗'],['…you live in a town.','🏙️'],['…you live in a village.','🏡']]),
+ ref:'Kid\'s Box 3 · PB p.18 – lead-in',note:'WARM-UP (3 min). Read each card – children stand up if true for them. Short and fun, introduces the unit topic.'},
+{stage:'VOCABULARY · PB p.18',title:'Unit 2: Home sweet home',mode:'Class',min:6,look:1,scene:'grape',
+ inst:'Books open at p.18. Look at the big picture. Point and say the words.',it:'Libro a p.18. Guardate la figura grande. Indicate e dite le parole.',
+ body:match([['upstairs','the floor above'],['downstairs','the floor below'],['stairs','you walk up and down them'],['basement','a room under the house'],['lift','it takes you up and down – no walking!'],['balcony','a small place outside a flat window'],['a village','a very small town'],['a flat','a home on one floor of a big building']]),
+ ref:'Kid\'s Box 3 · PB p.18 vocabulary',note:'VOCABULARY (6 min). Point at the picture first, drill, then do the match. Italian: basement = seminterrato/cantina; lift = ascensore; flat = appartamento.'},
+{stage:'PB p.18 · ex.1 · track 18',title:'Look, think and answer',mode:'Pairs',min:4,look:2,
+ inst:'Look at the picture on p.18. Answer with a partner. Then listen (<b>track 18</b>) and check.',it:'Guardate la figura a p.18. Rispondete con un compagno. Poi ascoltate (traccia 18).',
+ body:qa([['What buildings can you see?','A house (in the village) and a flat (in the town).'],['What\'s in the room under the house?','The basement – there are boxes and toys (a teddy).'],['Where\'s the flat?','In the town.'],['Has the flat got a garden?','No, it hasn\'t. (It\'s got balconies.)']],{stack:true})+strip('🎧 Track 18 · Kid\'s Box 3 class audio (book app)'),
+ ref:'Kid\'s Box 3 · PB p.18 ex.1 · track 18',note:'4 min. Guess first, then listen to check.'},
+{stage:'LISTENING · PB p.18 · ex.3 · track 19',title:'Listen and say the letter',mode:'Class',min:4,look:3,
+ inst:'Look at photos a–g on p.18. Listen (<b>track 19</b>) and say the letter. Shout it!',it:'Guardate le foto a–g. Ascoltate (traccia 19) e dite la lettera.',
+ body:boxes([{c:'y',h:'Example',html:'<p class="big">🎧 "A basement." → "Letter d."</p>'},{h:'The photos',html:qa([['a','upstairs ⬆'],['b','a village'],['c','a balcony'],['d','a basement'],['e','a town / street'],['f','downstairs ⬇'],['g','a lift']],{cols:2,nonum:true})}])+strip('🎧 Track 19 · Kid\'s Box 3 class audio (book app)'),
+ ref:'Kid\'s Box 3 · PB p.18 ex.3 · track 19',note:'4 min. Play track 19, pause after each word. Then reverse: you say a letter, they say the word.'},
+{stage:'SPEAKING · WRITING · PB p.18 · ex.2',title:'Describe your home',mode:'Pairs',min:6,look:0,scene:'forest',
+ inst:'1. Tell your partner about your house or flat.<br>2. Write 2 sentences in your notebook.',it:'1. Descrivete la vostra casa al compagno. 2. Scrivete 2 frasi sul quaderno.',
+ body:boxes([{c:'y',h:'Examples',html:'<p class="big">My house is in the village. It has got a kitchen downstairs.</p><p class="big">My house is in the city. It has got a balcony.</p>'},{h:'Use',html:'<p>My house / flat is in the town · city · village.</p><p>It has got / hasn\'t got a balcony · lift · basement · garden.</p><p>My bedroom is upstairs / downstairs.</p>'}]),
+ ref:'Kid\'s Box 3 · PB p.18 ex.2',note:'6 min. Speak first, then write.'},
+{stage:'SONG · PB p.19 · ex.1–2 · tracks 20–21',title:'Home is home!',mode:'Class',min:7,look:1,scene:'sunset',
+ inst:'1. Listen (<b>track 20</b>) and order the verses a–d. <br>2. Listen and sing (<b>track 21</b>). Do karaoke in teams!',it:'1. Ascoltate (traccia 20) e mettete in ordine le strofe. 2. Cantate (traccia 21). Karaoke a squadre!',
+ body:qa([['1','c (example) – the basement verse'],['2–4','Listen and check the order of a, b and d']],{stack:true,nonum:true})+strip('🎧 Tracks 20–21 · Kid\'s Box 3 class audio (book app) · song text: PB p.19'),
+ ref:'Kid\'s Box 3 · PB p.19 ex.1–2 · tracks 20–21',note:'SONG (7 min). The order comes from the recording – check it with track 20 before class. Then sing with track 21; karaoke = teams take a verse each, team points for the best singers.'},
+{stage:'GRAMMAR · SPEAKING · PB p.19 · ex.3',title:'Spot the difference',mode:'Pairs',min:7,look:2,scene:'grape',
+ inst:'Look at the two homes on p.19. Find the differences with a partner. Use <b>has got / hasn\'t got</b>.',it:'Guardate le due case a p.19. Trovate le differenze con has got / hasn\'t got.',
+ body:boxes([{h:'Look!',html:`<p class="big">This home ${R('\'s got')} a balcony.</p><p class="big">This home ${R('hasn\'t got')} a balcony.</p><p>\'s got = has got · hasn\'t got = has not got</p>`},{c:'y',h:'Your turn',html:'<p>This home\'s got a … · This home hasn\'t got a …</p><p>How many differences can you find? 🔍</p>'}]),
+ ref:'Kid\'s Box 3 · PB p.19 ex.3 · Language: have got / has got',note:'GRAMMAR (7 min). Model the two sentences first. Pairs find differences; team with most correct sentences wins.'},
+{stage:'AB p.18 · ex.1',title:'Match. Write the words.',mode:'Solo',min:4,look:3,
+ inst:'Activity Book p.18, ex.1. Join the puzzle pieces to make 10 words. Tap to check.',it:'Activity Book p.18, es.1. Unite i pezzi per fare 10 parole.',
+ body:qa([['fl-','flat, floor (examples)'],['li-','lift, live'],['ba-','basement, balcony'],['do-','downstairs, door'],['st-','street, stairs']],{stack:true}),
+ ref:'Kid\'s Box 3 · Activity Book p.18 ex.1',note:'4 min. Ex.2 crossword → homework.'},
+{stage:'AB p.19 · ex.1',title:'Lenny\'s house',mode:'Solo',min:4,look:0,
+ inst:'Activity Book p.19, ex.1. Read and complete with the words in the box. Use each word once. Tap to check.',it:'Activity Book p.19, es.1. Leggete e completate con le parole del riquadro.',
+ body:boxes([{c:'y',h:'Word box (6)',html:chips(['downstairs','<s>village</s>','upstairs','floors','balcony','street'])}])+qa([['Lenny lives in a ______ in the country.','village (example)'],['There are five houses in his ______.','street'],['His house has got three ______.','floors'],['Lenny walks ______ to his bedroom because there isn\'t a lift.','upstairs'],['The living room and the kitchen are ______.','downstairs'],['His house hasn\'t got a ______, but it\'s got a beautiful garden.','balcony']],{stack:true}),
+ ref:'Kid\'s Box 3 · Activity Book p.19 ex.1',note:'4 min.'},
+{stage:'BYE-BYE · HOMEWORK',title:'My home',mode:'Class',min:2,look:1,scene:'night',
+ inst:'Before you go: one sentence about your home with <b>has got</b> or <b>hasn\'t got</b>.',it:'Prima di andare: una frase sulla vostra casa con has got / hasn\'t got.',
+ body:boxes([{h:'Say it!',html:'<p class="big">"My flat\'s got a lift."</p><p class="big">"My house hasn\'t got a basement."</p>'},{c:'y',h:'🏠 Homework',html:'<p><b>Activity Book p.18</b> – ex.2 crossword</p><p><b>Activity Book p.19</b> – ex.2: write about your home + draw it</p>'}])+strip('Next lesson: Unit 2 · PB pp.20–21 · Meera moves · numbers to 100'),
+ ref:'Kid\'s Box 3 · Activity Book pp.18–19',note:'EXIT (2 min). Crossword key (check with the Teacher\'s Book): Down 1 lift, 2 upstairs/stairs, 3 street, 6 house, 7 balcony · Across 4 flat, 5 town, 7 basement, 8 village, 9 floor.'}
+]});
+
+</script></body></html>

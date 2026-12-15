@@ -14,5 +14,11 @@ window.LLS_WEB_LESSONS = {
   "EF-A2B1|4C": "lessons/A2B1-4C-weekendvy.html",
   "KB3|U1-3": "lessons/KB3-U1-3-family-matters.html",
   "KB3|U1-4": "lessons/KB3-U1-4-aunt-mays-a-doctor.html",
-  "KB3|U1-5": "lessons/KB3-U1-5-the-pet-thief.html"
+  "KB3|U1-5": "lessons/KB3-U1-5-the-pet-thief.html",
+  "KB3|U1-6": "lessons/KB3-U1-6-how-big-is-your-family.html",
+  "KB3|U2-1": "lessons/KB3-U2-1-home-sweet-home.html",
+  "KB3|U2-2": "lessons/KB3-U2-2-meera-moves-house.html",
+  "KB3|U2-3": "lessons/KB3-U2-3-the-monster-in-the-basement.html",
+  "KB3|U2-4": "lessons/KB3-U2-4-how-are-our-homes-unique.html",
+  "KB3|R1-2": "lessons/KB3-R1-2-review-units-1-2.html"
 };

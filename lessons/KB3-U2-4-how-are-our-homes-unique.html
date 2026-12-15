@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLS lesson</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson.css?v=17"></head><body>
+<p style="padding:20px">Loading lesson…</p>
+<script src="../tension-clock.js?v=1"></script>
+<script src="lesson.js?v=19"></script>
+<script>
+window.LLS_PICS={};
+const NOTES=[];
+const {qa,cards,boxes,chips,video,strip,warn,deck,audio,img,news,match,steps}=LLS.H;
+const R=s=>`<span class="red">${s}</span>`;
+LLS.start({italian:true,course:'KB3',plan:'U2-4',code:'Movers U2-4',title:'How are our homes unique?',book:'Kid\'s Box 3 · Unit 2 · PB pp.24–25 · AB pp.24–25',theme:'',slides:[
+{stage:'HOMEWORK CHECK · AB p.25 · ex.2',title:'Lock & Key answers',mode:'Class',min:3,scene:'night',
+ inst:'Homework: Activity Book p.25, ex.2. Read your answers about the story.',it:'Compiti: Activity Book p.25, es.2. Leggete le risposte sulla storia.',
+ body:qa([['Why does Mrs Potts ask Lock and Key to go to the basement?','She thinks there\'s a monster there.'],['What happens in the basement?','Something white jumps out – it\'s Clarence the cat!'],['Why is Mrs Potts smiling at the end?','She finds her cat. There\'s no monster.']],{stack:true}),
+ ref:'Kid\'s Box 3 · Activity Book p.25 ex.2',note:'HOMEWORK (3 min).'},
+{stage:'WARM-UP',title:'Strange homes!',mode:'Class',min:3,scene:'sunset',
+ inst:'Would you like to live…? Hands up for YES! 🙋',it:'Ti piacerebbe vivere…? Alzate la mano per SÌ!',
+ body:cards([['…in a tree?','🌳'],['…on a boat?','⛵'],['…in a cave?','🪨'],['…in an igloo?','🧊'],['…in a castle?','🏰'],['…on the 50th floor?','🏙️']]),
+ ref:'Kid\'s Box 3 · PB p.24 – lead-in',note:'WARM-UP (3 min). Ask one or two children "Why?" each time.'},
+{stage:'VOCABULARY · PB p.24',title:'Words you\'ll meet in the reading',mode:'Pairs',min:4,look:1,scene:'grape',
+ inst:'These words are in today\'s reading. Match. Tap to check.',it:'Queste parole sono nella lettura di oggi. Abbinate.',
+ body:match([['a cabin','a small wooden house'],['stilts','long legs that hold a house above water'],['a spiral staircase','stairs that go round and round'],['a cave','a hole in a rock or a mountain'],['a houseboat','a boat that people live on'],['a rope bridge','a bridge made of rope']]),
+ ref:'Kid\'s Box 3 · PB p.24 – pre-teach',note:'PRE-TEACH (4 min). stilts = palafitte; cave = grotta; spiral staircase = scala a chiocciola.'},
+{stage:'READING · PB p.24 · ex.1 · track 26',title:'Which is your favourite home?',mode:'Class',min:6,look:2,
+ inst:'1. Books open at p.24. Listen and read (<b>track 26</b>).<br>2. Which is your favourite home? Why?',it:'1. Libro a p.24. Ascoltate e leggete (traccia 26). 2. Qual è la vostra casa preferita? Perché?',
+ body:qa([['Where are the cabins on stilts?','In Norway – so they don\'t get wet.'],['Where are the flats with colourful spiral staircases?','In Singapore.'],['Where is the very old cave home?','In Turkey.'],['Which home can float?','The houseboat (India).'],['Which home has got a rope bridge?','The tree house in the USA.']],{stack:true})+strip('🎧 Track 26 · Kid\'s Box 3 class audio (book app) · Did you know? Some cave homes are more than 2,000 years old!'),
+ ref:'Kid\'s Box 3 · PB p.24 ex.1 · track 26',note:'READING (6 min). Then vote: favourite home, children say "I like the … because…".'},
+{stage:'PB p.24 · ex.2',title:'Types of homes and features',mode:'Pairs',min:4,look:3,
+ inst:'Write the words from Activity 1 in the chart in your book. Tap to check.',it:'Scrivete le parole dell\'attività 1 nella tabella.',
+ body:qa([['Types of homes','cabin (example) · flats · cave home · houseboat · tree house'],['Features','stilts · spiral staircases · rope bridge']],{stack:true,nonum:true}),
+ ref:'Kid\'s Box 3 · PB p.24 ex.2',note:'4 min.'},
+{stage:'SPEAKING · PB p.24 · ex.3',title:'Good or bad?',mode:'Pairs',min:5,look:0,scene:'forest',
+ inst:'What are the good things (advantages) and bad things (disadvantages) about the homes? Think and say.',it:'Quali sono i vantaggi e gli svantaggi di queste case? Pensate e dite.',
+ body:boxes([{c:'y',h:'👍 Advantages',html:'<p class="big">It\'s in a city with shops and transport.</p><p>It\'s quiet · It\'s big · It\'s got a great view</p>'},{h:'👎 Disadvantages',html:'<p class="big">It\'s very cold / hot.</p><p>It\'s dark · It\'s small · It\'s far from school</p>'}]),
+ ref:'Kid\'s Box 3 · PB p.24 ex.3',note:'5 min. Each pair picks one home and gives one 👍 and one 👎.'},
+{stage:'READING · PB p.25 · ex.4–5',title:'My dream bedroom',mode:'Class',min:5,look:1,
+ inst:'1. Read Bethany\'s description on p.25. Which parts do you like most?<br>2. Find and underline the <b>contractions</b>.',it:'1. Leggete la descrizione di Bethany. Cosa vi piace di più? 2. Sottolineate le contrazioni.',
+ body:boxes([{h:'Contractions',html:'<p class="big">there is → there\'s</p><p class="big">it is → it\'s</p><p class="big">I have → I\'ve</p><p>A contraction is a short form. It has an apostrophe (\').</p>'},{c:'y',h:'In Bethany\'s text',html:qa([['How many contractions?','I\'ve · There\'s · It\'s · It\'s · There\'s · there\'s']],{stack:true,nonum:true})}]),
+ ref:'Kid\'s Box 3 · PB p.25 ex.4–5 · Learning to write: contractions',note:'5 min. Count them together in the book – check the exact number in the text.'},
+{stage:'PRACTICE · AB p.24 · ex.1–2',title:'Contractions and planning',mode:'Solo',min:5,look:2,scene:'grape',
+ inst:'Activity Book p.24. Ex.1: match the words and the contractions. Ex.2: complete the table about Bethany. Tap to check.',it:'Activity Book p.24. Es.1: abbinate. Es.2: completate la tabella su Bethany.',
+ body:boxes([{h:'Ex.1',html:qa([['it is','c – it\'s'],['we have','e – we\'ve'],['they are','b – they\'re'],['I am','a – I\'m'],['there is','d – there\'s']],{stack:true})},{c:'y',h:'Ex.2 – Bethany',html:qa([['colours','blue walls (example)'],['features','a big bed · a lot of toys · a slide · a spiral staircase · a bed for the pet cat']],{stack:true,nonum:true})}]),
+ ref:'Kid\'s Box 3 · Activity Book p.24 ex.1–2',note:'5 min. Then children fill in "My dream bedroom" column.'},
+{stage:'WRITING · PROJECT · PB p.25 · ex.6',title:'Design your dream bedroom',mode:'Solo',min:8,look:3,scene:'forest',
+ inst:'1. Draw your dream bedroom.<br>2. Write about it (AB p.24 ex.3). Start: <b>In my dream bedroom, …</b><br>3. Use contractions!',it:'1. Disegnate la camera dei sogni. 2. Scrivete (AB p.24 es.3). 3. Usate le contrazioni!',
+ body:boxes([{c:'y',h:'Writing tip',html:'<p>Title: <b>My dream bedroom</b></p><p>Begin with: <b>In my dream bedroom, …</b></p>'},{h:'Did you…?',html:'<p>☐ describe your dream bedroom?</p><p>☐ include colours and features?</p><p>☐ use contractions?</p>'}]),
+ ref:'Kid\'s Box 3 · PB p.25 ex.6 · Activity Book p.24 ex.3–4',note:'WRITING (8 min). Draw quickly, write 4–5 sentences. Finish at home if needed; 2–3 children show their bedroom.'},
+{stage:'UNIT 2 REVIEW · AB p.25 · ex.1',title:'Do you remember?',mode:'Solo',min:4,look:0,scene:'night',
+ inst:'Activity Book p.25, ex.1. Read about Jack, Mary, Sally and Paul. Complete the table. Tap to check.',it:'Activity Book p.25, es.1. Leggete e completate la tabella.',
+ body:qa([['Jack','city · flat · balcony ✓ · garden ✗ · basement ✓'],['Mary','village · big house · garden ✓ · basement ✓ · balcony ✗'],['Sally','city · small flat · balcony ✓ · basement ✗ · garden ✗'],['Paul','city · house · garden ✓ · balcony ✗ · basement ✗']],{stack:true,nonum:true}),
+ ref:'Kid\'s Box 3 · Activity Book p.25 ex.1',note:'4 min.'},
+{stage:'BYE-BYE · HOMEWORK',title:'My dream bedroom has got…',mode:'Class',min:2,look:1,scene:'night',
+ inst:'Before you go: one sentence about your dream bedroom.',it:'Prima di andare: una frase sulla vostra camera dei sogni.',
+ body:boxes([{h:'Say it!',html:'<p class="big">"There\'s a slide in my dream bedroom!"</p>'},{c:'y',h:'🏠 Homework',html:'<p><b>Activity Book p.24</b> – finish ex.3: My dream bedroom</p>'}])+strip('Next lesson: Review Units 1 and 2 · PB pp.26–27'),
+ ref:'Kid\'s Box 3 · Activity Book p.24',note:'EXIT (2 min).'}
+]});
+
+</script></body></html>

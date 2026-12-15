@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLS lesson</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson.css?v=17"></head><body>
+<p style="padding:20px">Loading lesson…</p>
+<script src="../tension-clock.js?v=1"></script>
+<script src="lesson.js?v=19"></script>
+<script>
+window.LLS_PICS={};
+const NOTES=[];
+const {qa,cards,boxes,chips,video,strip,warn,deck,audio,img,news,match,steps}=LLS.H;
+const R=s=>`<span class="red">${s}</span>`;
+LLS.start({italian:true,course:'KB3',plan:'U1-6',code:'Movers U1-6',title:'How big is your family?',book:'Kid\'s Box 3 · Unit 1 · PB pp.16–17 · AB pp.16–17',theme:'',slides:[
+{stage:'HOMEWORK CHECK · AB p.14 · ex.3',title:'True or false?',mode:'Class',min:3,scene:'night',
+ inst:'Homework: Activity Book p.14, ex.3. Read your sentences and say <b>true</b> or <b>false</b>. Look at the picture together.',it:'Compiti: Activity Book p.14, es.3. Leggete le frasi e dite vero o falso.',
+ body:boxes([{h:'Say it like this',html:'<p class="big">Number 2 is true. The farmer wants to eat dinner.</p><p class="big">Number 3 is false. There isn\'t a tiger – there\'s a spider!</p>'}])+strip('Check each answer with the picture on AB p.14'),
+ ref:'Kid\'s Box 3 · Activity Book p.14 ex.3',note:'HOMEWORK (3 min). Children read a sentence and say true/false, then point at the picture to prove it. Correct the false ones together.'},
+{stage:'WARM-UP · NUMBERS',title:'How many?',mode:'Teams',min:4,scene:'sunset',
+ inst:'Teams race! Count and say the answer in English. First correct team = 1 point.',it:'Squadre: contate e rispondete in inglese. Chi risponde prima vince 1 punto.',
+ body:cards([['How many people are in this room?','(count!)'],['How many fingers have 3 people got?','30'],['How many legs have 5 cats got?','20'],['How many eyes are in your family?','(count!)'],['12 + 8 = ?','20'],['How many days are in a week?','7']]),
+ ref:'Kid\'s Box 3 · PB pp.16–17 – lead-in',note:'WARM-UP (4 min). Gets numbers going before the maths lesson. Cards 1 and 4 have no fixed answer – check by counting together.'},
+{stage:'READING · PB p.16 · ex.1 · track 16',title:'Sofia\'s family poster',mode:'Class',min:6,look:1,
+ inst:'1. Books open at p.16. Look at Sofia\'s photo.<br>2. Listen and read (<b>track 16</b>).<br>3. Answer: How many cousins has Sofia got? How many have YOU got?',it:'1. Libro a p.16. 2. Ascoltate e leggete (traccia 16). 3. Quanti cugini ha Sofia? E voi?',
+ body:qa([['How many people are in Sofia\'s family?','11'],['How many cousins has Sofia got?','2 – Raquel and Raul (and Raul\'s wife, Alicia)'],['How many cousins have YOU got?','(students answer)']],{stack:true})+strip('🎧 Track 16 · Kid\'s Box 3 class audio (book app)'),
+ ref:'Kid\'s Box 3 · PB p.16 ex.1 · track 16',note:'READING (6 min). Play track 16 while they follow. Alicia is Raul\'s wife – a cousin-in-law, accept 2 or 3. New words: cousin = cugino/a, adult = adulto, tall, long, how old.'},
+{stage:'MATHS · PB p.16 · ex.2',title:'Use Sofia\'s poster',mode:'Pairs',min:8,look:2,
+ inst:'Use the poster on p.16. Answer the maths questions with a partner. Tap to check ONE at a time.',it:'Usate il poster a p.16. Rispondete alle domande di matematica con un compagno.',
+ body:qa([['How many adults are there?','8 (example)'],['How many children are there?','3 – Sofia, Felipe and Baby Elias'],['Uncle Victor is 183 cm. Grandma is 163 cm. What\'s the difference?','20 cm'],['How many fingers and toes have Felipe, Sofia and Elias got in total?','60 (3 × 20)'],['How many feet are there in the family?','22 (11 × 2)'],['Four people can sit at each table. How many tables do they need?','3 tables (11 people)']],{stack:true}),
+ ref:'Kid\'s Box 3 · PB p.16 ex.2',note:'MATHS (8 min). Let them work it out in pairs, then ask HOW: "3 children × 20 = 60". Q6: 2 tables = 8 people – not enough! So 3.'},
+{stage:'SPEAKING · PB p.16 · ex.3',title:'When do you use maths?',mode:'Class',min:3,look:3,scene:'forest',
+ inst:'When do you use maths in real life? Think and say.',it:'Quando usate la matematica nella vita reale? Pensate e dite.',
+ body:boxes([{c:'y',h:'Examples',html:'<p class="big">I count my coloured pencils.</p><p class="big">I share sweets with my friends.</p>'},{h:'Ideas',html:chips(['🛒 shopping','⏰ telling the time','⚽ football scores','🍕 cutting a pizza','💶 pocket money','🎂 birthday candles'])}])+strip('Did you know? People have been counting for 35,000 years!'),
+ ref:'Kid\'s Box 3 · PB p.16 ex.3 · Did you know?',note:'3 min. Each child says one sentence: "I use maths when I…".'},
+{stage:'LISTENING · PB p.17 · ex.4 · track 17',title:'Maths words',mode:'Solo',min:6,look:0,scene:'grape',
+ inst:'1. Look at the chart on p.17: plus, minus, times…<br>2. Listen (<b>track 17</b>) and write the symbol. Tap to check.',it:'1. Guardate la tabella a p.17. 2. Ascoltate (traccia 17) e scrivete il simbolo.',
+ body:boxes([{h:'The words',html:'<p class="big">+ plus · − minus · × times · ÷ divided by</p><p class="big">= equals · &gt; is greater than · &lt; is less than</p>'}])+qa([['15 __ 12','&gt; (example)'],['6 __ 2 = 3','÷'],['16 __ 19','&lt;'],['10 __ 10 = 20','+'],['25 __ 8 = 17','−'],['3 __ 2 = 6','×']],{cols:3})+strip('🎧 Track 17 · Kid\'s Box 3 class audio (book app)'),
+ ref:'Kid\'s Box 3 · PB p.17 ex.4 · track 17',note:'6 min. Drill the words first (say "15 is greater than 12"). Then play track 17.'},
+{stage:'MEASURE · PB p.17 · ex.5',title:'Guess and measure!',mode:'Pairs',min:8,look:1,scene:'sunset',
+ inst:'1. Guess first! Write your guess in the table on p.17.<br>2. Measure with a ruler or tape.<br>3. Who guessed best?',it:'1. Prima indovinate e scrivete. 2. Misurate con il righello. 3. Chi si è avvicinato di più?',
+ body:qa([['How tall am I?','… cm'],['How long is my foot?','… cm'],['How wide is my hand?','… cm'],['How wide is my English book?','… cm'],['How long is my hair?','… cm']],{stack:true,nonum:true})+strip('Say: "My guess is 20 cm. It\'s 23 cm!"'),
+ ref:'Kid\'s Box 3 · PB p.17 ex.5',note:'MEASURE (8 min). Rulers/tape needed. Children love this – keep it moving. Pairs measure each other.'},
+{stage:'SURVEY · PB p.17 · ex.6',title:'Greater than, less than',mode:'Groups',min:6,look:2,scene:'forest',
+ inst:'1. Ask 3 classmates: How old are you? How tall are you?<br>2. Write the table in your notebook.<br>3. Make sentences with &gt; and &lt;.',it:'1. Chiedete a 3 compagni età e altezza. 2. Scrivete la tabella sul quaderno. 3. Fate frasi con > e <.',
+ body:boxes([{c:'y',h:'Example',html:'<p class="big">Jackie is 12. Megan is 11.</p><p class="big">12 is greater than 11. → 12 &gt; 11</p>'},{h:'Your sentences',html:'<p>Marco is 136 cm. Sara is 141 cm.</p><p class="r">136 is less than 141. → 136 &lt; 141</p>'}]),
+ ref:'Kid\'s Box 3 · PB p.17 ex.6',note:'SURVEY (6 min). Project idea (book): a family numbers poster at home.'},
+{stage:'AB p.16 · ex.1–2',title:'My extended family',mode:'Solo',min:5,look:3,
+ inst:'Activity Book p.16. Ex.1: count your family. Ex.2: complete and answer.',it:'Activity Book p.16. Es.1: contate la vostra famiglia. Es.2: completate e rispondete.',
+ body:boxes([{h:'Ex.2 – help',html:'<p>2 ears × <b>4</b> grandparents = <b>8</b> ears</p><p>10 toes × <b>5</b> cousins = <b>50</b> toes</p>'},{c:'y',h:'Ex.3',html:'<p>Guess and measure: pencil · phone · key · remote control</p>'}])+strip('Answers are about YOUR family – check a partner\'s maths!'),
+ ref:'Kid\'s Box 3 · Activity Book p.16 ex.1–3',note:'5 min. Personal answers – partners check each other\'s multiplication. Ex.3 (measure objects) can be homework.'},
+{stage:'UNIT 1 REVIEW · AB p.17 · ex.2',title:'Do you remember? Lock & Key',mode:'Pairs',min:5,look:0,scene:'night',
+ inst:'Activity Book p.17, ex.2: answer the questions about the Lock & Key story (PB p.15). Tap to check.',it:'Activity Book p.17, es.2: rispondete alle domande sulla storia di Lock & Key.',
+ body:qa([['What does the thief look like?','He\'s got straight black hair, a black beard and a moustache.'],['What is the thief wearing?','A big dirty hat and an old jacket.'],['Who is in the park?','Lock, Key, a woman and Clarence the cat.'],['Who do you think is sitting on the bench next to the cat?','(your idea!)'],['Why does Lock think that the woman is the thief?','She\'s wearing a dirty hat and an old jacket, and she\'s got a cat.'],['Why is the woman angry?','Key takes her cat – she isn\'t a pet thief!']],{stack:true})+strip('AB p.17 ex.1 (listen and colour) needs the Activity Book audio, track 6 – use the class audio'),
+ ref:'Kid\'s Box 3 · Activity Book p.17 ex.1–2',note:'UNIT 1 REVIEW (5 min). Ex.1 is a Movers-style listen-and-colour (AB track 6, class audio). Ex.2 answers on screen.'},
+{stage:'BYE-BYE · HOMEWORK',title:'Maths in English!',mode:'Class',min:2,look:1,scene:'night',
+ inst:'Before you go: say a maths sentence in English!',it:'Prima di andare: dite una frase di matematica in inglese!',
+ body:boxes([{h:'Say it!',html:'<p class="big">"Ten plus five equals fifteen."</p><p class="big">"Twelve is greater than eleven."</p>'},{c:'y',h:'🏠 Homework',html:'<p><b>Activity Book p.16</b> – ex.3 (guess and measure at home)</p><p><b>Activity Book p.17</b> – finish ex.2</p><p>⭐ Project (optional): a family numbers poster</p>'}])+strip('Next lesson: Unit 2 · Home sweet home · PB pp.18–19'),
+ ref:'Kid\'s Box 3 · Activity Book pp.16–17',note:'EXIT (2 min). Next: Unit 2, PB pp.18–19.'}
+]});
+
+</script></body></html>
