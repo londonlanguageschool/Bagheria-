@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLS lesson</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson.css?v=18"></head><body>
+<p style="padding:20px">Loading lesson…</p>
+<script src="../tension-clock.js?v=1"></script>
+<script src="lesson.js?v=20"></script>
+<script>
+window.LLS_PICS={};
+window.LLS_UX={};
+const NOTES=[];
+const {qa,cards,boxes,chips,video,strip,warn,deck,audio,img,news,match,steps}=LLS.H;
+const R=s=>`<span class="red">${s}</span>`, U=s=>`<span class="u">${s}</span>`;
+/* PREP 4B (part 2) – SB p.27 Listening + Speaking: describing a past event. Built 16 Dec 2026 from SB pp.26–27 + TB pp.50–51.
+   Audio: Prepare 4 audio is not in our files – play it from the class audio. */
+LLS.start({italian:true,course:'PREP',plan:'4B',code:'PREP 4B',title:'Champions (2): The Sports Review',book:'Prepare 4 · Unit 4 Champions · SB p.27 · WB p.19',
+booklet:`Sequence: elicit → predict → listen (gist, order, detail) → notice the language → plan → speak → delayed feedback → calm reflection.
+• pp.22–23 Giving and checking instructions + Eliciting – every task: numbered steps, demo first, ICQ instead of "Do you understand?"; lead-in elicits from photos.
+• pp.16–17 Structuring speaking + active listening – "Predict the content" before the listening (slide 3); speaking plan as notes (slide 8); listeners must ask one question and note one phrase (slide 9).
+• pp.18–19 Speaking activity ideas – "Press conference / interviews" shapes slide 9.
+• pp.8–9 Interaction patterns + changing partners – solo → pairs → new partner on slide 9.
+• pp.10–11 Timelines, CCQs + scanning – timeline on slide 6; scan for city names on slide 5.
+• pp.38–39 Error correction + monitoring – fluency first, corrections later (slide 10).
+• pp.40–41 Checking answers + drills – a different answer check on slides 4, 5, 6 and 7.
+• pp.20–21 Energisers – the mime cooler (slide 11).`,
+slides:[
+{stage:'HOMEWORK + RECAP',title:'What were you doing…?',mode:'Pairs',min:4,ref:'Workbook pp.18–19 · recap SB p.26',
+ who:'Pairs',make:'2 questions + 2 answers',
+ steps:['Look at the times.','Ask your partner: “What were you doing at…?”','Answer with was / were + -ing.','Swap.'],
+ model:'A: What were you doing at 9 pm last Saturday? · B: I <b>was watching</b> a match with my dad.',
+ body:boxes([{h:'Ask about…',html:'<p class="big">🕗 8.00 this morning</p><p class="big">⚽ 5 pm last Sunday</p><p class="big">🌙 10 pm yesterday</p>'},{c:'y',h:'Homework check',html:'<p>Workbook pp.18–19 – open it on your desk.</p><p>Compare one answer with your partner.</p>'}]),
+ icq:['Are you using “was / were + -ing” or the past simple? (was/were + -ing)','How many questions do you ask? (two)'],
+ bk:'pp.22–23 (demo the first exchange with one student before pairs start) · pp.40–41 (homework checked in pairs first, then class)',
+ note:'RECAP (4 min). Model with a strong student first. Then pairs. Then 2–3 answers to the class.\nHomework from 4A–4B: Workbook p.18 (past continuous) and p.19 (words with different meanings) – quick check in pairs, then go through anything that most got wrong.'},
+{stage:'LEAD-IN · SB p.27',title:'Photo of the week',mode:'Class',min:3,page:27,ref:'SB p.27 · photos A–C',
+ who:'Whole class',make:'one guess',
+ steps:['Open your book at page 27. Look at photos A, B and C.','Which sport is it? What can you see?','Guess: which photo is the “photo of the week”?'],
+ model:'I think it\'s photo B, because the players are celebrating.',
+ body:qa([['What does “photo of the week” mean?','the best / most popular photo – the one everybody talked about'],['Photo A – which sport?','basketball'],['Photo B – what are they doing?','celebrating (they won / scored)'],['Photo C – what can you see?','a goalkeeper, a football and a beach ball in the goal!']],{stack:true}),
+ icq:['Are you writing or speaking? (speaking)','How many photos do you choose? (one)'],
+ bk:'p.23 Eliciting – elicit with visuals; don\'t teach what they already know.',
+ note:'LEAD-IN (3 min). Elicit, then tap. Hands up for A / B / C – keep the vote on the board to check after the listening.\nBackground (TB p.50): Manchester and Liverpool are in north-west England; Sunderland is a smaller city in the north-east.'},
+{stage:'LISTENING · predict · SB p.27 ex.1',title:'Predict, then listen',mode:'Pairs',min:5,page:27,ref:'SB p.27 · Listening ex.1 · class audio',
+ who:'Pairs',make:'3 predictions',
+ steps:['You will hear a radio show called The Sports Review.','With your partner, write 3 words you think you will hear.','Listen. Tick your words. Which photo is the photo of the week?','What happened next?'],
+ model:'goal · goalkeeper · beach ball',
+ body:warn('Play the class audio (SB p.27, Listening 1). The Prepare audio is not on the page.')+qa([['Which is the photo of the week?','Photo C'],['What happened next?','The football hit the beach ball and then went into the net.']],{stack:true}),
+ icq:['How many words do you write? (three)','Do you write sentences or single words? (single words)'],
+ bk:'p.17 Active listening – “Predict the content”: 1 point for each word they hear.',
+ note:'PREDICT + GIST (5 min). Teams score 1 point per predicted word they hear (use the podiums).\nTB key ex.1: Photo C. The football hit the beach ball and then went into the net.'},
+{stage:'LISTENING · order · SB p.27 ex.2',title:'What happened first?',mode:'Pairs',min:5,page:27,ref:'SB p.27 · Listening ex.2 · class audio',
+ who:'Pairs',make:'the order 1–6',
+ steps:['Read events a–f.','With your partner, number them 1–6 from memory.','Listen again and check.'],
+ model:'c = 1 → A fan threw a beach ball onto the field. (This happened first.)',
+ body:qa([['a The football went into the goal.','5'],['b The Sunderland player kicked the football.','3'],['c A fan threw a beach ball onto the field.','1'],['d A Sunderland player was running towards the goal.','2'],['e The referee decided to allow the goal.','6'],['f The football hit the beach ball.','4']],{stack:true,nonum:true}),
+ icq:['What number is the first event? (1)','Do you listen first or guess first? (guess first)'],
+ bk:'pp.40–41 Checking answers – check by asking a pair to read the story in order (not round the room).',
+ note:'ORDER (5 min). TB key: a5 b3 c1 d2 e6 f4. Check: one pair reads the six events in order as a story.\nCCQ on d: "was running" – finished action or in progress? (in progress).'},
+{stage:'LISTENING · detail · SB p.27 ex.3',title:'Which city?',mode:'Alone, then pairs',min:4,page:27,ref:'SB p.27 · Listening ex.3 · class audio',
+ who:'Alone, then check in pairs',make:'5 city names',
+ steps:['Read sentences 1–5.','Write a city from the box in each gap. Liverpool is used 3 times.','Listen and check.','Compare with your partner.'],
+ model:'1 The Sports Review studio is in … ? → Manchester',
+ body:`<div class="box y" style="margin-bottom:10px"><h3>🏙 Box – use the numbers</h3><p class="big">Liverpool (×3) · Manchester · Sunderland (×2)</p></div>`+qa([['The Sports Review studio is in ___.','Manchester'],['A ___ fan threw a beach ball onto the field.','Liverpool'],['___ won the match 1–0.','Sunderland'],['The ___ players weren\'t playing well.','Liverpool'],['Chloe thought ___ played better than ___.','Sunderland · Liverpool']]),
+ icq:['How many times is Liverpool in the answers? (three)','Alone or with a partner first? (alone)'],
+ bk:'p.11 Scanning – listen for one kind of word (city names) only. · p.40 – answers on the board, students self-check.',
+ note:'DETAIL (4 min). TB key: 1 Manchester 2 Liverpool 3 Sunderland 4 Liverpool 5 Sunderland, Liverpool.'},
+{stage:'LANGUAGE · SB p.27 Speaking ex.3',title:'Main events or background?',mode:'Pairs',min:5,page:27,ref:'SB p.27 · Speaking ex.2–3 · Prepare to speak',
+ who:'Pairs',make:'4 verbs',
+ steps:['Read the Prepare to speak box in your book.','Past simple or past continuous? Complete 1–4.','Listen to Max and Rachel and check.'],
+ model:'Juventus ___ (lose) the final. → <b>lost</b> (a main event)',
+ fig:`<svg viewBox="0 0 420 170" role="img" aria-label="Timeline: past continuous is a long action in progress, past simple is a single event"><rect width="420" height="170" fill="#fff"/><line x1="20" y1="90" x2="400" y2="90" stroke="#222" stroke-width="3"/><polygon points="400,90 388,83 388,97" fill="#222"/><text x="20" y="120" font-family="Comic Neue,Comic Sans MS" font-size="15">past</text><text x="360" y="120" font-family="Comic Neue,Comic Sans MS" font-size="15">now</text><path d="M60 70 q10 -10 20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0 t20 0" fill="none" stroke="#7b3fe4" stroke-width="4"/><text x="60" y="45" font-family="Comic Neue,Comic Sans MS" font-size="15" fill="#7b3fe4">Lots of people were watching</text><text x="160" y="60" font-family="Comic Neue,Comic Sans MS" font-size="13" fill="#7b3fe4">(in progress)</text><text x="198" y="100" font-size="30" fill="#d62828" text-anchor="middle">✕</text><text x="210" y="150" font-family="Comic Neue,Comic Sans MS" font-size="15" fill="#d62828" text-anchor="middle">Real Madrid scored! (main event)</text></svg>`,
+ body:qa([['Manchester City ___ (win) for most of the game.','were winning'],['Real Madrid ___ (score) two goals in the last five minutes.','scored'],['Lots of people ___ (watch) the competition.','were watching'],['I ___ (come) third in one race.','came']]),
+ icq:['Main event: past simple or past continuous? (past simple)','Something in progress: which tense? (past continuous)'],
+ bk:'p.10 Timelines – same symbols every time (wavy line = in progress, ✕ = one event); leave it on screen.',
+ note:'LANGUAGE (5 min). Point at the timeline for each answer. TB key: 1 were winning 2 scored 3 were watching 4 came.\nCCQ: "Lots of people were watching" – one moment or for a long time? (a long time, in progress).'},
+{stage:'LISTENING · phrases · SB p.27 ex.4–5',title:'It was the best… ever!',mode:'Pairs',min:4,page:27,ref:'SB p.27 · Speaking ex.4–5 · class audio',
+ who:'Pairs',make:'1 phrase + 2 endings',
+ steps:['Read the opinion phrases.','Listen. Which phrase do Max and Rachel NOT use?','Guess the end of sentences 1 and 2. Listen again and check.'],
+ model:'It was an amazing match! ✔ (they use it) / It was so cool ✗',
+ body:chips(['It was an amazing…','It was really exciting','It was the best … ever','It was so cool','I really enjoyed…','because…'])+'<div style="height:10px"></div>'+qa([['Which phrase do they NOT use?','It was the best … ever'],['1 I was very happy because…','…I support Real Madrid.'],['2 I really enjoyed taking part because…','…it was my first time.']],{stack:true}),
+ icq:['Are you looking for a phrase they use or don\'t use? (don\'t use)'],
+ bk:'p.17 “Listen for language” – tick each phrase as you hear it.',
+ note:'PHRASES (4 min). TB key ex.4: It was the best … ever. Ex.5: 1 I was very happy because I support Real Madrid. 2 I really enjoyed taking part because it was my first time.\nQuick drill (booklet p.41): choral, then 2–3 students – "It was REALLY exciting!" with natural stress.'},
+{stage:'SPEAKING · plan · SB p.27 ex.6',title:'Plan your sports story',mode:'Alone',min:5,page:27,ref:'SB p.27 · Speaking ex.6',
+ who:'Alone (quiet)',make:'notes for 5 questions – words, not sentences',
+ steps:['Think of a sports event you watched or took part in.','Write short notes for questions 1–5.','Use the timeline: what was happening? what happened?'],
+ model:'1 school football tournament – May · 2 took part · 3 it was raining, I scored a goal · 4 we won 3–2 · 5 yes – my first goal ever!',
+ body:qa([['What was the event and when was it?'],['Did you watch it or take part in it?'],['What happened during the event?'],['What was the final result?'],['Did you enjoy it? Why? / Why not?']],{stack:true}),
+ icq:['Are you writing full sentences? (no – notes)','Are you talking now? (no – quiet planning)'],
+ bk:'p.16 Structuring speaking – notes / mind map before speaking · booklet pp.4–21 set, exact page not noted – one calm, quiet stage in every lesson.',
+ note:'PLAN (5 min). Quiet stage. Monitor and help with verbs (mixed ability, TB p.50: suggest answers and help with word order). No sports event? A school trip, a race, a game on TV is fine.'},
+{stage:'SPEAKING · SB p.27 ex.7',title:'Sports press conference',mode:'Pairs – new partner',min:10,page:27,ref:'SB p.27 · Speaking ex.7',
+ who:'NEW partner (A and B)',make:'tell your story + ask 1 question',
+ steps:['Stand up. Find a partner from another table.','A tells the story (1 minute). B listens and ticks the phrases A uses.','B asks ONE question about the story.','Swap. Then tell the class: what was your partner\'s best moment?'],
+ model:'B: What were you doing when you scored? · A: I was running towards the goal and…',
+ body:boxes([{h:'Speaker – use',html:'<p>past simple → main events</p><p>past continuous → in progress / background</p><p>It was an amazing… · I really enjoyed… because…</p>'},{c:'y',h:'Listener – tick ✔',html:'<p>☐ was / were + -ing</p><p>☐ a past simple main event</p><p>☐ an opinion phrase</p><p>☐ a reason (because…)</p>'}]),
+ icq:['Who speaks first, A or B? (A)','What does B do while A is speaking? (ticks the phrases)','How many questions does B ask? (one)'],
+ bk:'pp.8–9 Changing partners · p.17 active listening (listener task) · p.18 Press conference / interviews.',
+ note:'SPEAKING (10 min). Use the timer: 1 minute per speaker, reset for the swap. Monitor from behind (fluency) – write 3 good sentences and 3 mistakes for the next slide. Don\'t interrupt.'},
+{stage:'FEEDBACK',title:'Good language / fix it',mode:'Class',min:3,ref:'Delayed error correction',
+ who:'Whole class',make:'3 corrected sentences',
+ steps:['Look at the sentences the teacher writes on the board.','Which ones are correct?','Fix the wrong ones with your partner.'],
+ model:'✗ We was winning at half-time. → ✔ We <b>were</b> winning at half-time.',
+ body:qa([['✗ I were watching the match on TV.','I was watching…'],['✗ Juve was score in the last minute.','Juve scored…'],['✗ It was very excited!','It was very exciting!']],{stack:true}),
+ icq:['Do you fix all of them? (only the wrong ones)'],
+ bk:'pp.38–39 Error correction + monitoring – fluency task, so correct later; self-correction first, then peers, then teacher. Praise good language too.',
+ note:'FEEDBACK (3 min). Replace the examples with what you heard. Read out one GOOD sentence first (booklet: praise effort, note good language too).'},
+{stage:'COOLER · GAME',title:'Mime it: what was I doing?',mode:'Teams',min:3,ref:'TB p.50 Cooler',
+ who:'Two teams',make:'one guess per mime',
+ steps:['One student mimes an activity.','The team asks: “Were you…ing?”','Correct question with -ing = 1 point.'],
+ model:'Were you playing tennis at 5 pm yesterday? – Yes, I was! / No, I wasn\'t.',
+ body:chips(['swimming','running for the bus','playing the drums','doing your homework','cooking pasta','skateboarding']),
+ icq:['What must your question have? (were + -ing)'],
+ bk:'pp.20–21 Energisers + pp.42–43 Using games – games with a language purpose (practises past continuous questions).',
+ note:'COOLER (3 min, TB p.50). Points only for a correct question form.'},
+{stage:'EXIT · HOMEWORK',title:'What can you do now?',mode:'Alone',min:2,ref:'Workbook p.19',
+ who:'Alone',make:'one sentence',
+ steps:['Write one sentence about today\'s story: one past simple + one past continuous.','Show thumbs up / down for each line.'],
+ model:'While I <b>was running</b>, I <b>fell</b> over!',
+ body:qa([['I can say what was happening and what happened.'],['I can give my opinion about a past event.']],{nonum:true})+boxes([{h:'Homework',html:'<p>Workbook p.19 (any exercise not done)</p><p>Write 5 sentences about your sports event (ex.6 notes).</p>'}]),
+ icq:['How many sentences? (one)'],
+ bk:'booklet pp.4–21 set, exact page not noted – end with silent reflection, then a few share.',
+ note:'EXIT (2 min). NEXT LESSON: 4C Life Skills – Keeping fit (SB pp.28–29).'}
+]});
+
+</script></body></html>

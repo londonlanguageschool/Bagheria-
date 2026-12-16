@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLS lesson</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson.css?v=18"></head><body>
+<p style="padding:20px">Loading lesson…</p>
+<script src="../tension-clock.js?v=1"></script>
+<script src="lesson.js?v=20"></script>
+<script>
+window.LLS_PICS={};
+window.LLS_UX={};
+const NOTES=[];
+const {qa,cards,boxes,chips,video,strip,warn,deck,audio,img,news,match,steps}=LLS.H;
+const R=s=>`<span class="red">${s}</span>`, U=s=>`<span class="u">${s}</span>`;
+/* PREP 4C – Life Skills: Keeping fit. SB pp.28–29, TB pp.52–54. Built 16 Dec 2026.
+   Audio (reading track + Anna & Tom) is not in our files – play the class audio. */
+const TXT=`<div class="box" style="font-size:.86em"><p>Scientists say that people should do one hour of physical activity every day. It can be sports, exercise or everyday activities, such as walking. In the USA, only 25% of teenagers do enough physical activity, and that's a problem. In addition, teens need three types of training to keep fit: weight, aerobic and flexibility training. They also need to train well for specific sports. Good coaches understand athletes' needs and help them to train <b>properly</b>.</p>
+<p><b>1 Weight training</b> gives you stronger, healthier muscles. If you <b>lift</b> big weights, your muscles get larger. You can also use smaller weights and lift them more times. This trains your body to exercise for a longer time. At the gym, some people use weight machines, but other people prefer free weights. In both cases, they must lift the weights carefully to <b>prevent</b> accidents.</p>
+<p><b>2 Aerobic training</b> is good for you because it makes your heart work harder. You can do light exercise for a longer time, such as cycling slowly for an hour. This gives you <b>stamina</b> so you can exercise longer. You can also cycle hard for five minutes and then rest for a minute. Then you cycle for another five minutes and rest again. This is interval training and it helps you become faster.</p>
+<p><b>3 Flexibility training</b> is also important for fitness. For example, athletes need to warm up and <b>stretch</b> their muscles before they exercise. Martial arts, such as Tai Chi, are great for flexibility training. People also need balance for these activities so they don't fall down. In flexibility training, it's best to go slowly and be careful. You don't want to hurt yourself!</p>
+<p><b>4 Sport-specific training</b> is a special exercise <b>routine</b> that helps athletes play one sport better. For example, professional football players run a lot and do extra weight training for their legs. In contrast, tennis players do more exercises for their arms. They also stop and start a lot during matches, so interval training is helpful for them. This is when you quickly change between doing high-intensity exercise and low-intensity exercise.</p></div>`;
+LLS.start({italian:true,course:'PREP',plan:'4C',code:'PREP 4C',title:'Life Skills: Keeping fit',book:'Prepare 4 · Life Skills: Physical well-being · SB pp.28–29',
+booklet:`Sequence: warmer → personalise → pre-teach words → read for gist → read for detail → listen → useful language → plan in groups → decide together → present → reflect.
+• pp.50–53 Warmers + brainstorming – Anagrams warmer (slide 1, also TB p.53).
+• pp.12–13 Target vocabulary + reading support – pre-teach only the 6 words that block the text, as a matching task (slide 3).
+• pp.22–23 Instructions + eliciting – numbered steps, a demo, an ICQ on every task.
+• pp.10–11 CCQs + scanning – gist then detail; CCQs on “stamina” and “prevent”.
+• pp.16–17 Structuring speaking + active listening – the project uses a shared plan grid (slide 9); listeners score “Listen for language” (slide 10).
+• pp.18–19 Speaking activity ideas – “Surveys” + “Make a list / Current top X” → the group must AGREE on one plan (slide 9).
+• pp.8–9 Interaction patterns – solo, pairs, groups of 3–4, class.
+• pp.40–41 Checking answers – varied: tap-match, partner check, pair reads aloud.`,
+slides:[
+{stage:'WARMER · TB p.53',title:'Sport anagrams',mode:'Teams',min:3,ref:'TB p.53 Warmer · Unit 4 words',
+ who:'Two teams',make:'6 sports',
+ steps:['Look at the mixed-up letters.','Write the sport.','First team with all six = winner. Tap to check.'],
+ model:'L L Y E V O B A L L → VOLLEYBALL',
+ body:qa([['S T I C S M A N Y G','GYMNASTICS'],['G N I F R U S D N I W','WINDSURFING'],['N G I M M W I S','SWIMMING'],['G N I L C Y C','CYCLING'],['C S I T E L T H A','ATHLETICS'],['A T E R K A','KARATE']],{cols:2}),
+ icq:['Do you write the sport or explain it? (write it)'],
+ bk:'p.50 Warmers – don\'t start cold · p.53 Brainstorming (team race).',
+ note:'WARMER (3 min, TB p.53). Struggling? Give the first letter (underline it).'},
+{stage:'LEAD-IN · SB p.28 ex.1',title:'How active are you?',mode:'Pairs',min:4,page:28,ref:'SB p.28 · Life Skills box + ex.1',
+ who:'Pairs',make:'2 answers each',
+ steps:['Read the Life Skills box: one hour of activity every day.','Ask your partner questions 1 and 2.','Tell the class ONE thing about your partner.'],
+ model:'Marco enjoys basketball in PE. In his free time he goes cycling.',
+ body:boxes([{c:'y',h:'Life Skills',html:'<p>Fitness is an important part of a healthy lifestyle. If you want to keep fit, you need to care for your body and do physical activity every day.</p>'}])+qa([['What activities do you enjoy doing in PE class?'],['What physical activities do you do in your free time?']],{stack:true}),
+ icq:['Do you tell the class about you or your partner? (your partner)'],
+ bk:'p.17 Active listening – the listener reports back, so they must listen.',
+ note:'LEAD-IN (4 min). TB: check "fit" and "fitness". Ask: do you do activity every day, seven days a week? Write the most popular activities on the board.'},
+{stage:'VOCABULARY · words from the reading · SB p.28 ex.4',title:'Words you\'ll meet in the reading',mode:'Pairs',min:4,page:28,ref:'SB p.28 · ex.4 (taught before reading)',
+ who:'Pairs',make:'6 matches',
+ steps:['These 6 words are in the reading.','Tap a word, then its meaning.','Say the word: STAmina, preVENT.'],
+ model:'lift → move something to a higher place',
+ body:match([['routine','a regular programme of activities'],['prevent','stop something from happening'],['properly','in a good or correct way'],['lift','move something to a higher place'],['stretch','pull something to make it longer'],['stamina','ability to exercise for a long time']])+strip('🇮🇹 routine = routine/programma · prevent = prevenire, evitare · properly = correttamente · lift = sollevare · stretch = allungare · stamina = resistenza'),
+ icq:['Are these words from the listening or the reading? (reading)','How many matches? (six)'],
+ bk:'pp.12–13 Target vocabulary – pre-teach only the words that block understanding (max 6–7 at this level), with stress shown (pp.28–29 word stress).',
+ note:'PRE-TEACH (4 min). TB key ex.4: 1 routine 2 prevent 3 properly 4 lift 5 stretch 6 stamina.\nCCQs: stamina – Can you run for a long time if you have stamina? (yes). prevent – If you prevent an accident, does it happen? (no).\nPronunciation (TB p.54): aerobic /eəˈrəʊbɪk/, muscle /ˈmʌsl/, stamina /ˈstæmɪnə/, weight /weɪt/.'},
+{stage:'READING · gist · SB pp.28–29 ex.2',title:'4 ways to keep fit',mode:'Alone, then pairs',min:5,page:29,ref:'SB p.29 text · SB p.28 ex.2',
+ who:'Alone (fast!), then check in pairs',make:'4 matches',
+ steps:['Read the text quickly – 2 minutes.','Match sentences 1–4 with the type of training.','Check with your partner, then tap.'],
+ model:'It\'s good for warming up before exercising. → flexibility training',
+ body:qa([['It\'s good for warming up before exercising.','flexibility training'],['It\'s exercise that gives you stronger muscles.','weight training'],['It\'s a typical activity for professional athletes.','sport-specific training'],['It includes physical activities like cycling.','aerobic training']],{stack:true})+'<details style="margin-top:10px"><summary><b>📖 Show the text (SB p.29)</b></summary>'+TXT+'</details>',
+ icq:['Do you read every word or read quickly? (quickly)','How long do you have? (two minutes)'],
+ bk:'p.11 Scanning – read fast for one thing first; don\'t worry about new words.',
+ note:'GIST (5 min). Set the timer to 2:00. TB key ex.2: 1 flexibility 2 weight 3 sport-specific 4 aerobic. The reading is also recorded on the class audio (TB p.53).'},
+{stage:'READING · detail · SB p.28 ex.3',title:'Read again: find the answers',mode:'Pairs',min:7,page:28,ref:'SB p.28 · ex.3',
+ who:'Pairs',make:'6 short answers in your own words',
+ steps:['Underline the key word in each question.','Find the answer in the text.','Write it in YOUR words (short).','Tap one at a time to check.'],
+ model:'Q1 How can lifting smaller weights help you keep fit? → You lift them more times, so you can exercise for longer.',
+ body:qa([['How can lifting smaller weights help you keep fit?','You can lift them more times, which helps you exercise for a longer time.'],['What two ways can people lift weights at the gym?','weight machines or free weights'],['How does aerobic exercise keep your heart healthy?','It makes your heart work harder.'],['What type of training can help you cycle faster?','interval training'],['Why is balance important for some types of exercise?','so you don\'t fall down'],['Why is interval training a good idea for tennis players?','because they start and stop a lot during matches']],{stack:true})+'<details style="margin-top:10px"><summary><b>📖 Show the text (SB p.29)</b></summary>'+TXT+'</details>',
+ icq:['Do you copy the whole sentence? (no – your own words)','How many questions? (six)'],
+ bk:'p.10 CCQs + p.13 reading support (weaker students may copy from the text – TB mixed ability) · p.40 pairs check before the class check.',
+ note:'DETAIL (7 min). TB key on screen. Fast finishers (TB): write two more questions about the text for the class.\nAsk: do you do any of these? Any risks? Why are coaches important?'},
+{stage:'LISTENING · SB p.28 ex.5–6',title:'Anna and Tom: who is more active?',mode:'Pairs',min:7,page:28,ref:'SB p.28 · ex.5–6 · class audio',
+ who:'Pairs',make:'1 name, then 6 gaps',
+ steps:['Listen once: who is usually more active, Anna or Tom?','Read 1–6. Guess the missing words with your partner.','Listen again. One or two words in each gap.'],
+ model:'Tom usually plays ___ after school. → basketball',
+ body:warn('Play the class audio (SB p.28, ex.5–6).')+qa([['Who is usually more active?','Anna'],['1 Tom usually plays ___ after school.','basketball'],['2 Tom sometimes goes to ___ with friends.','the gym'],['3 Anna\'s got ___ practice twice a week.','volleyball'],['4 Anna also ___ on Tuesdays and Fridays.','goes swimming'],['5 Tom and Paul usually play ___ at the weekend.','computer games'],['6 Anna says Tom should ___ with his friend Danny.','go cycling']],{stack:true}),
+ icq:['How many words in each gap? (one or two)','First listening: gaps or one name? (one name)'],
+ bk:'p.17 Predict the content – guess the gaps before the second listening.',
+ note:'LISTENING (7 min). TB key ex.5: Anna (Tom only does about 20 minutes at the gym and doesn\'t do much at the weekends). Ex.6: 1 basketball 2 the gym 3 volleyball 4 goes swimming 5 computer games 6 go cycling.\nAsk: what else does Tom do at the weekend? (skateboarding) What will they do to get more exercise? (ride bikes to school, walk up the stairs).'},
+{stage:'LANGUAGE · SB p.28 ex.7',title:'Useful language: a fitness plan',mode:'Pairs',min:4,page:28,ref:'SB p.28 · ex.7 · Useful language',
+ who:'Pairs',make:'6 phrases',
+ steps:['Use each word from the box once.','Complete phrases 1–6.','Tap to check, then say 2 phrases about YOU.'],
+ model:'I usually play (basketball) ___. → after school',
+ body:`<div class="box y" style="margin-bottom:10px"><h3>Box – 6 words, use each once</h3><p class="big">about · active · after school · could · go swimming · stairs</p></div>`+qa([['I usually play (basketball) ___.','after school'],['I don\'t usually ___ on weekdays.','go swimming'],['I do ___ an hour of exercise most days.','about'],['I\'m not very ___ at weekends.','active'],['I ___ ride my bike to school more often.','could'],['We should always walk up the ___.','stairs']]),
+ icq:['How many times do you use each word? (once)'],
+ bk:'pp.22–23 – box on the same slide, “use each once” · p.41 Drills – choral then individual on 2 phrases.',
+ note:'LANGUAGE (4 min). TB key: 1 after school 2 go swimming 3 about 4 active 5 could 6 stairs.'},
+{stage:'PROJECT · plan · SB p.29',title:'Our class fitness plan – get ready',mode:'Groups of 3–4',min:3,page:29,ref:'SB p.29 Project · TB p.54',
+ who:'Groups of 3 or 4',make:'one group plan',
+ steps:['Your group makes ONE exercise plan for students like you.','Ask everyone the 5 questions. Write the answers in the grid.','Agree: choose ONE activity for each day.'],
+ model:'Monday – after school – basketball – 1 hour – with friends',
+ body:qa([['What sports can you do after school?'],['What other exercise can you do on school days?'],['What activities do you usually do at the weekend?'],['What sports or exercise can you do with friends?'],['What other activities can help you to keep fit?']],{stack:true}),
+ icq:['One plan for each person or one for the group? (one for the group)','Do you all agree, or does one person choose? (all agree)'],
+ bk:'pp.18–19 Surveys + “Make a list” – exchange information, then make a decision together.',
+ note:'SET-UP (3 min). Make groups; give each group a writer and a speaker. Demo one row of the grid with a group.'},
+{stage:'PROJECT · SB p.29',title:'Make your plan',mode:'Groups of 3–4',min:10,page:29,ref:'SB p.29 Project',
+ who:'Groups of 3 or 4',make:'a 7-day plan (one line per day)',
+ steps:['Ask and answer the 5 questions (3 min).','Fill in the plan: day – when – activity – how long – who with.','Check: is there one hour of activity every day?','Practise: the speaker reads the plan aloud.'],
+ model:'On Saturday we could go swimming in the morning for an hour. We should always walk up the stairs!',
+ fig:`<svg viewBox="0 0 440 230" role="img" aria-label="Plan grid: day, when, activity, how long, who with"><rect width="440" height="230" fill="#fff"/><g font-family="Comic Neue,Comic Sans MS" font-size="13"><rect x="5" y="5" width="430" height="28" fill="#ffd23f"/>${['Day','When','Activity','How long','Who with'].map((h,i)=>`<text x="${12+i*86}" y="24" font-weight="700">${h}</text>`).join('')}${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map((d,j)=>`<line x1="5" x2="435" y1="${33+(j+1)*27}" y2="${33+(j+1)*27}" stroke="#bbb"/><text x="12" y="${52+j*27}">${d}</text>`).join('')}<text x="98" y="52" fill="#555">after school</text><text x="184" y="52" fill="#555">basketball</text><text x="270" y="52" fill="#555">1 hour</text><text x="356" y="52" fill="#555">friends</text>${[91,177,263,349].map(x=>`<line x1="${x}" x2="${x}" y1="5" y2="222" stroke="#bbb"/>`).join('')}<rect x="5" y="5" width="430" height="217" fill="none" stroke="#222" stroke-width="2"/></g></svg>`,
+ body:chips(['I usually play… after school','I don\'t usually… on weekdays','I do about an hour of…','I\'m not very active at weekends','We could…','We should always…']),
+ icq:['What do you write for each day? (when, activity, how long, who with)','How long is the activity every day? (about one hour)'],
+ bk:'p.16 Visual organisers – a shared grid makes group talk structured · p.18 Surveys.',
+ note:'PROJECT (10 min). Monitor; help with should / could. Remind them at 2 minutes left (booklet p.22: mid-task reminder of the outcome).'},
+{stage:'PROJECT · present',title:'Present your plan – the class votes',mode:'Groups present',min:7,ref:'SB p.29 Project · TB p.54',
+ who:'Speakers present · everyone else listens',make:'listeners: 1 phrase + 1 vote',
+ steps:['Each speaker presents the plan (1 minute).','Listeners: tick each Useful language phrase you hear.','At the end, vote: which plan is the most realistic? (not your own!)'],
+ model:'“Our plan is realistic because everybody can do it after school.”',
+ body:boxes([{h:'Listeners – tick ✔',html:'<p>☐ after school / at weekends</p><p>☐ about an hour</p><p>☐ could / should</p><p>☐ a reason with because</p>'},{c:'y',h:'Vote 🏆',html:'<p>Most realistic plan</p><p>Most fun plan</p>'}]),
+ icq:['Can you vote for your own group? (no)','What do listeners tick? (the phrases they hear)'],
+ bk:'p.17 Active listening – “Listen for language” + “Teams give feedback”.',
+ note:'PRESENT (7 min). Timer 1 minute per group. Praise good language first, then 1–2 corrections at the end.'},
+{stage:'EXIT · HOMEWORK',title:'Which training is for you?',mode:'Alone',min:3,ref:'TB p.54 Cooler',
+ who:'Alone, then 3 students share',make:'one sentence',
+ steps:['Choose one: weight, aerobic, flexibility or sport-specific training.','Write one sentence: would you like to do it? Why / why not?'],
+ model:'I\'d like to try flexibility training because I want to stretch before football.',
+ body:chips(['weight training','aerobic training','flexibility training','sport-specific training'])+boxes([{h:'Homework',html:'<p>Write your own 7-day fitness plan (5–7 sentences) using the Useful language.</p><p>Next lesson: Review 1 (SB pp.30–31).</p>'}]),
+ icq:['How many sentences do you write? (one)'],
+ bk:'pp.4–21 set (reflection at the end – exact page not noted) · TB p.54 Cooler.',
+ note:'EXIT (3 min). NEXT LESSON: Review 1, units 1–4 (SB pp.30–31) – no page yet.'}
+]});
+
+</script></body></html>

@@ -27,10 +27,31 @@ const H={
   warn(t){return `<div class="warn">⚠ ${t}</div>`}
 };
 
+/* ---------- instructions + teacher notes (16 Dec) ---------- */
+function instHTML(s){
+  const it=s.it?`<div class="it">🇮🇹 ${s.it}</div>`:'';
+  if(!s.steps)return s.inst?`<div class="inst">${s.inst}${it}</div>`:'';
+  const who=s.who||s.mode||'';
+  return `<div class="inst task"><div class="tline">${who?`<span>👥 ${who}</span>`:''}${s.min?`<span>⏱ ${s.min} min</span>`:''}${s.make?`<span>✏️ ${s.make}</span>`:''}</div><ol class="isteps">${s.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.model?`<div class="model"><b>👀 Example</b> ${s.model}</div>`:''}${it}</div>`;
+}
+function notesText(s,i){
+  const out=[];
+  if(s.icq)out.push('❓ CHECK BEFORE THEY START (ask, don\'t say "Do you understand?"): '+[].concat(s.icq).join('  ·  '));
+  if(s.bk)out.push('📘 EFL booklet: '+s.bk);
+  if(s.tnote)out.push('🧑‍🏫 '+s.tnote);
+  if(s.note)out.push(s.note);
+  if(i===0&&window.__LLS_BOOKLET)out.push('📘 BOOKLET MAP FOR THIS LESSON\n'+window.__LLS_BOOKLET);
+  return out.join('\n\n')||'No notes for this slide.';
+}
+
 /* ---------- player ---------- */
 function start(L){
+  /* 16 Dec (Cole): student instructions = numbered steps + who / time / what to produce; ICQ, EFL-booklet
+     pages and teacher-only notes stay in Notes. Overlay per slide from window.LLS_UX (tools/lessons-src/ux.json). */
+  { const X=window.LLS_UX||{}; if(X._lesson){L.booklet=L.booklet||X._lesson.booklet} L.slides.forEach((sl,i)=>{const o=X[i+1];if(o)Object.assign(sl,o)}); }
   if(location.hash==='#review')return review(L);
   document.title=`${L.code} ${L.title} – LLS lesson`;
+  window.__LLS_BOOKLET=L.booklet||'';
   { const t=new URLSearchParams(location.search).get('t')||L.theme||window.LLS_DEFAULT_THEME||''; if(t&&t!=='classic')document.body.classList.add('t-'+t); }
   const key='lls_lesson_'+L.code;
   document.body.classList.add('gs');
@@ -154,10 +175,10 @@ function start(L){
       document.body.classList.remove('sc-sky','sc-sunset','sc-forest','sc-grape','sc-night');document.body.classList.add('sc-'+sc); }
     $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}<span class="tm"></span></span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div>
       <h2>${s.title}</h2>
-      ${s.inst?`<div class="inst">${s.inst}${s.it?`<div class="it">🇮🇹 ${s.it}</div>`:''}</div>`:''}
-      ${(()=>{const P=(window.LLS_PICS||{})[cur+1];return P?`<div class="body haspic"><div class="bmain">${s.body||''}</div><figure class="spic"><img src="${P.src}" alt="${P.alt}" onerror="const f=this.closest('figure');f.parentNode.classList.remove('haspic');f.remove()"><figcaption><a href="${P.link}" target="_blank" rel="noopener">📷 ${P.credit}</a></figcaption></figure></div>`:`<div class="body">${s.body||''}</div>`})()}
+      ${instHTML(s)}
+      ${(()=>{const P=s.fig?{fig:s.fig}:(window.LLS_PICS||{})[cur+1];if(P&&P.fig)return `<div class="body haspic"><div class="bmain">${s.body||''}</div><figure class="spic dia">${P.fig}</figure></div>`;return P?`<div class="body haspic"><div class="bmain">${s.body||''}</div><figure class="spic"><img src="${P.src}" alt="${P.alt}" onerror="const f=this.closest('figure');f.parentNode.classList.remove('haspic');f.remove()"><figcaption><a href="${P.link}" target="_blank" rel="noopener">📷 ${P.credit}</a></figcaption></figure></div>`:`<div class="body">${s.body||''}</div>`})()}
       ${s.ref?`<div class="ref">${s.ref}</div>`:''}`;
-    $('notes').textContent=s.note||'No notes for this slide.';
+    $('notes').textContent=notesText(s,cur);
     hidden=[...document.querySelectorAll('#main .r')];
     hidden.forEach(el=>{el.classList.add('hid');el.onclick=e=>{e.stopPropagation();reveal(el)}});
     if(fromEnd)hidden.slice().forEach(reveal);
@@ -323,7 +344,7 @@ function start(L){
 function review(L){
   document.title=`REVIEW ${L.code} ${L.title}`;
   document.body.innerHTML=`<div class="top"><div class="mast"><span>${esc(L.code)}</span>Review: ${esc(L.title)}</div><div class="sub">All slides, answers shown. Write a comment under any slide, then copy.</div><div class="tools"><a class="btn" href="#1" onclick="location.hash='#1';location.reload();return false">Back to teaching</a></div></div>
-  <main>${L.slides.map((s,i)=>`<section class="rv"><div class="head"><span class="tag">Slide ${i+1}</span><span class="tag" style="background:var(--ink)">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div><h2>${s.title}</h2>${s.inst?`<div class="inst">${s.inst}</div>`:''}<div class="body">${s.deck?s.deck.map(c=>`<span class="chip">${c[0]}</span> `).join(''):(s.body||'')}</div><label class="cm">💬 Comment on slide ${i+1}<textarea data-i="${i}" placeholder="e.g. too crowded / text too small / wrong answer / missing exercise"></textarea></label></section>`).join('')}
+  <main>${L.slides.map((s,i)=>`<section class="rv"><div class="head"><span class="tag">Slide ${i+1}</span><span class="tag" style="background:var(--ink)">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div><h2>${s.title}</h2>${instHTML(s)}<div class="body">${s.deck?s.deck.map(c=>`<span class="chip">${c[0]}</span> `).join(''):(s.body||'')}</div><label class="cm">💬 Comment on slide ${i+1}<textarea data-i="${i}" placeholder="e.g. too crowded / text too small / wrong answer / missing exercise"></textarea></label></section>`).join('')}
   <div class="rvend"><button class="btn" id="cp">Copy my comments</button><pre id="out"></pre></div></main>`;
   document.querySelectorAll('.rv .play').forEach(b=>b.disabled=true);
   const build=()=>[`REVIEW ${L.code} ${L.title}`,...[...document.querySelectorAll('.rv textarea')].filter(t=>t.value.trim()).map(t=>`Slide ${+t.dataset.i+1} (${L.slides[t.dataset.i].title.replace(/<[^>]+>/g,'')}): ${t.value.trim()}`)].join('\n');

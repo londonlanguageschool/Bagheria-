@@ -20,5 +20,7 @@ window.LLS_WEB_LESSONS = {
   "KB3|U2-2": "lessons/KB3-U2-2-meera-moves-house.html",
   "KB3|U2-3": "lessons/KB3-U2-3-the-monster-in-the-basement.html",
   "KB3|U2-4": "lessons/KB3-U2-4-how-are-our-homes-unique.html",
-  "KB3|R1-2": "lessons/KB3-R1-2-review-units-1-2.html"
+  "KB3|R1-2": "lessons/KB3-R1-2-review-units-1-2.html",
+  "PREP|4B": "lessons/PREP-4B-sports-review.html",
+  "PREP|4C": "lessons/PREP-4C-keeping-fit.html"
 };
