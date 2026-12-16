@@ -194,7 +194,10 @@
   "1": "robotarm"
  },
  "PREP-4B": {
-  "3": "fans"
+  "11": "fans",
+  "1": "bmx",
+  "5": "park",
+  "7": "cake"
  },
  "PREP-4C": {
   "2": "stretch"

@@ -1665,5 +1665,130 @@
 ],
 "bk": "p.18 Surveys / Find someone who"
 }
+},
+"PREP-4B": {
+"1": {
+"who": "Two teams",
+"make": "explain 5 words",
+"steps": [
+"Books closed.",
+"Look at the word. Explain it in English.",
+"First team with a good explanation = 1 point."
+],
+"icq": [
+"Can you open your book? (no)"
+],
+"bk": "p.54 Vocabulary activities (Quick-fire quiz) · p.50 don't start cold",
+"model": "helmet → a hard hat that protects your head"
+},
+"2": {
+"who": "Pairs",
+"make": "one rule",
+"steps": [
+"Read the 4 sentences. Look at the red and underlined words.",
+"With your partner, say what you notice.",
+"Tap to see the rule."
+],
+"icq": [
+"Are you writing or talking? (talking)"
+],
+"bk": "p.23 Eliciting – guided discovery before the rule · p.10 CCQs"
+},
+"3": {
+"who": "Whole class",
+"make": "one example each",
+"steps": [
+"Read use 1.",
+"Think of your own example.",
+"Tap for the book example."
+],
+"icq": [
+"Is the action finished or in progress? (in progress)"
+],
+"bk": "p.10 Timelines – draw it and leave it on the board"
+},
+"4": {
+"who": "Pairs",
+"make": "7 answers + a reason",
+"steps": [
+"Read the example.",
+"Choose the correct form for 2–8.",
+"Say WHY (was / were? -ing?). Tap one at a time."
+],
+"icq": [
+"How many answers do you choose in each sentence? (one – two in 5 and 8)"
+],
+"bk": "p.22 demo first · p.40 answers with reasons"
+},
+"5": {
+"who": "Two teams",
+"make": "5 positive + 5 negative sentences",
+"steps": [
+"Open your book at p.26. Look at the park picture for 30 seconds.",
+"Close your book.",
+"Write what each person was doing: one ✔ and one ✗ sentence."
+],
+"icq": [
+"Can you look at the picture while you write? (no)",
+"How long do you look? (30 seconds)"
+],
+"bk": "pp.44–45 Review activities (What's missing? – the full picture is seen first)"
+},
+"6": {
+"who": "Pairs",
+"make": "6 questions",
+"steps": [
+"Make each question in the past continuous.",
+"Say it to your partner.",
+"Tap to check."
+],
+"icq": [
+"Do the questions start with Was / Were or Did? (Was / Were)"
+],
+"bk": "p.22 instructions · p.18 Press conference – questions prepared for the next game",
+"model": "what / you / do / at 8.30? → What were you doing at 8.30?"
+},
+"7": {
+"who": "2 suspects + class detectives",
+"make": "3 differences = guilty",
+"steps": [
+"Two suspects go outside and agree their story (2 min).",
+"Detectives write 5 questions with was / were + -ing.",
+"Interview suspect 1, then suspect 2.",
+"Find 3 differences → GUILTY!"
+],
+"icq": [
+"Who asks the questions? (the detectives)",
+"How many differences make them guilty? (three)"
+],
+"bk": "p.18 Press conference / interviews · p.17 active listening"
+},
+"8": {
+"who": "Pairs",
+"make": "8 answers (a or b)",
+"steps": [
+"Read the sentence.",
+"Choose a or b for the word in bold.",
+"Tap to check."
+],
+"icq": [
+"Do you need your book? (no – everything is on the screen)"
+],
+"bk": "p.54 Vocabulary · p.11 CCQs",
+"model": "watch: I watch TV / my watch is new"
+},
+"9": {
+"who": "Two teams",
+"make": "8 sentences",
+"steps": [
+"Read one sentence.",
+"Write the missing word(s) from the box. Change the form if necessary.",
+"First correct team = 1 point."
+],
+"icq": [
+"Can you change the word? (yes – e.g. trainer → trainers)"
+],
+"bk": "p.55 Board race / Quick-fire quiz · p.43 games with a language purpose"
+}
 }
 }
