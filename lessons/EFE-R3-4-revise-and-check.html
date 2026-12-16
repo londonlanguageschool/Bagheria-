@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLS lesson</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson.css?v=18"></head><body>
+<p style="padding:20px">Loading lesson…</p>
+<script src="../tension-clock.js?v=1"></script>
+<script src="lesson.js?v=20"></script>
+<script>
+window.LLS_PICS={"10": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/DJ_booth_with_DJ-Mixer%2C_two_turntables_and_two_CDJ-players_in_former_Bob_Beaman_nightclub_in_Munich.jpg?width=900", "alt": "A DJ booth with turntables and a mixer", "credit": "Arnold Jaeger Werner · CC BY 2.0 · Wikimedia Commons", "link": "https://commons.wikimedia.org/wiki/File:DJ_booth_with_DJ-Mixer%2C_two_turntables_and_two_CDJ-players_in_former_Bob_Beaman_nightclub_in_Munich.jpg"}};
+window.LLS_UX={};
+const NOTES=[];
+const {qa,cards,boxes,chips,video,strip,warn,deck,audio,img,news,match,steps}=LLS.H;
+const R=s=>`<span class="red">${s}</span>`;
+/* English File Elementary (red) Revise and Check 3&4 – SB pp.36–37. Built 16 Dec 2026 from the teacher deck on Drive (SB answer keys in its notes).
+   Audio 4.23 = class audio. A1/A2 class: short instructions + Italian on IT. */
+const OPT=(a,b,c)=>`<span style="color:#555">(a ${a} · b ${b} · c ${c})</span>`;
+LLS.start({italian:true,course:'EF-A1A2',plan:'R3-4',code:'EFE R3-4',title:'Revise and Check 3&4',book:'English File Elementary (red) · Revise and Check 3&4 · SB pp.36–37',
+booklet:`Shape = the booklet's review lesson (p.42): awareness → test → games → reading/listening → can-do speaking → reflection.
+• pp.44–45 Language review – recap with ⭐ levels (slide 1).
+• pp.22–23 Instructions – very short numbered steps, example first, ICQs (A1/A2).
+• p.40 Checking answers – self-score, auction, teams.
+• pp.46–47 Language review / auction – grammar auction (slide 4).
+• pp.44–45 Odd one out with reasons (slide 6).
+• pp.24–29 Sounds + word stress (slides 8–9).
+• pp.12–13 Reading support – read once for the main idea, then T/F (slide 10).
+• pp.18–19 Speaking – “Can you say this in English?” in pairs, listener ticks (slide 12).`,
+slides:[
+{stage:'RECAP · Files 3 & 4',title:'Can you remember?',mode:'Pairs',min:3,ref:'Files 3–4',
+ who:'Pairs',make:'one sentence per word',steps:['A points at a word. B says what it means.','B makes a sentence.','Swap.'],it:'A indica una parola. B dice cosa significa e fa una frase. Poi scambiatevi.',
+ model:'hardly ever → I hardly ever go to the cinema.',
+ body:chips(['a nurse','a lawyer','my nephew','my aunt','get dressed','have a shower','hardly ever','twice a week']),
+ icq:['Who explains first? (B)'],bk:'pp.44–45 Review activities',
+ note:'RECAP (3 min). Stronger students: make it negative or a question.'},
+{stage:'GRAMMAR TEST · SB p.36 · 1–8',title:'Mini-test (1)',mode:'Alone',min:5,page:36,ref:'SB p.36 · Grammar 1–8',
+ who:'Alone',make:'a, b or c for 1–8',steps:['Choose a, b or c.','Work alone.','Tap. Count your points.'],it:'Scegli a, b o c. Da soli, 4 minuti.',
+ model:'I ___ live near here. → b don\'t',
+ body:qa([[`My sister ___ three children. ${OPT('has','have','haves')}`,'a has'],[`___ English? ${OPT('Are they speak','Speak they','Do they speak')}`,'c Do they speak'],[`___ your sister work? ${OPT('Does','Is','Do')}`,'a Does'],[`A Do you work here? B Yes, I ___. ${OPT('work','do','am')}`,'b do'],[`A What ___? B He\'s an engineer. ${OPT('he does','does he','does he do')}`,'c does he do'],[`What languages ___? ${OPT('speak you','do you speak','you speak')}`,'b do you speak'],[`Bill is ___. ${OPT('Carla\'s husband','husband\'s Carla','the Carla\'s husband')}`,'a Carla\'s husband']],{start:2,stack:true}),
+ icq:['Alone or with a partner? (alone)','One letter or two? (one)'],bk:'p.40 self-check · p.22 example first',
+ note:'TEST 1 (5 min). SB key: 1b 2a 3c 4a 5b 6c 7b 8a. Ask WHY after each.'},
+{stage:'GRAMMAR TEST · SB p.36 · 9–15',title:'Mini-test (2)',mode:'Alone',min:4,page:36,ref:'SB p.36 · Grammar 9–15',
+ who:'Alone',make:'a, b or c for 9–15',steps:['Choose a, b or c.','Tap.','Count your score: ___ / 15.'],it:'Scegli a, b o c. Poi conta i punti.',
+ model:'This is my ___ house. → b parents\'',
+ body:qa([[`___ is this book? ${OPT('Who\'s','Who','Whose')}`,'c Whose'],[`We usually have lunch ___ two o\'clock. ${OPT('in','on','at')}`,'c at'],[`What time do you go ___ bed? ${OPT('in','to','at')}`,'b to'],[`She ___ late for class. ${OPT('never is','is never','isn\'t never')}`,'b is never'],[`I ___ early. ${OPT('usually get up','get usually up','get up usually')}`,'a usually get up'],[`I have an English class ___. ${OPT('one a week','one the week','once a week')}`,'c once a week']],{start:10,stack:true}),
+ icq:['What is the top score? (15)'],bk:'p.40 self-check',
+ note:'TEST 2 (4 min). SB key: 9b 10c 11c 12b 13b 14a 15c. Italian traps: 13 (be + never) and 14 (adverb before the verb).'},
+{stage:'GAME · grammar auction',title:'Buy the correct sentences!',mode:'Teams',min:6,ref:'Grammar Banks 3A–4C',
+ who:'Two teams – €1,000 each',make:'bids on correct sentences',steps:['Read the sentence.','Correct? Bid €50–€500.','Wrong sentence = you lose the money!'],it:'Frase giusta? Fate un\'offerta. Frase sbagliata = perdete i soldi!',
+ model:'“It\'s my cousin\'s car.” → correct → bid €300!',
+ body:qa([['Where does your brother work?','✓'],['She don\'t like dogs.','✗ She doesn\'t like dogs.'],['I go always to the gym.','✗ I always go to the gym.'],['What kind of music you like?','✗ What kind of music do you like?'],['I\'m hardly ever tired.','✓'],['We have lunch in Sunday.','✗ on Sunday'],['Who\'s that man? – My uncle.','✓']],{stack:true}),
+ icq:['Do you buy correct or wrong sentences? (correct)','What happens if it\'s wrong? (you lose the money)'],bk:'pp.46–47 Language review – auction · p.43 games with a language purpose',
+ note:'AUCTION (6 min). Teams write the bid before you tap.'},
+{stage:'VOCABULARY · SB p.36 · a–b',title:'Little words, big verbs',mode:'Pairs',min:5,page:36,ref:'SB p.36 · Vocabulary a, b',
+ who:'Pairs',make:'5 little words + 10 verbs',steps:['Part a: write at, in, on, to or up.','Part b: write the verb – use each once.','Tap to check.'],it:'Parte a: at, in, on, to, up. Parte b: il verbo giusto.',
+ model:'___ Saturday night I go to the cinema. → On',
+ body:`<div class="box y"><h3>Part b – 10 verbs, use each once</h3><p>do · get · go · have · listen · play · read · see · take · wear</p></div>`+qa([['I\'m a student. I\'m ___ university.','at'],['What time do you usually wake ___?','up'],['My brother lives ___ a flat.','in'],['What time do you go ___ work?','to'],['___ dressed · ___ the dog for a walk · ___ a shower','get · take · have'],['___ your homework · ___ shopping · ___ the guitar','do · go · play'],['___ to music · ___ friends · ___ the newspaper · ___ glasses','listen · see · read · wear']],{stack:true}),
+ icq:['How many times do you use each verb? (once)'],bk:'p.22 box on the same slide · p.54 Vocabulary',
+ note:'VOCAB (5 min). SB key a 1 On 2 at 3 up 4 in 5 to · b get take have do go play listen see read wear.'},
+{stage:'GAME · odd one out · SB p.36 · c',title:'Which word is different?',mode:'Teams',min:4,page:36,ref:'SB p.36 · Vocabulary c',
+ who:'Two teams',make:'1 word + WHY',steps:['Read the 4 words.','Find the different one = 1 point.','Say WHY = 1 more point.'],it:'Trova la parola diversa e di\' perché.',
+ model:'brother · grandfather · niece · uncle → niece (the others are men)',
+ body:qa([['aunt · husband · mother-in-law · stepsister','husband (the others are women)'],['chef · cleaner · factory · pilot','factory (the others are jobs)'],['always · early · often · never','early (the others are adverbs of frequency)'],['April · August · July · Monday','Monday (the others are months)']],{stack:true}),
+ icq:['How do you get 2 points? (word + reason)'],bk:'pp.44–45 Odd one out',
+ note:'ODD ONE OUT (4 min). Accept a different word with a good reason.'},
+{stage:'SPEAKING · SB p.36 · d',title:'Question words – then ask!',mode:'Pairs',min:4,page:36,ref:'SB p.36 · Vocabulary d',
+ who:'Pairs',make:'5 questions + answers',steps:['Write How many, Who, Why, What or Where.','Tap to check.','Ask your partner all 5 questions.'],it:'Completa, poi fai le domande al compagno.',
+ model:'___ do you live? → Where',
+ body:qa([['___ does your father do?','What'],['___ is your favourite family member?','Who'],['___ hours do you work?','How many'],['___ do you want to learn English?','Why']],{start:2,stack:true}),
+ icq:['Do you only write, or also ask? (also ask)'],bk:'p.18 Speaking – interviews · p.17 listener asks one more question',
+ note:'QUESTIONS (4 min). SB key: 1 Where 2 What 3 Who 4 How many 5 Why.'},
+{stage:'PRONUNCIATION · SB p.36',title:'Which sound?',mode:'Pairs',min:3,page:36,ref:'SB p.36 · Pronunciation a, c',
+ who:'Pairs',make:'5 sounds',steps:['Say the 5 sound words: up, flower, computer, witch, bird.','Which sound has each pink word?','Say it together.'],it:'Che suono hanno le lettere rosa?',
+ model:'brother → up /ʌ/',
+ body:chips(['⬆️ up /ʌ/','🌸 flower /f/','💻 computer /ə/','🧙 witch /w/','🐦 bird /ɜː/'])+qa([['nephew','/f/ – flower'],['teacher','/ə/ – computer'],['which','/w/ – witch'],['work','/ɜː/ – bird']],{stack:true}),
+ icq:['How many sounds? (five)'],bk:'pp.24–27 Sounds of English + activities · p.41 choral then individual',
+ note:'SOUNDS (3 min). SB key: brother /ʌ/ nephew /f/ teacher /ə/ which /w/ work /ɜː/.'},
+{stage:'PRONUNCIATION · SB p.36 · d',title:'Word stress',mode:'Pairs',min:2,page:36,ref:'SB p.36 · Pronunciation d',
+ who:'Pairs',make:'5 stressed syllables',steps:['Say the word.','Which part is strong?','Tap to check.'],it:'Quale sillaba è accentata?',
+ model:'be|cause → beCAUSE',
+ body:qa([['den|tist','DENtist'],['un|em|ployed','unemPLOYED'],['po|lice|man','poLICEman'],['grand|mo|ther','GRANDmother']],{stack:true}),
+ icq:['Do you say it or write it? (say it)'],bk:'pp.28–29 Word stress',
+ note:'STRESS (2 min).'},
+{stage:'READING · SB p.37',title:'A life in the day: the superstar DJ',mode:'Pairs',min:7,page:37,ref:'SB p.37 · Can you understand this text? a, b',
+ who:'Alone, then pairs',make:'1 answer + 7 T/F',steps:['Read once: what is unusual about his life?','Read again: true or false?','Check with your partner. Tap.'],it:'Leggi: cosa c\'è di insolito? Poi vero o falso.',
+ model:'He gets up in the afternoon. → T (“at about 1.00 p.m.”)',
+ body:`<details><summary><b>📖 Show the text (SB p.37)</b></summary><div class="box" style="font-size:.86em"><p>I wake up at about 1.00 p.m., and the first thing I do is go outside. I live in Ibiza and I like having breakfast in the sun. I ${R('usually')} have fruit juice, eggs, fruit, and tea. I ${R('never')} drink coffee. After breakfast, I answer my emails for an hour, then I go to the gym.</p><p>I ${R('never')} listen to music in the house, or even in the car, because music is my job. On a typical day I spend two or three hours in my studio, then another four hours at a nightclub. My work starts in the evening. I ${R('usually')} have dinner in a restaurant, and then I go to the club. I try to have a normal life, but my job isn't normal. I arrive at a club like a secret agent – I go in through the back door and Security takes me to the stage.</p><p>I finish work at 4.00 in the morning. Security takes me out, and then I go home. After about four hours playing music I'm very excited. My manager says, 'Go home and sleep', but that's impossible. First I need to calm down. When I get home I have a cup of tea, brush my teeth and say, 'Thank you for this wonderful life'. I am 47 now, but I want to do this when I'm 60 or 80. I want to do this forever.</p></div></details>`+qa([['What is unusual about his life?','gets up at 1 p.m. · works in the evening · arrives like a secret agent · finishes at 4 a.m.'],['He only eats fruit for breakfast.','F – juice, eggs, fruit and tea'],['He does exercise every day.','T – the gym'],['He works six to seven hours a day.','T – 2–3 + 4 hours'],['He eats out in the evening.','T – dinner in a restaurant'],['When he finishes work he goes home and sleeps.','F – “that\'s impossible”'],['He doesn\'t want to change his life.','T – “forever”']],{stack:true}),
+ icq:['First reading: T/F or one question? (one question)'],bk:'pp.12–13 Reading support – gist then detail',
+ note:'READING (7 min). Adverbs of frequency in red. Would you like his life? Why / why not?'},
+{stage:'LISTENING · SB p.37 · 4.23',title:'Street interviews',mode:'Alone',min:5,page:37,ref:'SB p.37 · Can you understand these people? · audio 4.23',
+ who:'Alone',make:'a, b or c × 5',steps:['Read the questions first.','Listen twice (4.23). Choose a, b or c.','Listen for numbers and times!'],it:'Leggi prima le domande. Ascolta due volte.',
+ model:'Talitha works… a 27 hours · b in a market · c 37 hours → one letter',
+ body:warn('Play 4.23 from the class audio (twice).')+qa([['Talitha works… a 27 hours a week · b in a market · c 37 hours a week','c – 37 hours (she works in marketing)'],['Joelle has… a a 13-year-old sister · b a 30-year-old sister · c three sisters','a'],['Sophie usually gets up at ___ at weekends. a 7.30 · b 9.00 · c 9.30','c'],['Brian… a goes to the gym and does yoga · b plays football and does yoga · c gym + team sport','a'],['Tom likes ___ in New York. a the taxis · b the people · c the food','b']],{stack:true}),
+ icq:['How many times do we listen? (twice)'],bk:'p.17 Active listening – questions read first',
+ note:'LISTENING (5 min). SB key 1c 2a 3c 4a 5b. Trap: marketing ≠ market.'},
+{stage:'SPEAKING · SB p.37',title:'Can you say this in English?',mode:'Pairs',min:5,page:37,ref:'SB p.37 · Can you say this in English? 1–4',
+ who:'Pairs',make:'4 tasks + ticks',steps:['A does task 1. B listens and ticks ✔ if it\'s good.','Swap for task 2. Continue to task 4.','Tick only what you can do WELL.'],it:'A fa il compito, B ascolta e spunta. Poi scambiatevi.',
+ model:'I live in Bagheria. I\'m a teacher.',
+ body:qa([['Say where you live and what you do.','I live in… I\'m a…'],['Say what time you usually get up and go to bed.','I usually get up at seven and go to bed at eleven.'],['Say what you do on a typical Monday morning.','First I have a coffee, then I go to work.'],['Ask: What sports…? What languages…? What kind of music…?','What kind of music do you like?']],{stack:true}),
+ icq:['What does B do? (listens and ticks)'],bk:'pp.16–17 listener task · p.18 speaking ideas',
+ note:'CAN-DO (5 min).'},
+{stage:'EXIT · HOMEWORK',title:'3 · 2 · 1',mode:'Pairs',min:2,ref:'Workbook Files 3–4',
+ who:'Pairs, books closed',make:'3 + 2 + 1',steps:['3 things David Guetta does every day.','2 family words and 2 jobs.','1 question with How often…?'],it:'Libri chiusi! Di\' al compagno…',
+ model:'How often do you go to the gym?',
+ body:boxes([{h:'Homework',html:'<p>Workbook: redo the Files 3–4 exercises you got wrong.</p><p>Write about your typical day (6–8 sentences).</p>'}]),
+ icq:['Books open or closed? (closed)'],bk:'booklet pp.4–21 set – reflection (exact page not noted)',
+ note:'EXIT (2 min). Next: 5A Vote for me! (SB p.38).'}
+]});
+
+</script></body></html>

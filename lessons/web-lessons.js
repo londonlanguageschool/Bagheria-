@@ -24,5 +24,6 @@ window.LLS_WEB_LESSONS = {
   "PREP|4B": "lessons/PREP-4B-sports-review.html",
   "PREP|4C": "lessons/PREP-4C-keeping-fit.html",
   "EF-B1|10B-1": "lessons/B1-10B-1-and-the-murderer-is.html",
-  "EF-B2|R7-8": "lessons/B2-R7-8-revise-and-check.html"
+  "EF-B2|R7-8": "lessons/B2-R7-8-revise-and-check.html",
+  "EF-A1A2|R3-4": "lessons/EFE-R3-4-revise-and-check.html"
 };

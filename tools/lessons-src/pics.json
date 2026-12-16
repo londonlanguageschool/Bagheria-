@@ -120,6 +120,42 @@
    "A robot arm working in a factory",
    "Henrysz",
    "CC BY 4.0"
+  ],
+  "phonebox": [
+   "Red telephone box, St Paul's Cathedral, London, England, GB, IMG 5182 edit.jpg",
+   "A red telephone box in London",
+   "Christoph Braun",
+   "CC0"
+  ],
+  "newspapers": [
+   "A stack of newspapers (cropped).jpg",
+   "A stack of newspapers",
+   "Daniel R. Blume",
+   "CC BY-SA 2.0"
+  ],
+  "whitechapel1905": [
+   "Whitechapel High Street 1905.JPG",
+   "Whitechapel High Street, east London, in 1905",
+   "",
+   "Public domain"
+  ],
+  "stretch": [
+   "Stretching before a run (Unsplash).jpg",
+   "A person stretching before a run",
+   "Abigail Keenan",
+   "CC0"
+  ],
+  "fans": [
+   "Wisconsin Badger football fans 09-15-2012 342 (7990705852).jpg",
+   "Football fans cheering in a stadium",
+   "Richard Hurd",
+   "CC BY 2.0"
+  ],
+  "djbooth": [
+   "DJ booth with DJ-Mixer, two turntables and two CDJ-players in former Bob Beaman nightclub in Munich.jpg",
+   "A DJ booth with turntables and a mixer",
+   "Arnold Jaeger Werner",
+   "CC BY 2.0"
   ]
  },
  "PREP-4A-4B": {
@@ -156,5 +192,23 @@
  },
  "CONV-01": {
   "1": "robotarm"
+ },
+ "PREP-4B": {
+  "3": "fans"
+ },
+ "PREP-4C": {
+  "2": "stretch"
+ },
+ "B1-10B-1": {
+  "1": "whitechapel1905"
+ },
+ "EFE-R3-4": {
+  "10": "djbooth"
+ },
+ "B2-8B": {
+  "4": "newspapers"
+ },
+ "B1-10A-2": {
+  "3": "phonebox"
  }
 }
