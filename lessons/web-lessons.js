@@ -22,5 +22,7 @@ window.LLS_WEB_LESSONS = {
   "KB3|U2-4": "lessons/KB3-U2-4-how-are-our-homes-unique.html",
   "KB3|R1-2": "lessons/KB3-R1-2-review-units-1-2.html",
   "PREP|4B": "lessons/PREP-4B-sports-review.html",
-  "PREP|4C": "lessons/PREP-4C-keeping-fit.html"
+  "PREP|4C": "lessons/PREP-4C-keeping-fit.html",
+  "EF-B1|10B-1": "lessons/B1-10B-1-and-the-murderer-is.html",
+  "EF-B2|R7-8": "lessons/B2-R7-8-revise-and-check.html"
 };

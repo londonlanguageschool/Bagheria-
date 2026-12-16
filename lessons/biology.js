@@ -5,6 +5,8 @@ window.LLS_BIOLOGY = {
   sheet: "https://docs.google.com/spreadsheets/d/14tLl-MOoyxdd-RS3T3kc5LWFhYuTlGxBdtEiybYmUsE/edit",
   folder: "https://drive.google.com/drive/folders/1DavYZsWm8bd3MOQTQ2JsfkD18zBHxf4k",
   chapters: [
+    { ch: 2, title: "Cells", pages: "pp.34–41", url: "lessons/BIO-02-cells.html" },
+    { ch: 7, title: "Human nutrition", pages: "pp.126–146", url: "lessons/BIO-07-human-nutrition.html" },
     { ch: 17, title: "Variation and selection", pages: "pp.347–363", url: "lessons/BIO-17-variation-and-selection.html" },
     { ch: 18, title: "Organisms and their environment", pages: "pp.370–391", url: "lessons/BIO-18-organisms-and-environment.html" }
   ]
