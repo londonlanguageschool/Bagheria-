@@ -1,1 +1,1669 @@
-{}
+{
+"PREP-4A-4B": {
+"_lesson": {
+"booklet": "Sequence: recap → opinion → grammar form (guided discovery) → use (timeline) → controlled practice → memory game → question forms → freer game → second vocabulary point → race → reflection.\n• pp.50–55 Warmers/vocabulary – team recap of last lesson's words (slide 1).\n• pp.18–19 Speaking ideas – opinion task with reasons (slide 2); interviews in the Alibi game (slide 8).\n• pp.10–11 Timelines + CCQs – past continuous form/use (slides 3–4).\n• pp.22–23 Instructions – demo item, numbered steps, ICQs.\n• pp.42–49 Review games – What's missing-style memory game with the full picture first (slide 6), race (slide 10).\n• pp.16–17 Active listening – detectives listen for differences (slide 8).\n• pp.40–41 Checking answers – reasons with answers, teams, tap-reveal."
+},
+"1": {
+"who": "Two teams",
+"make": "explain 5 words",
+"steps": [
+"Books closed.",
+"Look at the word. Explain it in English.",
+"First team with a good explanation = 1 point."
+],
+"icq": [
+"Can you open your book? (no)"
+],
+"bk": "p.54 Vocabulary activities (Quick-fire quiz) · p.50 don't start cold",
+"model": "helmet → a hard hat that protects your head"
+},
+"2": {
+"who": "Whole class",
+"make": "one opinion + one reason",
+"steps": [
+"Listen to the sentence.",
+"Hands up = agree. Arms crossed = disagree.",
+"Give ONE reason with “because”."
+],
+"icq": [
+"What do you need with your opinion? (a reason)"
+],
+"bk": "p.18 Speaking ideas · p.17 active listening (“Do you agree with what X said?”)",
+"model": "I disagree because girls can play football too."
+},
+"3": {
+"who": "Pairs",
+"make": "one rule",
+"steps": [
+"Read the 4 sentences. Look at the red and underlined words.",
+"With your partner, say what you notice.",
+"Tap to see the rule."
+],
+"icq": [
+"Are you writing or talking? (talking)"
+],
+"bk": "p.23 Eliciting – guided discovery before the rule · p.10 CCQs"
+},
+"4": {
+"who": "Whole class",
+"make": "one example each",
+"steps": [
+"Read use 1.",
+"Think of your own example.",
+"Tap for the book example."
+],
+"icq": [
+"Is the action finished or in progress? (in progress)"
+],
+"bk": "p.10 Timelines – draw it and leave it on the board"
+},
+"5": {
+"who": "Pairs",
+"make": "7 answers + a reason",
+"steps": [
+"Read the example.",
+"Choose the correct form for 2–8.",
+"Say WHY (was / were? -ing?). Tap one at a time."
+],
+"icq": [
+"How many answers do you choose in each sentence? (one – two in 5 and 8)"
+],
+"bk": "p.22 demo first · p.40 answers with reasons"
+},
+"6": {
+"who": "Two teams",
+"make": "5 positive + 5 negative sentences",
+"steps": [
+"Open your book at p.26. Look at the park picture for 30 seconds.",
+"Close your book.",
+"Write what each person was doing: one ✔ and one ✗ sentence."
+],
+"icq": [
+"Can you look at the picture while you write? (no)",
+"How long do you look? (30 seconds)"
+],
+"bk": "pp.44–45 Review activities (What's missing? – the full picture is seen first)"
+},
+"7": {
+"who": "Pairs",
+"make": "6 questions",
+"steps": [
+"Make each question in the past continuous.",
+"Say it to your partner.",
+"Tap to check."
+],
+"icq": [
+"Do the questions start with Was / Were or Did? (Was / Were)"
+],
+"bk": "p.22 instructions · p.18 Press conference – questions prepared for the next game",
+"model": "what / you / do / at 8.30? → What were you doing at 8.30?"
+},
+"8": {
+"who": "2 suspects + class detectives",
+"make": "3 differences = guilty",
+"steps": [
+"Two suspects go outside and agree their story (2 min).",
+"Detectives write 5 questions with was / were + -ing.",
+"Interview suspect 1, then suspect 2.",
+"Find 3 differences → GUILTY!"
+],
+"icq": [
+"Who asks the questions? (the detectives)",
+"How many differences make them guilty? (three)"
+],
+"bk": "p.18 Press conference / interviews · p.17 active listening"
+},
+"9": {
+"who": "Pairs",
+"make": "8 answers (a or b)",
+"steps": [
+"Read the sentence.",
+"Choose a or b for the word in bold.",
+"Tap to check."
+],
+"icq": [
+"Do you need your book? (no – everything is on the screen)"
+],
+"bk": "p.54 Vocabulary · p.11 CCQs",
+"model": "watch: I watch TV / my watch is new"
+},
+"10": {
+"who": "Two teams",
+"make": "8 sentences",
+"steps": [
+"Read one sentence.",
+"Write the missing word(s) from the box. Change the form if necessary.",
+"First correct team = 1 point."
+],
+"icq": [
+"Can you change the word? (yes – e.g. trainer → trainers)"
+],
+"bk": "p.55 Board race / Quick-fire quiz · p.43 games with a language purpose"
+},
+"11": {
+"who": "Pairs, then alone",
+"make": "one answer + 3 thumbs",
+"steps": [
+"Tell your partner what you were doing at 8.00 last night.",
+"Thumbs up / down for each line."
+],
+"icq": [
+"Which tense do you use? (past continuous)"
+],
+"bk": "booklet pp.4–21 set – reflection at the end (exact page not noted)"
+}
+},
+"B1-10A-2": {
+"_lesson": {
+"booklet": "Sequence: homework → retrieval of last lesson → hook → pre-teach words → predict → listen (facts) → memory recall → video → rank & decide (pairs) → personalise (groups) → noticing compound nouns → drill → race → chain game → exit.\n• pp.40–41 Checking answers – homework: pairs only discuss disagreements (slide 1).\n• pp.46–47 Language review – “Answers first” (Jeopardy-style) retrieval (slide 2).\n• pp.22–23 Eliciting – hook question (slide 3).\n• pp.12–13 Target vocabulary – words from the audio pre-taught as matching (slide 4).\n• pp.16–17 Predict the content – decade guessing before the audio (slide 5).\n• pp.10–11 Scanning / note-taking prompts (slide 6).\n• pp.18–19 Speaking ideas – “Current top X” ranking + agree as two pairs (slide 9); listeners ask one question (slide 10).\n• pp.28–29 Word stress – compound nouns stressed on the first noun (slides 11–12); p.41 drills.\n• pp.48–49 + p.55 Games – race and chain (slides 13–14)."
+},
+"1": {
+"who": "Pairs",
+"make": "agree on WB p.68 1a–1d",
+"steps": [
+"Open your Workbook at p.68.",
+"Swap books with your partner.",
+"Talk only about answers you DISAGREE on."
+],
+"icq": [
+"Do you talk about every answer? (no – only the different ones)"
+],
+"bk": "pp.40–41 Checking answers"
+},
+"2": {
+"who": "Two teams",
+"make": "one question per answer (30 sec)",
+"steps": [
+"Read the ANSWER.",
+"Make a QUESTION with who, which, where or whose.",
+"30 seconds. Tap for a model."
+],
+"icq": [
+"Are you writing the answer or the question? (the question)",
+"Which words must the question have? (who / which / where / whose)"
+],
+"bk": "pp.46–49 Language review + Jeopardy (answers first)",
+"model": "Answer: Big Ben → Question: Which famous clock is in London?"
+},
+"3": {
+"who": "Whole class",
+"make": "one guess",
+"steps": [
+"Think for 10 seconds.",
+"Guess: why are London phone boxes red?",
+"Tap for the answer."
+],
+"icq": [
+"Do you know or guess? (guess)"
+],
+"bk": "p.23 Eliciting – a question to start, don't come empty-handed"
+},
+"4": {
+"who": "Pairs",
+"make": "6–8 matches",
+"steps": [
+"These words are in today's listening.",
+"Tap a word, then its meaning.",
+"Tap “Show all answers” to check."
+],
+"icq": [
+"Listening or reading words? (listening)"
+],
+"bk": "pp.12–13 Target vocabulary – pre-teach as a task"
+},
+"5": {
+"who": "Pairs",
+"make": "4 decades",
+"steps": [
+"Look at the 4 designs in your book, p.98.",
+"Guess the decade of each one.",
+"Listen (10.3) and check."
+],
+"icq": [
+"Do you listen first or guess first? (guess first)"
+],
+"bk": "p.17 Predict the content"
+},
+"6": {
+"who": "Alone, then pairs",
+"make": "notes for each design",
+"steps": [
+"Listen to the audio guide (10.4). Make notes with the prompts on p.98.",
+"Compare with a partner.",
+"Listen again. Answer the questions."
+],
+"icq": [
+"Full sentences or notes? (notes)",
+"Alone or with a partner first? (alone)"
+],
+"bk": "p.11 Scanning · pp.12–13 reading/listening support"
+},
+"7": {
+"who": "Two teams",
+"make": "explain each number / word",
+"steps": [
+"Cover your notes!",
+"Say what each number or word means.",
+"First team to explain = 1 point."
+],
+"icq": [
+"Can you look at your notes? (no)"
+],
+"bk": "pp.44–45 Review – recall without notes"
+},
+"8": {
+"who": "Whole class",
+"make": "one new fact",
+"steps": [
+"Watch the video (44 seconds).",
+"Is it the same as the audio guide?",
+"Find ONE new fact."
+],
+"icq": [
+"How many facts do you need? (one new one)"
+],
+"bk": "p.17 Active listening – a task while watching"
+},
+"9": {
+"who": "Pairs, then two pairs",
+"make": "one ranking 1–6 that you agree on",
+"steps": [
+"Pairs: order the 6 Italian icons from 1 (greatest) to 6 (overrated).",
+"Join another pair and compare.",
+"Agree on ONE number 1 – defend it with a relative clause."
+],
+"icq": [
+"Do you need to agree with the other pair? (yes – one number 1)"
+],
+"bk": "p.19 “Current top X” – pairs then fours must agree",
+"model": "The Vespa, which was designed in 1946, is our number 1 because…"
+},
+"10": {
+"who": "Groups of 3",
+"make": "names + reasons",
+"steps": [
+"Write a name or thing for as many prompts as you can (3 minutes).",
+"Tell your group WHY.",
+"Listeners ask one question each time."
+],
+"icq": [
+"What do listeners do? (ask one question)"
+],
+"bk": "pp.16–17 Active listening · pp.8–9 groups of 3"
+},
+"11": {
+"who": "Whole class",
+"make": "the stress rule",
+"steps": [
+"Look at the colours: two nouns = one thing.",
+"Say each one. Which word is stressed?",
+"Tap for the rule."
+],
+"icq": [
+"Which noun is stressed, first or second? (first)"
+],
+"bk": "pp.28–29 Word stress · p.41 choral drill"
+},
+"12": {
+"who": "Pairs",
+"make": "8 compound nouns",
+"steps": [
+"Tap a word from A, then its partner from B.",
+"Listen to 10.5 and check.",
+"Say them: stress on the FIRST noun."
+],
+"icq": [
+"One word or two – does it change the stress? (no – first noun)"
+],
+"bk": "pp.28–31 Word stress activities"
+},
+"13": {
+"who": "Two teams",
+"make": "as many compound nouns as you can (3 min)",
+"steps": [
+"Read the clues.",
+"Write the compound noun.",
+"+1 correct, +1 more for the right stress."
+],
+"icq": [
+"How do you get 2 points? (right word + right stress)"
+],
+"bk": "p.55 Board race · pp.42–43 games with a purpose"
+},
+"14": {
+"who": "Two teams",
+"make": "a chain of compound nouns",
+"steps": [
+"The second word starts the next compound noun.",
+"5 seconds per answer.",
+"No answer or a repeated word = 1 point to the other team."
+],
+"icq": [
+"How long do you have? (5 seconds)"
+],
+"bk": "p.55 word association / chain",
+"model": "phone box → box office → office chair…"
+},
+"15": {
+"who": "Pairs",
+"make": "finish the 3 games",
+"steps": [
+"Open the 10A games page.",
+"Do the word search, matching and quiz."
+],
+"icq": [
+"Alone or in pairs? (pairs)"
+],
+"bk": "pp.44–45 Review activities"
+},
+"16": {
+"who": "Pairs",
+"make": "2 + 1 + 3",
+"steps": [
+"Tell your partner 2 British icons, 1 Italian icon, 3 compound nouns.",
+"Say the compound nouns with the right stress."
+],
+"icq": [
+"How many compound nouns? (three)"
+],
+"bk": "booklet pp.4–21 set – end with reflection (exact page not noted)"
+},
+"17": {
+"who": "Whole class",
+"make": "one reason from someone who disagrees",
+"steps": [
+"Read the opinion.",
+"Agree or no way?",
+"Find one person who disagrees and ask WHY."
+],
+"icq": [
+"Who do you talk to? (someone who disagrees)"
+],
+"bk": "p.18 Speaking ideas · p.17 active listening"
+},
+"18": {
+"who": "Pairs",
+"make": "a 30-second audio guide",
+"steps": [
+"Choose an object in the classroom.",
+"Write a 30-second museum guide with a relative clause.",
+"Read it in a serious museum voice."
+],
+"icq": [
+"How long is it? (30 seconds)"
+],
+"bk": "p.18 1-minute topics / Show and tell"
+}
+},
+"A2B1-4C": {
+"_lesson": {
+"booklet": "Sequence: homework → personal warmer → predict from posts → guess a word's meaning → read gist → read detail → compare → personalise → notice -ed/-ing → practise → mingle (partner change) → team game → grammar discovery → Communication page (info exchange) → pronunciation → video → betting game → debate & decide → reflection.\n• pp.40–41 Checking answers – partner check, betting game (slide 17).\n• pp.18–19 Speaking ideas – Two truths and a lie / questions (slide 2), Surveys (slides 8, 11).\n• pp.16–17 Predict the content (slide 3) · active listening – listeners ask for more information (slide 11).\n• pp.12–13 Reading support – gist before detail; don't need every word (slides 5–6).\n• pp.8–9 Changing partners – the mingle gives the NEW partner for the Communication page (slide 11 → 14).\n• pp.22–23 Eliciting – -ed/-ing rule discovered from the article (slides 9, 13).\n• pp.24–27 Sounds + minimal-pair activities – /e/ /əʊ/ /ʌ/ (slide 15).\n• pp.18–19 + pp.16–17 Venn / “agree on a list” – four-day week debate ends with a re-vote (slide 18)."
+},
+"1": {
+"who": "Pairs",
+"make": "agree on WB p.246 ex.1a",
+"steps": [
+"Swap Workbooks with your partner.",
+"Check ex.1a together.",
+"Say the answer first – then tap."
+],
+"icq": [
+"Do you check your own book or your partner's? (your partner's)"
+],
+"bk": "pp.40–41 Checking answers"
+},
+"2": {
+"who": "Pairs",
+"make": "3 sentences – 1 lie",
+"steps": [
+"Tell your partner 3 things you did last weekend. ONE is a lie.",
+"Your partner asks 2 questions.",
+"Your partner guesses the lie. Swap."
+],
+"icq": [
+"How many lies? (one)",
+"How many questions does your partner ask? (two)"
+],
+"bk": "p.18 Speaking ideas (Questions only / Who am I? style guessing) · p.50 warmers",
+"model": "I went to the beach. I cooked for 10 people. I slept until 2 pm."
+},
+"3": {
+"who": "Pairs, then class vote",
+"make": "2 posts that are true",
+"steps": [
+"Read the 4 posts.",
+"Choose the TWO that are probably true.",
+"Vote: hands up for A, B, C, D."
+],
+"icq": [
+"How many do you choose? (two)"
+],
+"bk": "p.17 Predict the content"
+},
+"4": {
+"who": "Whole class",
+"make": "one guess",
+"steps": [
+"Read the definition of envy.",
+"Read the title.",
+"What does “weekendvy” mean? Guess."
+],
+"icq": [
+"Are you guessing or checking in a dictionary? (guessing)"
+],
+"bk": "p.23 Eliciting"
+},
+"5": {
+"who": "Alone",
+"make": "check your guesses",
+"steps": [
+"Read the article (book p.36).",
+"Were your guesses about the posts right?",
+"You don't need every word."
+],
+"icq": [
+"Do you need to understand every word? (no)"
+],
+"bk": "pp.12–13 Reading support · p.11 scanning"
+},
+"6": {
+"who": "Alone, then pairs",
+"make": "one ending + a reason",
+"steps": [
+"Read again.",
+"Choose the best ending.",
+"Explain your choice to your partner."
+],
+"icq": [
+"How many endings do you choose? (one)"
+],
+"bk": "p.40 Checking answers – explain your answer"
+},
+"7": {
+"who": "Pairs",
+"make": "which posts are lies",
+"steps": [
+"Look at the posts on slide 3 again.",
+"Compare with the top ten lies.",
+"Which posts are probably lies?"
+],
+"icq": [
+"Are you looking for lies or truths? (lies)"
+],
+"bk": "p.16 Venn diagrams – compare two texts"
+},
+"8": {
+"who": "Pairs, then class",
+"make": "3 answers + a class survey",
+"steps": [
+"Answer questions 1–3 with your partner.",
+"Class survey: stand up if you REALLY did one of the top ten last month."
+],
+"icq": [
+"When do you stand up? (if you really did it)"
+],
+"bk": "p.18 Surveys"
+},
+"9": {
+"who": "Whole class",
+"make": "the rule",
+"steps": [
+"Look at the underlined words.",
+"Which word describes how a PERSON feels?",
+"Which describes a THING?"
+],
+"icq": [
+"bored or boring: how you feel? (bored)"
+],
+"bk": "p.23 Eliciting – rule from the text · pp.10–11 CCQs"
+},
+"10": {
+"who": "Alone, then pairs",
+"make": "8 adjectives",
+"steps": [
+"Choose -ed or -ing in each question (book p.37, 2b).",
+"Compare with your partner.",
+"Tap and SAY the adjective."
+],
+"icq": [
+"-ed is for people or things? (people – how they feel)"
+],
+"bk": "p.22 instructions · p.40 partner check first"
+},
+"11": {
+"who": "Mingle – everyone stands",
+"make": "answers from 3 people",
+"steps": [
+"Choose 4 questions from 2b.",
+"Ask 3 different people. Give more information!",
+"Your LAST person is your new partner."
+],
+"icq": [
+"How many people do you ask? (three)",
+"Who is your new partner? (the last person)"
+],
+"bk": "pp.8–9 Changing partners · p.18 Surveys · p.17 ask a follow-up question"
+},
+"12": {
+"who": "Two teams",
+"make": "2 sentences (15 seconds)",
+"steps": [
+"Read the situation.",
+"15 seconds: say one -ed and one -ing sentence.",
+"1 point each. Then tap."
+],
+"icq": [
+"How many sentences? (two – one -ed, one -ing)"
+],
+"bk": "pp.42–43 Games with a language purpose · p.41 competitive drilling"
+},
+"13": {
+"who": "Alone",
+"make": "good / bad + 3 rules",
+"steps": [
+"Read the posts: good or bad weekend? Tap.",
+"Look at the coloured words.",
+"Complete the rules with people, places or things."
+],
+"icq": [
+"Are you writing about people, places or things? (all three)"
+],
+"bk": "p.23 Eliciting – guided discovery"
+},
+"14": {
+"who": "NEW partner (A and B)",
+"make": "find out about your partner's weekend",
+"steps": [
+"Open your book at the Communication page (SB p.37 ex.5 gives the page).",
+"A asks, B answers. Then swap.",
+"Use something, anywhere, nobody… in every answer."
+],
+"icq": [
+"Do you look at your partner's page? (no)",
+"Which words must you use? (something, anywhere, nobody…)"
+],
+"bk": "pp.16–17 Structuring speaking + active listening – information exchange; listener asks one more question · Coursebook Communication page = main speaking task"
+},
+"15": {
+"who": "Whole class",
+"make": "say the sentences",
+"steps": [
+"Listen to the 3 sounds: egg /e/, phone /əʊ/, up /ʌ/.",
+"Which sound is each coloured word?",
+"Say the sentences together, then alone."
+],
+"icq": [
+"How many sounds? (three)"
+],
+"bk": "pp.24–27 Sounds + minimal pairs · p.41 choral then individual"
+},
+"16": {
+"who": "Alone, then pairs",
+"make": "3 facts",
+"steps": [
+"Watch the video (2 minutes).",
+"Write THREE facts.",
+"Compare with your partner."
+],
+"icq": [
+"How many facts? (three)"
+],
+"bk": "p.17 Active listening – a task while watching"
+},
+"17": {
+"who": "Two teams",
+"make": "one answer + a bet",
+"steps": [
+"Choose the right option.",
+"Bet 1, 2 or 3 points.",
+"Right = win the points. Wrong = lose them."
+],
+"icq": [
+"Can you lose points? (yes, if wrong)"
+],
+"bk": "p.40 Checking answers – betting points"
+},
+"18": {
+"who": "Groups of 3",
+"make": "3 reasons + a second vote",
+"steps": [
+"Vote first: a four-day week, yes or no?",
+"Groups of 3: give 3 reasons.",
+"Vote again. Did anyone change their mind?"
+],
+"icq": [
+"How many times do we vote? (twice)"
+],
+"bk": "p.19 “Current top X” – agree as a group · p.16 Venn"
+},
+"19": {
+"who": "Alone, then pairs",
+"make": "1 new thing you can say",
+"steps": [
+"30 seconds: think in silence.",
+"Tell your partner one new thing you can say.",
+"Thumbs up, sideways or down for each line."
+],
+"icq": [
+"Do you speak in the first 30 seconds? (no)"
+],
+"bk": "booklet pp.4–21 set – reflection (exact page not noted)"
+}
+},
+"B2-8B": {
+"_lesson": {
+"booklet": "Sequence: homework → passive review → retrieval → personalise (news feed) → predict → listen gist/detail → jigsaw read + decide which story is fake → notice reporting verbs → Grammar Bank → stress + connected speech → team game → headline vocabulary → discussion → reading → detail → adjectives → video → 3·2·1.\n• pp.40–41 Checking answers – varied (pairs, tap, read aloud).\n• pp.46–47 Language review – passive retrieval (slides 2–3).\n• pp.16–17 Predict the content (slide 5) · active listening.\n• pp.18–19 Speaking ideas – “My topic is the most interesting” / decide which story is fake (slide 7), opinions with a majority vote (slide 19).\n• pp.23 Eliciting – guided discovery of verb patterns (slide 8).\n• pp.28–29 Word stress + pp.32–33 connected speech – linking in “He offered to…” (slides 12–14).\n• p.41 Drills – choral then individual · competitive drilling (slide 15).\n• pp.12–13 Reading support – pre-read headings, then details (slides 21–23).\n• pp.54–55 Vocabulary activities – matching (slides 17–18, 23)."
+},
+"1": {
+"who": "Pairs",
+"make": "agree on WB 8A",
+"steps": [
+"Open your Workbook at 8A.",
+"Swap with your partner and check together.",
+"Ask the teacher about one problem only."
+],
+"icq": [
+"Your book or your partner's? (partner's)"
+],
+"bk": "pp.40–41"
+},
+"2": {
+"who": "Whole class",
+"make": "the form + one use",
+"steps": [
+"Look at the colours.",
+"Say the form.",
+"Why do newspapers use it? Tap."
+],
+"icq": [
+"Is the person doing the action important here? (no)"
+],
+"bk": "pp.46–47 Language review · p.10 CCQs"
+},
+"3": {
+"who": "Pairs",
+"make": "rewrite each sentence",
+"steps": [
+"Read the example.",
+"Rewrite each sentence in the passive.",
+"Tap to check."
+],
+"icq": [
+"Do you change the meaning? (no – only the form)"
+],
+"bk": "p.22 demo first · pp.44–45 review"
+},
+"4": {
+"who": "Pairs",
+"make": "one story + answers",
+"steps": [
+"Look at the feed. Which story would you click on? Why?",
+"Ask your partner the questions."
+],
+"icq": [
+"Do you read the stories now? (no – just choose)"
+],
+"bk": "p.18 Speaking ideas · p.23 eliciting"
+},
+"5": {
+"who": "Pairs",
+"make": "one prediction per headline",
+"steps": [
+"Look at the 2 headlines and photos (p.80).",
+"Guess what each story is about.",
+"Listen (8.11) and check."
+],
+"icq": [
+"Guess first or listen first? (guess first)"
+],
+"bk": "p.17 Predict the content"
+},
+"6": {
+"who": "Pairs",
+"make": "the missing information",
+"steps": [
+"Listen again (8.11).",
+"Complete the information.",
+"Compare with your partner, then tap one by one."
+],
+"icq": [
+"Alone first, then partner? (yes)"
+],
+"bk": "p.11 Scanning · p.40"
+},
+"7": {
+"who": "Pairs (A and B)",
+"make": "tell your story + decide: which is fake?",
+"steps": [
+"A reads one story, B reads the other.",
+"Tell your partner your story – don't read it.",
+"Together decide: which story is fake? Give 2 reasons."
+],
+"icq": [
+"Do you read your story aloud? (no – tell it)",
+"What do you decide together? (which story is fake)"
+],
+"bk": "pp.16–17 Structuring speaking (information exchange) · p.19 “My topic is the most interesting one”"
+},
+"8": {
+"who": "Pairs",
+"make": "6 matches + the pattern after each verb",
+"steps": [
+"Match extracts 1–6 to A–F.",
+"Look at each verb in bold.",
+"What comes after it: to + verb, -ing, or that…?"
+],
+"icq": [
+"How many patterns are you looking for? (three)"
+],
+"bk": "p.23 Eliciting – discovery before the rule"
+},
+"9": {
+"who": "Whole class, then alone",
+"make": "Grammar Bank 8B exercises a–b",
+"steps": [
+"Read the rules on screen together.",
+"Open Grammar Bank 8B p.147.",
+"Do exercise a alone, then b."
+],
+"icq": [
+"Which page? (147)",
+"Alone or in pairs? (alone)"
+],
+"bk": "p.22 instructions · Grammar Bank"
+},
+"10": {
+"who": "Alone, then class",
+"make": "your answers",
+"steps": [
+"Say your answer.",
+"Tap to check.",
+"Read the full sentence aloud."
+],
+"icq": [
+"Do you read the answer or the whole sentence? (whole sentence)"
+],
+"bk": "p.40 Checking answers"
+},
+"11": {
+"who": "Alone, then class",
+"make": "your answers",
+"steps": [
+"Say your answer.",
+"Tap to check.",
+"Read the full sentence aloud."
+],
+"icq": [
+"Do you read the answer or the whole sentence? (whole sentence)"
+],
+"bk": "p.40 Checking answers"
+},
+"12": {
+"who": "Pairs",
+"make": "4 exceptions",
+"steps": [
+"Say each verb.",
+"Most are stressed on the SECOND syllable.",
+"Find the 4 exceptions. Tap (8.13)."
+],
+"icq": [
+"How many exceptions? (four)"
+],
+"bk": "pp.28–29 Word stress (verbs usually stress syllable 2)"
+},
+"13": {
+"who": "Pairs",
+"make": "reported sentences",
+"steps": [
+"Read the example.",
+"Report each sentence with a reporting verb.",
+"Listen (8.14), then cover and say them – link the words!"
+],
+"icq": [
+"Do you change the tense or use a reporting verb? (a reporting verb)"
+],
+"bk": "pp.32–33 Connected speech · p.41 drills",
+"model": "“I'll make some coffee.” → He offered to make some coffee."
+},
+"14": {
+"who": "Whole class",
+"make": "one reported sentence each",
+"steps": [
+"Listen (8.15).",
+"Report each sentence with the verb you hear."
+],
+"icq": [
+"Which verb do you use? (the one you hear)"
+],
+"bk": "p.41 Drills – unpredictable nomination"
+},
+"15": {
+"who": "Groups of 4 (teams)",
+"make": "correct reported sentences",
+"steps": [
+"A says a sentence about their life.",
+"B reports it with a reporting verb.",
+"1 point per correct sentence."
+],
+"icq": [
+"Who reports – A or B? (B)"
+],
+"bk": "p.41 Competitive drilling · pp.42–43 games with a purpose",
+"model": "A: “I'll help you with your homework.” → B: She offered to help me."
+},
+"16": {
+"who": "Pairs",
+"make": "type of news + meanings",
+"steps": [
+"Read the headlines.",
+"Choose: sport, politics, celebrity gossip or business.",
+"What do the bold verbs mean? Tap."
+],
+"icq": [
+"How many choices for each headline? (one)"
+],
+"bk": "p.54 Vocabulary · p.11 CCQs"
+},
+"17": {
+"who": "Pairs",
+"make": "verb matches",
+"steps": [
+"Read the headlines.",
+"Tap a verb, then its meaning.",
+"Check with Vocabulary Bank p.161."
+],
+"icq": [
+"Which page to check? (161)"
+],
+"bk": "pp.54–55 Vocabulary activities"
+},
+"18": {
+"who": "Pairs",
+"make": "2 sets of matches",
+"steps": [
+"Part 1: people in the media.",
+"Part 2: adjectives for news.",
+"Tap a word, then its meaning."
+],
+"icq": [
+"How many parts? (two)"
+],
+"bk": "pp.54–55 Vocabulary activities"
+},
+"19": {
+"who": "Groups of 3–4",
+"make": "the group's majority opinion",
+"steps": [
+"Take turns to ask one question.",
+"Give your opinion and say why.",
+"Find the majority opinion and tell the class."
+],
+"icq": [
+"What do you report to the class? (the majority opinion)"
+],
+"bk": "p.18 Speaking ideas · p.17 active listening"
+},
+"20": {
+"who": "Alone",
+"make": "2 answers",
+"steps": [
+"Read the report on p.82.",
+"Why was Froome “disappointed”?",
+"When did you realise it wasn't serious?"
+],
+"icq": [
+"Alone or in pairs? (alone)"
+],
+"bk": "pp.12–13 Reading support"
+},
+"21": {
+"who": "Alone, then pairs",
+"make": "8 headings",
+"steps": [
+"Read the article on p.83.",
+"Complete each heading with a word from the list.",
+"Compare with your partner."
+],
+"icq": [
+"How many headings? (eight)"
+],
+"bk": "p.11 Scanning – headings first"
+},
+"22": {
+"who": "Pairs",
+"make": "answers for each section",
+"steps": [
+"Read the question.",
+"Find the answer in the section.",
+"Compare with your partner, then tap."
+],
+"icq": [
+"Do you copy whole sentences? (no – short answers)"
+],
+"bk": "pp.12–13 · p.40 partner check first"
+},
+"23": {
+"who": "Pairs",
+"make": "believe it / don't believe it",
+"steps": [
+"Find each adjective in the article.",
+"Decide: believe it or not?",
+"Tap to check."
+],
+"icq": [
+"How many choices? (two – believe or don't believe)"
+],
+"bk": "pp.54–55 Vocabulary"
+},
+"24": {
+"who": "Whole class",
+"make": "the order 1–6 + answers",
+"steps": [
+"Read the 6 ways of delivering news.",
+"Watch and number them in order.",
+"Watch again and answer the questions."
+],
+"icq": [
+"What do you do the first time you watch? (number them)"
+],
+"bk": "p.17 Active listening – a task while watching"
+},
+"25": {
+"who": "Pairs",
+"make": "3 + 2 + 1",
+"steps": [
+"Tell your partner 3 reporting verbs in a sentence.",
+"2 media words.",
+"1 tip to spot fake news."
+],
+"icq": [
+"How many reporting verbs? (three)"
+],
+"bk": "booklet pp.4–21 set – reflection (exact page not noted)"
+}
+},
+"B1-8A-2": {
+"_lesson": {
+"booklet": "Sequence: hook → retrieval of 8A-1 → team race → predict numbers → pre-teach reading words → read and check → jigsaw reading (Communication A p.109 / B p.113 / C p.114) → listen T/F → listen for notes → vote → notice verb patterns → model pitch → prepare → pitch to the Dragons → 3·2·1.\n• p.23 Eliciting + pp.50–51 Warmers – “sell an idea” hook (slide 1).\n• pp.44–47 Language review – revision with steps, team race with reasons (slides 2–3).\n• p.17 Predict the content – guess the numbers (slide 4), T/F guess before listening (slide 8).\n• pp.12–13 Target vocabulary – words pre-taught as matching (slide 5).\n• pp.16–17 Structuring speaking – jigsaw information exchange with the Communication pages; listeners report back (slide 7).\n• pp.40–41 Checking answers – betting on invest / I'm out (slide 7).\n• p.19 Selling freezers to Eskimos + pp.18 Press conference – the pitch and the Dragons' questions (slides 13–14, 16).\n• pp.38–39 Monitoring – note good language during the pitches."
+},
+"1": {
+"who": "Whole class",
+"make": "one idea",
+"steps": [
+"Think for 30 seconds.",
+"What would you sell?",
+"Tell the class in one sentence."
+],
+"icq": [
+"How long do you think? (30 seconds)"
+],
+"bk": "p.23 Eliciting · p.50 warmers"
+},
+"2": {
+"who": "Pairs",
+"make": "meanings + sentences",
+"steps": [
+"A points at a word. B says what it means.",
+"B makes a sentence with it.",
+"Swap."
+],
+"icq": [
+"Who explains first, A or B? (B)"
+],
+"bk": "pp.44–45 Review activities"
+},
+"3": {
+"who": "Two teams",
+"make": "answer + reason",
+"steps": [
+"Read the sentence.",
+"Agree on the answer AND the reason.",
+"First team with both = 1 point."
+],
+"icq": [
+"Do you need the reason to win the point? (yes)"
+],
+"bk": "p.41 Competitive drilling · p.40 answers with reasons"
+},
+"4": {
+"who": "Pairs",
+"make": "4 numbers in the right place",
+"steps": [
+"Books closed.",
+"Read the intro.",
+"Put the 4 numbers in the right place."
+],
+"icq": [
+"Are books open or closed? (closed)"
+],
+"bk": "p.17 Predict the content"
+},
+"5": {
+"who": "Pairs",
+"make": "8 matches",
+"steps": [
+"These words are in the reading.",
+"Tap a word, then its meaning.",
+"Tap “Show all answers” to check."
+],
+"icq": [
+"Reading or listening words? (reading)"
+],
+"bk": "pp.12–13 Target vocabulary"
+},
+"6": {
+"who": "Pairs",
+"make": "9 gaps",
+"steps": [
+"Use the yellow bank – each word once.",
+"Fill gaps 1–9.",
+"Check in the book p.78, then tap each gap."
+],
+"icq": [
+"How many times do you use each word? (once)"
+],
+"bk": "p.22 instructions – bank on the same slide · p.40"
+},
+"7": {
+"who": "Alone, then groups of 3 (A, B, C)",
+"make": "your bet + the real result",
+"steps": [
+"Read the 3 products. Teams bet: INVEST or I'M OUT.",
+"Groups of 3: A reads p.109, B p.113, C p.114.",
+"Tell the others what happened. Don't show your page!",
+"Tap: right bet = 1 point."
+],
+"icq": [
+"Do you show your page to the others? (no – tell them)",
+"Which page is B? (113)"
+],
+"bk": "pp.16–17 information exchange · p.40 betting points"
+},
+"8": {
+"who": "Pairs",
+"make": "T/F for 8 sentences",
+"steps": [
+"Guess T or F first.",
+"Listen (8.9).",
+"Correct the false ones."
+],
+"icq": [
+"Do you guess before or after listening? (before)"
+],
+"bk": "p.17 Predict the content"
+},
+"9": {
+"who": "Alone",
+"make": "notes on 1–6",
+"steps": [
+"Listen once (8.10): what did the fifth Dragon do?",
+"Listen again.",
+"Make notes about 1–6."
+],
+"icq": [
+"First listening: notes or one answer? (one answer)"
+],
+"bk": "p.11 Scanning · listening support"
+},
+"10": {
+"who": "Whole class",
+"make": "a vote",
+"steps": [
+"Vote: a good job or your own business? Hands up!",
+"Listen to the end (8.11)."
+],
+"icq": [
+"Do you vote before or after listening? (before)"
+],
+"bk": "p.17 Predict"
+},
+"11": {
+"who": "Pairs",
+"make": "verbs + reasons",
+"steps": [
+"Find the -ing / to + infinitive in each sentence.",
+"Tap to check.",
+"Say WHY."
+],
+"icq": [
+"Do you only find the verb? (no – say why too)"
+],
+"bk": "p.23 Eliciting – noticing"
+},
+"12": {
+"who": "Pairs",
+"make": "order A–E",
+"steps": [
+"Guess the order of questions A–E.",
+"Listen to the real pitch (8.12).",
+"Check."
+],
+"icq": [
+"How many questions do you order? (five)"
+],
+"bk": "p.17 Predict the content"
+},
+"13": {
+"who": "Pairs",
+"make": "your pitch – 5 answers",
+"steps": [
+"Invent a product (or use one from the book).",
+"Answer the 5 questions in Joe and Jake's order.",
+"Tap for the model."
+],
+"icq": [
+"How many questions do you answer? (five)"
+],
+"bk": "pp.16–17 Structuring speaking – plan before speaking"
+},
+"14": {
+"who": "Groups: 1 pair pitches, the rest are Dragons",
+"make": "a 1-minute pitch / an investment",
+"steps": [
+"Pair: pitch for 1 minute (timer).",
+"Dragons: ask ONE question each.",
+"Dragons: invest € or say “I'm out because…”."
+],
+"icq": [
+"How long is the pitch? (1 minute)",
+"How many questions does each Dragon ask? (one)"
+],
+"bk": "p.19 Selling freezers to Eskimos · p.18 Press conference · pp.38–39 monitor for delayed feedback"
+},
+"15": {
+"who": "Pairs",
+"make": "3 + 2 + 1",
+"steps": [
+"Books closed.",
+"Say 3 business words, 2 things that happened to Joe and Jake, 1 slogan.",
+"Thumbs up / sideways / down."
+],
+"icq": [
+"Can you open your book? (no)"
+],
+"bk": "booklet pp.4–21 set – reflection (exact page not noted)"
+},
+"16": {
+"who": "Pairs",
+"make": "3 advantages + a slogan",
+"steps": [
+"Take a useless product.",
+"3 minutes: find 3 “advantages” and a slogan.",
+"Pitch it. Dragons: don't laugh!"
+],
+"icq": [
+"How many advantages? (three)"
+],
+"bk": "p.19 Selling freezers to Eskimos"
+},
+"17": {
+"who": "Pairs (A and B)",
+"make": "3 questions each",
+"steps": [
+"A interviews B for a job (3 questions).",
+"Then swap."
+],
+"icq": [
+"Who asks first? (A)"
+],
+"bk": "p.18 Press conference or interviews"
+},
+"18": {
+"who": "Whole class",
+"make": "answers to the questions",
+"steps": [
+"Listen to each line of the story.",
+"Answer the questions."
+],
+"icq": [
+"Is this story in the book? (no – our own)"
+],
+"bk": "pp.44–45 Story with target words"
+}
+},
+"B1-8B-1": {
+"_lesson": {
+"booklet": "Sequence: retrieval → who says it? (prediction) → read part 1 (gist) → part 2 (detail) → notice the real words → reported speech rule → backshift → said/told choice → practice → Grammar Bank → oral race → shopping vocabulary → class story → retell → video → 3·2·1.\n• pp.44–45 Review – revision with sentences (slide 2).\n• p.17 Predict the content – customer or shop assistant? (slide 3).\n• pp.12–13 Reading support – gist then detail (slides 4–5).\n• p.23 Eliciting + p.10 timelines – “one step back” in time (slides 6–8).\n• p.41 Drills – oral “report before the narrator” (slide 12).\n• pp.16–17 + pp.18–19 – retell to a partner; Communication page: not on file for 8B-1 (see note).\n• pp.44–45 Story with target words – class story (slides 14–15)."
+},
+"2": {
+"who": "Pairs",
+"make": "one sentence per word",
+"steps": [
+"Say the word or phrase.",
+"Use it in a sentence.",
+"Swap."
+],
+"icq": [
+"How many sentences for each word? (one)"
+],
+"bk": "pp.44–45 Review activities"
+},
+"3": {
+"who": "Pairs",
+"make": "C or SA for each line",
+"steps": [
+"Read each sentence.",
+"Customer (C) or shop assistant (SA)?",
+"Tap to check."
+],
+"icq": [
+"How many choices? (two)"
+],
+"bk": "p.17 Predict the content"
+},
+"4": {
+"who": "Alone",
+"make": "one answer",
+"steps": [
+"Read part 1.",
+"Did the second assistant help Jonathan?"
+],
+"icq": [
+"Do you need every word? (no)"
+],
+"bk": "pp.12–13 Reading support (gist)"
+},
+"5": {
+"who": "Pairs",
+"make": "answers to the questions",
+"steps": [
+"Read part 2.",
+"Answer the questions with your partner.",
+"Tap to check."
+],
+"icq": [
+"Alone first or together? (together)"
+],
+"bk": "pp.12–13 Reading support (detail)"
+},
+"6": {
+"who": "Pairs",
+"make": "the real words",
+"steps": [
+"Read the reported sentence.",
+"Write what he REALLY said.",
+"Tap to check."
+],
+"icq": [
+"Are you writing reported speech or direct speech? (direct)"
+],
+"bk": "p.23 Eliciting – noticing"
+},
+"7": {
+"who": "Whole class",
+"make": "3 rules",
+"steps": [
+"Listen to 8.13 and 8.14.",
+"Read the examples: say / tell, the tense goes back, questions.",
+"Tell your partner one rule. Then check on the screen."
+],
+"icq": [
+"Does the tense go back or stay the same? (back)",
+"Said ME or told ME? (told me)"
+],
+"bk": "p.10 Timelines – “one step back” · p.23 eliciting"
+},
+"8": {
+"who": "Whole class",
+"make": "the reported sentence",
+"steps": [
+"Read the direct speech.",
+"Say the reported sentence.",
+"Click to check."
+],
+"icq": [
+"Do you say it or write it? (say it)"
+],
+"bk": "p.41 Drills – choral then individual"
+},
+"9": {
+"who": "Two teams",
+"make": "the correct option + why",
+"steps": [
+"Read the sentence.",
+"Choose the correct option.",
+"Say WHY."
+],
+"icq": [
+"Do you need a reason? (yes)"
+],
+"bk": "p.40 Checking answers – reasons · p.41 competitive drilling"
+},
+"10": {
+"who": "Alone",
+"make": "reported sentences",
+"steps": [
+"Report each sentence.",
+"Then tap to check."
+],
+"icq": [
+"Alone or in pairs? (alone)"
+],
+"bk": "p.22 instructions"
+},
+"11": {
+"who": "Alone",
+"make": "Grammar Bank a 5–7, b 4–7",
+"steps": [
+"Open Grammar Bank 8B p.147.",
+"Do a 5–7 and b 4–7.",
+"Tap to check."
+],
+"icq": [
+"Which page? (147)",
+"Which numbers in a? (5–7)"
+],
+"bk": "p.22 instructions"
+},
+"12": {
+"who": "Whole class",
+"make": "the reported question – fast!",
+"steps": [
+"Listen to the question.",
+"Report it before the narrator."
+],
+"icq": [
+"Do you report it before or after the narrator? (before)"
+],
+"bk": "p.41 Drill race"
+},
+"13": {
+"who": "Pairs",
+"make": "the difference for each pair",
+"steps": [
+"Read the two words.",
+"Explain the difference to your partner.",
+"Tap to check."
+],
+"icq": [
+"Do you explain in English? (yes)"
+],
+"bk": "p.54 Vocabulary activities · p.11 CCQs"
+},
+"14": {
+"who": "Whole class",
+"make": "answers to the questions",
+"steps": [
+"Read the story.",
+"Answer the teacher's questions."
+],
+"icq": [
+"Is this story in the book? (no – a class story)"
+],
+"bk": "pp.44–45 Story with target words"
+},
+"15": {
+"who": "Pairs",
+"make": "the story retold",
+"steps": [
+"Use the prompts.",
+"Retell the story to your partner.",
+"Swap halfway."
+],
+"icq": [
+"Do you read or tell it? (tell it)"
+],
+"bk": "pp.16–17 active listening – partner checks the prompts are used"
+},
+"16": {
+"who": "Whole class",
+"make": "reported sentences",
+"steps": [
+"Watch Phil at the hotel.",
+"Report what they said."
+],
+"icq": [
+"Direct or reported speech? (reported)"
+],
+"bk": "p.17 Active listening – a task while watching"
+},
+"17": {
+"who": "Pairs",
+"make": "3 + 2 + 1",
+"steps": [
+"Books closed.",
+"Tell your partner what you remember."
+],
+"icq": [
+"Books open or closed? (closed)"
+],
+"bk": "booklet pp.4–21 set – reflection"
+},
+"18": {
+"who": "Whole class",
+"make": "thumbs",
+"steps": [
+"Read each line.",
+"Thumbs up or down."
+],
+"icq": [
+"How do you answer? (thumbs)"
+],
+"bk": "booklet pp.4–21 set – reflection"
+},
+"20": {
+"who": "Pairs, then a new partner",
+"make": "reported answers",
+"steps": [
+"Ask your partner the questions.",
+"Find a new partner.",
+"Report your first partner's answers."
+],
+"icq": [
+"Who do you report to? (a new partner)"
+],
+"bk": "pp.8–9 Changing partners · p.18 interviews"
+},
+"21": {
+"who": "Whole class",
+"make": "Italian word",
+"steps": [
+"Say it in Italian.",
+"Click to check."
+],
+"icq": [
+"English or Italian? (Italian)"
+],
+"bk": "Section A – strategic Italian"
+}
+},
+"EFE-4C": {
+"_lesson": {
+"booklet": "Sequence (A1/A2): retrieval → months + stress → frequency expressions → adverbs scale → read → rule → Grammar Bank → /h/ sound → personalise → read → make two lists → video T/F → reflection → survey game.\n• pp.44–45 Review – recap (slide 2).\n• pp.28–29 Word stress – months stressed on syllable 2 (slide 3).\n• pp.54–55 Vocabulary – matching, 100% → 0% scale (slides 4–5).\n• p.10 CCQs + p.23 eliciting – adverb position rule (slide 7).\n• pp.26–27 Sound activities – silent h (slide 9).\n• pp.16–17 Structuring speaking – two lists / Venn (slide 12).\n• p.18 Surveys / Find someone who (slide 17).\nLanguage: short A1/A2 instructions, Italian on IT."
+},
+"2": {
+"who": "Pairs",
+"make": "one sentence per word",
+"steps": [
+"Say the word.",
+"Make a sentence.",
+"Swap."
+],
+"icq": [
+"How many sentences for each word? (one)"
+],
+"bk": "pp.44–45 Review"
+},
+"3": {
+"who": "Whole class",
+"make": "12 months + stress",
+"steps": [
+"Complete the months.",
+"Say them.",
+"Which 5 are stressed on the 2nd syllable?"
+],
+"icq": [
+"How many are stressed on the 2nd syllable? (five)"
+],
+"bk": "pp.28–29 Word stress"
+},
+"4": {
+"who": "Whole class",
+"make": "say the expression",
+"steps": [
+"Look at the picture or prompt.",
+"Say the expression.",
+"Click to check."
+],
+"icq": [
+"Do you say it or write it? (say it)"
+],
+"bk": "p.41 Drills – choral then individual"
+},
+"5": {
+"who": "Pairs",
+"make": "matches + order",
+"steps": [
+"Match the sentences.",
+"Put the adverbs in order: 100% → 0%."
+],
+"icq": [
+"Which adverb is 100%? (always)"
+],
+"bk": "pp.54–55 Vocabulary · p.11 CCQs"
+},
+"6": {
+"who": "Pairs",
+"make": "one answer",
+"steps": [
+"Read the text.",
+"Are teenagers in Italy similar? Yes or no – why?"
+],
+"icq": [
+"How many reasons? (one)"
+],
+"bk": "pp.12–13 Reading support"
+},
+"7": {
+"who": "Whole class",
+"make": "the rule",
+"steps": [
+"Put the adverb in the right place.",
+"Say it.",
+"Click to check."
+],
+"icq": [
+"Before or after “be”? (after)",
+"Before or after other verbs? (before)"
+],
+"bk": "p.23 Eliciting · p.10 CCQs"
+},
+"8": {
+"who": "Alone",
+"make": "Grammar Bank b",
+"steps": [
+"Open Grammar Bank 4C p.131.",
+"Do exercise b.",
+"Click to check."
+],
+"icq": [
+"Which page? (131)",
+"Alone or pairs? (alone)"
+],
+"bk": "p.22 instructions"
+},
+"9": {
+"who": "Pairs",
+"make": "the silent h + the sentences",
+"steps": [
+"Listen.",
+"Where is h NOT pronounced?",
+"Practise the sentences with your partner."
+],
+"icq": [
+"Do you say the h in “hour”? (no)"
+],
+"bk": "pp.26–27 Sound activities"
+},
+"10": {
+"who": "Pairs",
+"make": "3 true sentences",
+"steps": [
+"Use a verb phrase + an adverb or expression.",
+"Make 3 TRUE sentences about you.",
+"Tell your partner."
+],
+"icq": [
+"Are the sentences true or invented? (true)"
+],
+"bk": "p.22 demo first",
+"model": "I usually have breakfast at 7. I never cook on Mondays."
+},
+"11": {
+"who": "Pairs",
+"make": "2 answers",
+"steps": [
+"Read the text.",
+"What are the Blue Zones?",
+"How old are Alexis and María? Guess."
+],
+"icq": [
+"How many questions? (two)"
+],
+"bk": "p.17 Predict · pp.12–13 reading support"
+},
+"12": {
+"who": "Pairs",
+"make": "two lists",
+"steps": [
+"Make two lists: FOOD and EXERCISE.",
+"What do people in Blue Zones eat and do?",
+"Compare with another pair."
+],
+"icq": [
+"How many lists? (two)"
+],
+"bk": "p.16 Visual organisers – two columns / Venn"
+},
+"13": {
+"who": "Alone",
+"make": "T/F + corrections",
+"steps": [
+"Watch the video.",
+"True or false?",
+"Correct the false sentences."
+],
+"icq": [
+"What do you do with false sentences? (correct them)"
+],
+"bk": "p.17 Active listening – task while watching"
+},
+"14": {
+"who": "Pairs",
+"make": "3 + 2 + 1",
+"steps": [
+"Books closed.",
+"Tell your partner what you remember."
+],
+"icq": [
+"Books open or closed? (closed)"
+],
+"bk": "booklet pp.4–21 set – reflection"
+},
+"15": {
+"who": "Whole class",
+"make": "thumbs",
+"steps": [
+"Read each line.",
+"Thumbs up or down."
+],
+"icq": [
+"How do you answer? (thumbs)"
+],
+"bk": "booklet pp.4–21 set"
+},
+"17": {
+"who": "Whole class – stand up",
+"make": "one name for each line",
+"steps": [
+"Stand up.",
+"Ask: How often do you…?",
+"Write a name for each line."
+],
+"icq": [
+"How many names for each line? (one)"
+],
+"bk": "p.18 Surveys / Find someone who"
+}
+}
+}
