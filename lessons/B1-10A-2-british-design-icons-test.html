@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>B1 10A-2 test lesson – LLS</title><meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="lesson.css?v=18"><style>
+#main.test-zoom .tag,#main.test-zoom .mode,#main.test-zoom .pg,#main.test-zoom .ref{font-size:calc(.78rem * var(--test-scale))}
+#main.test-zoom h2{font-size:calc(clamp(30px,3vw,54px) * var(--test-scale))}
+#main.test-zoom :is(.inst,.body){font-size:calc(clamp(18px,1.35vw,25px) * var(--test-scale));overflow-wrap:anywhere}
+#main.test-zoom :is(.qa.c2,.qa.c3,.body.haspic,.match){grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr))}
+.test-pics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:.5em;margin:.55em 0}
+.test-pics figure{margin:0;padding:.45em;background:var(--mist);border-radius:16px;text-align:center}
+.test-pics svg{display:block;width:100%;height:100px}
+.test-help{background:var(--mist);padding:.6em .8em;border-radius:12px;margin:.65em 0}
+.test-help summary{cursor:pointer;font-weight:700}
+.test-quiz{margin:.5em 0}.test-quiz button{margin:.15em}.test-quiz button.ok{background:var(--ok);color:white}
+.test-quiz button.no{background:#ffdfdf;color:#871616}.test-quiz [role=status]{min-height:1.3em;font-weight:700}
+</style></head><body>
+<p style="padding:20px">Loading lesson…</p>
+<script src="../tension-clock.js?v=1"></script>
+<script>
+/* LLS lesson player. A lesson file defines LESSON = {code, title, book, slides:[...]}
+   and calls LLS.start(LESSON). Each slide: {stage, title, mode, min, inst, it, ref, body, note}
+   Anything with class "r" in body is hidden and revealed one at a time (→ / space / click). */
+(function(){
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- helpers used by lesson files ---------- */
+const H={
+  // [[q,a],...]  opts: {cols:2|3, start:1, nonum:true, stack:true}
+  qa(list,o={}){let n=o.start||1;return `<ol class="qa ${o.cols?'c'+o.cols:''} ${o.stack?'stack':''}">${list.map(([q,a])=>`<li>${o.nonum?'':`<span class="n">${n++}</span>`}<span class="q">${q}</span>${a!=null?`<span class="a r">${a}</span>`:''}</li>`).join('')}</ol>`},
+  cards(list){return `<div class="cards">${list.map(([q,a])=>`<div class="card"><div class="q">${q}</div>${a!=null?`<span class="a r">${a}</span>`:''}</div>`).join('')}</div>`},
+  boxes(list){return `<div class="boxes">${list.map(b=>`<div class="box ${b.c||''}">${b.h?`<h3>${b.h}</h3>`:''}${b.html||''}</div>`).join('')}</div>`},
+  chips(list){return `<div class="chips">${list.map(c=>`<span class="chip">${c}</span>`).join('')}</div>`},
+  video(id,{start=0,end=0,label='',after=''}={}){
+    const url=`https://www.youtube.com/watch?v=${id}${start?`&t=${start}s`:''}`;
+    return `<div class="vid"><div class="frame" data-yt="${id}" data-s="${start}" data-e="${end}"><button class="play">▶ Play video here</button></div><div><p><b>${label}</b></p><p><a href="${url}" target="_blank" rel="noopener">Open on YouTube instead</a></p>${after}</div></div>`},
+  audio(dir,track,label=''){return `<div class="aud" data-aud><button class="disc" aria-label="Play audio ${track}"><span class="lab">▶</span></button><div class="ameta"><b>🎧 ${label||('Audio '+track)}</b><div class="abar"><i></i></div><div class="atime"><span class="cur">0:00</span> / <span class="dur">–:––</span></div><div class="actl"><button data-j="restart" title="Start again" aria-label="Start again">⏮</button><button data-j="-5" title="Back 5 seconds" aria-label="Back 5 seconds">⏪ 5s</button><button data-j="5" title="Forward 5 seconds" aria-label="Forward 5 seconds">5s ⏩</button></div><div class="speeds"><button class="on" data-src="audio/${dir}/${track}.mp3" data-rate="1">Normal</button><button data-src="audio/${dir}/${track}.mp3" data-rate="0.85">Slow</button><button data-src="audio/${dir}/${track}-slow.mp3" data-rate="1" data-fb="0.72">Slower</button></div></div><audio preload="metadata" src="audio/${dir}/${track}.mp3"></audio></div>`},
+  img(src,alt,w=''){return `<img class="pic" src="${src}" alt="${alt}" style="${w?`max-width:${w}`:''}">`},
+  // newspaper cutting / social post look for headlines
+  news(h,{kind='paper',src='',sub=''}={}){return kind==='post'?`<div class="post"><div class="ph">📰 ${src||'News'} <span>· 2h</span></div><div class="pt">${h}</div>${sub?`<div class="ps">${sub}</div>`:''}<div class="pf">♡ 1.2k  💬 340  ↗ Share</div></div>`:`<div class="paper"><div class="pm">${src||'THE DAILY NEWS'}</div><div class="pt">${h}</div>${sub?`<div class="ps">${sub}</div>`:''}</div>`},
+  // tap a word, then its meaning; [[word, meaning],...]
+  match(pairs,{seed=3}={}){const idx=pairs.map((_,i)=>i);let x=seed;for(let i=idx.length-1;i>0;i--){x=(x*9301+49297)%233280;const j=x%(i+1);[idx[i],idx[j]]=[idx[j],idx[i]]}
+    return `<div class="match" data-match><div>${pairs.map((p,i)=>`<button class="mw" data-k="${i}"><b>${'ABCDEFGHIJKL'[i]}</b> ${p[0]}</button>`).join('')}</div><div>${idx.map(i=>`<button class="md" data-k="${i}">${pairs[i][1]}</button>`).join('')}</div></div><button class="btn mshow" style="background:var(--ink);margin-top:8px">Show all answers</button>`},
+  steps(list){return `<ol class="steps">${list.map(x=>`<li>${x}</li>`).join('')}</ol>`},
+  deck(){return `<div class="deck"><div class="cardbig"></div><div class="ctl"><button class="btn" data-a="next">Next card →</button><button class="btn" data-a="hide">Hide / show</button><button class="btn" data-a="mix">Shuffle</button></div><div class="cnt help"></div></div>`},
+  strip(t){return `<div class="note-strip">${t}</div>`},
+  warn(t){return `<div class="warn">⚠ ${t}</div>`}
+};
+
+/* ---------- instructions + teacher notes (16 Dec) ---------- */
+function instHTML(s){
+  const it=s.it?`<div class="it">🇮🇹 ${s.it}</div>`:'';
+  if(!s.steps)return s.inst?`<div class="inst">${s.inst}${it}</div>`:'';
+  const who=s.who||s.mode||'';
+  return `<div class="inst task"><div class="tline">${who?`<span>👥 ${who}</span>`:''}${s.min?`<span>⏱ ${s.min} min</span>`:''}${s.make?`<span>✏️ ${s.make}</span>`:''}</div><ol class="isteps">${s.steps.map(x=>`<li>${x}</li>`).join('')}</ol>${s.model?`<div class="model"><b>👀 Example</b> ${s.model}</div>`:''}${it}</div>`;
+}
+function notesText(s,i){
+  const out=[];
+  if(s.icq)out.push('❓ CHECK BEFORE THEY START (ask, don\'t say "Do you understand?"): '+[].concat(s.icq).join('  ·  '));
+  if(s.bk)out.push('📘 EFL booklet: '+s.bk);
+  if(s.tnote)out.push('🧑‍🏫 '+s.tnote);
+  if(s.note)out.push(s.note);
+  if(i===0&&window.__LLS_BOOKLET)out.push('📘 BOOKLET MAP FOR THIS LESSON\n'+window.__LLS_BOOKLET);
+  return out.join('\n\n')||'No notes for this slide.';
+}
+
+/* ---------- player ---------- */
+function start(L){
+  /* 16 Dec (Cole): student instructions = numbered steps + who / time / what to produce; ICQ, EFL-booklet
+     pages and teacher-only notes stay in Notes. Overlay per slide from window.LLS_UX (tools/lessons-src/ux.json). */
+  { const X=window.LLS_UX||{}; if(X._lesson){L.booklet=L.booklet||X._lesson.booklet} L.slides.forEach((sl,i)=>{const o=X[i+1];if(o)Object.assign(sl,o)}); }
+  if(location.hash==='#review')return review(L);
+  document.title=`${L.code} ${L.title} – LLS lesson`;
+  window.__LLS_BOOKLET=L.booklet||'';
+  { const t=new URLSearchParams(location.search).get('t')||L.theme||window.LLS_DEFAULT_THEME||''; if(t&&t!=='classic')document.body.classList.add('t-'+t); }
+  const key='lls_lesson_'+L.code;
+  document.body.classList.add('gs');
+  document.body.innerHTML=`
+  <div class="show">
+   <div class="side l" id="sideL"></div>
+   <div class="centre">
+    <div class="marquee"><span class="badge"><img src="lls-logo.png" alt="London Language School"></span><span class="code">${esc(L.code)}</span><span class="ltitle">${esc(L.title)}</span><span class="book">${esc(L.book)}</span><span class="dots" id="dots"></span></div>
+    <main class="screen" id="main"></main>
+    <div class="foot">
+      <button class="pill tadj" id="tminus" title="1 minute less (−)" aria-label="One minute less">−</button><button class="clock" id="clock" title="Start / pause timer (T)">0:00</button><button class="pill tadj" id="tplus" title="1 minute more (+)" aria-label="One minute more">+</button><button class="pill" id="tset" title="Choose the time for this activity">⏱ Set</button><button class="pill" id="treset" title="Reset timer" aria-label="Reset timer">↺</button><button class="pill" id="tmute" title="Lesson sounds on/off" aria-label="Lesson sounds on or off">🔊</button>
+      <span class="pos" id="pos"></span>
+      <span class="sp"></span>
+      ${L.italian?'<button class="pill" id="itb" title="Italian instructions (I)">IT</button>':''}
+      <button class="pill" id="textzoom" type="button" aria-label="Text size, 100 percent" title="Increase slide text size">A+ 100%</button><button class="pill" id="teamsb" title="Number of teams and their names">👥 Teams</button>
+      <button class="pill" id="notesb" title="Teacher notes (N)">Notes</button>
+      <button class="pill" id="menub" title="All slides (M)" aria-label="All slides">☰</button>
+      <button class="pill" id="fsb" title="Full screen (F)" aria-label="Full screen">⛶</button>
+      ${L.plan||L.bio||L.conv?'<button class="pill stop" id="stopb" title="Save where you stopped">⏸ I stopped here</button>':''}
+      <button class="nav" id="prev" aria-label="Back">‹</button><button class="nav" id="next" aria-label="Next">›</button>
+    </div>
+   </div>
+   <div class="side r" id="sideR"></div>
+  </div>
+  <div class="notes" id="notes"></div>
+  <i id="bar" hidden></i>
+  <div class="menu" id="menu"><ol>${L.slides.map((s,i)=>`<li><button data-go="${i}"><b>${i+1}</b>${esc(s.stage||'')} – ${s.title}</button></li>`).join('')}</ol></div>`;
+  const $=s=>document.getElementById(s);
+  let cur=0,hidden=[];
+
+  /* timer */
+  let left=0,run=null;
+  const show=()=>{$('clock').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
+  const stop=()=>{clearInterval(run);run=null};
+  const T=window.LLSTension;
+  // Two distinct classroom cues, using the same mute control as the countdown.
+  let fxContext=null,lastCorrect=-Infinity;
+  function lessonAudio(){
+    if(T&&T.muted())return null;
+    try{
+      if(T)return T.unlock();
+      if(!fxContext)fxContext=new (window.AudioContext||window.webkitAudioContext)();
+      if(fxContext.state==='suspended')fxContext.resume().catch(()=>{});
+      return fxContext;
+    }catch(e){return null}
+  }
+  function playCue(a,notes){
+    if(!a)return;
+    const start=a.currentTime+.015;
+    for(const [offset,duration,type,from,to,level] of notes){
+      const t=start+offset, o=a.createOscillator(), g=a.createGain();
+      o.type=type;
+      o.frequency.setValueAtTime(from,t);
+      if(to!==from)o.frequency.exponentialRampToValueAtTime(to,t+duration*.8);
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(level,t+.018);
+      g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+      o.connect(g);g.connect(a.destination);
+      o.onended=()=>{o.disconnect();g.disconnect()};
+      o.start(t);o.stop(t+duration+.01);
+    }
+  }
+  const beep=()=>playCue(lessonAudio(),[
+    [0,.21,'sawtooth',260,198,.105],[0,.35,'triangle',135,83,.20],
+    [.24,.21,'sawtooth',260,198,.105],[.24,.35,'triangle',135,83,.18],
+    [.52,.95,'sawtooth',220,105,.085],[.52,.98,'triangle',150,62,.27],[.53,.5,'triangle',550,180,.12]
+  ]);
+  function correctCue(){
+    const a=lessonAudio();
+    if(!a||a.currentTime-lastCorrect<.22)return;
+    lastCorrect=a.currentTime;
+    playCue(a,[[0,.19,'sine',523.25,523.25,.09],[.075,.23,'sine',659.25,659.25,.09],
+      [.15,.35,'sine',783.99,783.99,.12],[.15,.31,'sine',1046.5,1046.5,.045]]);
+  }
+  const sizes=[100,125,150,175]; let zoomStep=0;
+  $('textzoom').onclick=()=>{zoomStep=(zoomStep+1)%sizes.length;const z=sizes[zoomStep];
+    $('main').style.setProperty('--test-scale',z/100);$('main').classList.toggle('test-zoom',z!==100);
+    $('textzoom').textContent='A+ '+z+'%';$('textzoom').setAttribute('aria-label','Text size, '+z+' percent. Click to change.');};
+  const tense=()=>$('clock').classList.toggle('lls-tense',!!run&&left>0&&left<=30);
+  const setT=m=>{stop();left=Math.round((m||0)*60);$('clock').classList.remove('end');show();tense()};
+  /* 15 Dec (Cole): the teacher decides the timing. − / + change it by a minute (also while it runs),
+     ⏱ Set picks any time, and the chosen time can be kept for that slide (this browser, this lesson). */
+  const TMK='lls_tmin_'+L.code;
+  let tmine={};try{tmine=JSON.parse(localStorage.getItem(TMK)||'{}')||{}}catch(e){tmine={}}
+  const slideMin=i=>tmine[i]!=null?tmine[i]:L.slides[i].min;
+  const fmtM=m=>{const s=Math.round(m*60);return s%60?`${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`:`${s/60} min`};
+  const headTime=()=>{const el=document.querySelector('#main .head .mode .tm');if(el){const m=slideMin(cur);el.textContent=m?` · ${fmtM(m)}${tmine[cur]!=null?' ✎':''}`:''}};
+  const adjT=d=>{left=Math.max(0,left+d*60);if(left>0)$('clock').classList.remove('end');if(left===0&&run){stop()}show();tense()};
+  const saveMine=(i,m)=>{if(m==null)delete tmine[i];else tmine[i]=m;try{localStorage.setItem(TMK,JSON.stringify(tmine))}catch(e){}headTime()};
+  function setBox(){
+    const d=document.createElement('div');d.className='menu on';
+    const now=left>0?left:Math.round((slideMin(cur)||3)*60),book=L.slides[cur].min;
+    d.innerHTML=`<div class="stopbox tsetbox"><h3>⏱ Time for this activity</h3>
+      <div class="ctl tpre">${[1,2,3,4,5,6,8,10,12,15,20].map(n=>`<button class="btn ghost" data-m="${n}">${n}</button>`).join('')}</div>
+      <p class="tcustom"><label>Minutes <input type="number" min="0" max="90" step="1" id="tsm" value="${Math.floor(now/60)}"></label> <label>Seconds <input type="number" min="0" max="59" step="5" id="tss" value="${now%60}"></label></p>
+      <label class="eh"><input type="checkbox" id="tkeep" checked> <span>Use this time for slide ${cur+1} next time too</span></label>
+      <p class="help">${book?`Lesson plan suggests ${fmtM(book)}.`:'The lesson plan has no time for this slide.'}${tmine[cur]!=null?' You changed it before.':''}</p>
+      <div class="ctl"><button class="btn" data-ok="1">Set</button><button class="btn" data-ok="go">Set and start ▶</button>${tmine[cur]!=null&&book?`<button class="btn ghost" data-book="1">Back to ${fmtM(book)}</button>`:''}<button class="btn ghost" data-x="1">Cancel</button></div></div>`;
+    document.body.appendChild(d);
+    const sm=d.querySelector('#tsm'),ss=d.querySelector('#tss');
+    const apply=startIt=>{const sec=Math.max(0,Math.min(90*60,(parseInt(sm.value)||0)*60+(parseInt(ss.value)||0)));if(!sec)return;const m=sec/60;
+      if(d.querySelector('#tkeep').checked)saveMine(cur,m);setT(m);d.remove();if(startIt)toggleT()};
+    d.onclick=e=>{
+      if(e.target===d||e.target.closest('[data-x]')){d.remove();return}
+      const p=e.target.closest('[data-m]');if(p){sm.value=p.dataset.m;ss.value=0;d.querySelectorAll('[data-m]').forEach(b=>b.classList.toggle('on',b===p));return}
+      if(e.target.closest('[data-book]')){saveMine(cur,null);setT(book);d.remove();return}
+      const ok=e.target.closest('[data-ok]');if(ok)apply(ok.dataset.ok==='go');
+    };
+    d.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')apply(false);if(e.key==='Escape')d.remove()};
+    setTimeout(()=>{sm.focus();sm.select()},50);
+  }
+  const toggleT=()=>{if(run){stop();tense();return}if(left<=0)setT(slideMin(cur)||3);lessonAudio();run=setInterval(()=>{left--;show();if(T)T.tick(left);if(left<=0){stop();$('clock').classList.add('end');beep()}tense()},1000);tense()};
+  const muteIcon=()=>{const b=$('tmute');if(b)b.textContent=T&&T.muted()?'🔇':'🔊'};
+  if($('tmute')){if(!T)$('tmute').hidden=true;else{$('tmute').onclick=()=>{T.toggleMute();muteIcon()};muteIcon()}}
+  $('clock').onclick=toggleT;$('treset').onclick=()=>setT(slideMin(cur));
+  $('tminus').onclick=()=>adjT(-1);$('tplus').onclick=()=>adjT(1);$('tset').onclick=setBox;
+
+  /* scores – 2 to 6 teams, names set by the teacher (kept for this lesson in this tab only) */
+  const TK='lls_teams_'+L.code, LET='ABCDEF';
+  let teams;
+  try{teams=JSON.parse(sessionStorage.getItem(TK)||'null')}catch(e){teams=null}
+  if(!Array.isArray(teams)||teams.length<2)teams=[{n:'Team A',s:0},{n:'Team B',s:0}];
+  const saveTeams=()=>{try{sessionStorage.setItem(TK,JSON.stringify(teams))}catch(e){}};
+  function drawTeams(){
+    const many=teams.length>2;
+    const pod=(t,i)=>`<div class="pod t${i}${many?' sm':''}"><div class="name" title="${esc(t.n)}">${esc(t.n)}</div><div class="num" id="sc${i}">${t.s}</div><div class="pm"><button data-t="${i}" data-d="-1" aria-label="${esc(t.n)} minus one">−</button><button data-t="${i}" data-d="1" aria-label="${esc(t.n)} plus one">+</button></div>${many?'':'<div class="base"></div>'}</div>`;
+    $('sideL').innerHTML=teams.map(pod).filter((_,i)=>i%2===0).join('');
+    $('sideR').innerHTML=teams.map(pod).filter((_,i)=>i%2===1).join('');
+    document.querySelectorAll('.side .pm button').forEach(b=>b.onclick=()=>add(+b.dataset.t,+b.dataset.d));
+    document.querySelectorAll('#main .give').forEach(g=>g.outerHTML=giveHTML());
+  }
+  const giveHTML=()=>`<span class="give">${teams.map((t,i)=>`<button data-t="${i}" class="t${i}" title="Point to ${esc(t.n)}">+${esc(LET[i])}</button>`).join('')}</span>`;
+  const add=(t,d)=>{if(!teams[t])return;teams[t].s=Math.max(0,teams[t].s+d);saveTeams();const el=$('sc'+t);el.textContent=teams[t].s;if(d>0){el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump')}};
+  document.addEventListener('click',e=>{const g=e.target.closest('.give button');if(!g)return;e.stopPropagation();add(+g.dataset.t,1);g.parentNode.querySelectorAll('button').forEach(x=>x.classList.add('done'))},true);
+  $('teamsb').onclick=()=>{
+    const d=document.createElement('div');d.className='menu on';
+    const rows=n=>Array.from({length:n},(_,i)=>`<label class="trow"><span class="sw t${i}">${LET[i]}</span><input data-i="${i}" maxlength="18" value="${esc((teams[i]&&teams[i].n)||'Team '+LET[i])}"></label>`).join('');
+    d.innerHTML=`<div class="stopbox teambox"><h3>👥 Teams</h3><p>How many teams?</p><div class="ctl tcount">${[2,3,4,5,6].map(n=>`<button class="btn${n===teams.length?' on':''}" data-n="${n}">${n}</button>`).join('')}</div><p>Names <span class="help">(short names fit best)</span></p><div class="tnames">${rows(teams.length)}</div><div class="ctl"><button class="btn" data-ok="1">Save</button><button class="btn ghost" data-zero="1">Scores to 0</button><button class="btn ghost" data-x="1">Cancel</button></div></div>`;
+    document.body.appendChild(d);
+    let n=teams.length;
+    d.onclick=e=>{
+      if(e.target===d||e.target.closest('[data-x]')){d.remove();return}
+      const c=e.target.closest('[data-n]');
+      if(c){const cur=[...d.querySelectorAll('.tnames input')].map(x=>x.value);n=+c.dataset.n;d.querySelectorAll('.tcount .btn').forEach(b=>b.classList.toggle('on',b===c));d.querySelector('.tnames').innerHTML=rows(n);d.querySelectorAll('.tnames input').forEach((x,i)=>{if(cur[i]!=null)x.value=cur[i]});return}
+      if(e.target.closest('[data-zero]')){teams.forEach(t=>t.s=0);saveTeams();drawTeams();d.remove();return}
+      if(e.target.closest('[data-ok]')){const names=[...d.querySelectorAll('.tnames input')].map((x,i)=>x.value.trim()||'Team '+LET[i]);teams=names.map((nm,i)=>({n:nm,s:(teams[i]&&teams[i].s)||0}));saveTeams();drawTeams();d.remove()}
+    };
+    d.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')d.querySelector('[data-ok]').click();if(e.key==='Escape')d.remove()};
+    setTimeout(()=>{const f=d.querySelector('.tnames input');if(f)f.focus()},50);
+  };
+  drawTeams();
+
+  /* slide render */
+  function render(i,fromEnd){
+    document.querySelectorAll('#main audio').forEach(a=>{try{a.pause()}catch(e){}});
+    cur=Math.max(0,Math.min(L.slides.length-1,i));
+    const s=L.slides[cur];
+    /* layout variety (Cole 14 Dec): 4 looks in turn, never the same twice in a row; a slide can pick one with look:0-3 */
+    { const m=$('main'),v=s.look!=null?s.look:(cur%4); m.className='screen v'+v; }
+    /* 14 Dec (Cole: "the whole page, not just the box"): the whole studio changes colour with the activity */
+    { const t=((s.stage||'')+' '+(s.mode||'')).toLowerCase();
+      const sc=s.scene||(/speak|communication|discuss|debate|role|you decide/.test(t)?'forest':/game|quiz|race|warm|lead-in|hook|front page/.test(t)?'sunset':/grammar|vocab|pronunc|words|bank/.test(t)?'grape':/exam|test|answer|key|check|exit|homework|revision|review|wrap/.test(t)?'night':'sky');
+      document.body.classList.remove('sc-sky','sc-sunset','sc-forest','sc-grape','sc-night');document.body.classList.add('sc-'+sc); }
+    $('main').innerHTML=`<div class="head"><span class="tag">${s.stage||''}</span><span class="mode">${s.mode||''}<span class="tm"></span></span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div>
+      <h2>${s.title}</h2>
+      ${instHTML(s)}
+      ${(()=>{const P=s.fig?{fig:s.fig}:(window.LLS_PICS||{})[cur+1];if(P&&P.fig)return `<div class="body haspic"><div class="bmain">${s.body||''}</div><figure class="spic dia">${P.fig}</figure></div>`;return P?`<div class="body haspic"><div class="bmain">${s.body||''}</div><figure class="spic"><img src="${P.src}" alt="${P.alt}" onerror="const f=this.closest('figure');f.parentNode.classList.remove('haspic');f.remove()"><figcaption><a href="${P.link}" target="_blank" rel="noopener">📷 ${P.credit}</a></figcaption></figure></div>`:`<div class="body">${s.body||''}</div>`})()}
+      ${s.ref?`<div class="ref">${s.ref}</div>`:''}`;
+    $('notes').textContent=notesText(s,cur);
+    hidden=[...document.querySelectorAll('#main .r')];
+    hidden.forEach(el=>{el.classList.add('hid');el.onclick=e=>{e.stopPropagation();reveal(el)}});
+    if(fromEnd)hidden.slice().forEach(reveal);
+    document.querySelectorAll('#main [data-yt]').forEach(f=>f.querySelector('.play').onclick=()=>{
+      const p=new URLSearchParams({autoplay:1,rel:0,start:f.dataset.s||0});if(+f.dataset.e)p.set('end',f.dataset.e);
+      f.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${f.dataset.yt}?${p}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen title="Video"></iframe>`});
+    document.querySelectorAll('#main .lx').forEach(x=>x.onclick=e=>{e.stopPropagation();x.classList.toggle('show')});
+    document.querySelectorAll('#main .scale').forEach(sc=>sc.onclick=e=>{const b=e.target.closest('button');if(!b)return;e.stopPropagation();sc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))});
+    document.querySelectorAll('#main .test-quiz').forEach(q=>q.addEventListener('click',e=>{
+      const b=e.target.closest('button[data-answer]'); if(!b||q.dataset.solved)return;
+      const out=q.querySelector('[role=status]');e.stopPropagation();
+      if(b.dataset.answer==='yes'){q.dataset.solved='1';b.classList.add('ok');out.textContent=b.dataset.feedback;correctCue()}
+      else {out.textContent='Listen again.';b.classList.add('no');setTimeout(()=>b.classList.remove('no'),400)}
+    }));
+    if(s.deck)deck(s.deck);
+    document.querySelectorAll('#main [data-aud]').forEach(w=>{const au=w.querySelector('audio'),d=w.querySelector('.disc'),lab=w.querySelector('.lab'),barW=w.querySelector('.abar'),bar=barW.querySelector('i'),tc=w.querySelector('.atime .cur'),td=w.querySelector('.atime .dur');
+      const fmt=t=>isFinite(t)?`${Math.floor(t/60)}:${String(Math.floor(t%60)).padStart(2,'0')}`:'–:––';
+      let rate=1;
+      const upd=()=>{bar.style.width=(au.currentTime/(au.duration||1)*100)+'%';tc.textContent=fmt(au.currentTime);td.textContent=fmt(au.duration)};
+      d.onclick=e=>{e.stopPropagation();au.paused?au.play():au.pause()};au.onplay=()=>{au.playbackRate=rate;d.classList.add('spin');lab.textContent='❚❚'};au.onpause=()=>{d.classList.remove('spin');lab.textContent='▶'};au.ontimeupdate=upd;au.onloadedmetadata=()=>{au.playbackRate=rate;upd()};
+      /* drag or click the bar to move through the recording */
+      const seek=e=>{const r=barW.getBoundingClientRect(),x=(e.touches?e.touches[0].clientX:e.clientX);if(!au.duration)return;au.currentTime=Math.max(0,Math.min(1,(x-r.left)/r.width))*au.duration;upd()};
+      let drag=false;barW.onpointerdown=e=>{e.stopPropagation();drag=true;try{barW.setPointerCapture(e.pointerId)}catch(_){}seek(e)};barW.onpointermove=e=>{if(drag)seek(e)};barW.onpointerup=barW.onpointercancel=()=>{drag=false};barW.onclick=e=>e.stopPropagation();
+      w.querySelectorAll('.actl button').forEach(b=>b.onclick=e=>{e.stopPropagation();const j=b.dataset.j;if(j==='restart'){au.currentTime=0;if(au.paused)au.play()}else au.currentTime=Math.max(0,Math.min((au.duration||0),au.currentTime+(+j)));upd()});
+      w.querySelectorAll('.speeds button').forEach(b=>b.onclick=e=>{e.stopPropagation();w.querySelectorAll('.speeds button').forEach(x=>x.classList.toggle('on',x===b));
+        const frac=au.duration?au.currentTime/au.duration:0,playing=!au.paused,src=new URL(b.dataset.src,location.href).href;rate=+b.dataset.rate||1;
+        const go=()=>{if(frac&&au.duration)au.currentTime=frac*au.duration;au.playbackRate=rate;if(playing||frac===0)au.play()};
+        if(au.src!==src){au.onerror=()=>{if(b.dataset.fb&&!au.src.endsWith('.mp3#fb')){au.onerror=null;rate=+b.dataset.fb;au.src=w.querySelector('.speeds button').dataset.src;au.addEventListener('loadedmetadata',go,{once:true})}};au.src=src;au.addEventListener('loadedmetadata',go,{once:true})}else go()})});
+    document.querySelectorAll('#main [data-match]').forEach(m=>{let pick=null;
+      m.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;e.stopPropagation();
+        if(b.classList.contains('mw')){m.querySelectorAll('.mw').forEach(x=>x.classList.remove('pick'));b.classList.add('pick');pick=b;return}
+        if(!pick)return;if(pick.dataset.k===b.dataset.k){correctCue();pick.classList.add('ok');b.classList.add('ok');b.prepend(Object.assign(document.createElement('b'),{textContent:pick.querySelector('b').textContent+' '}));pick.classList.remove('pick');pick=null}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600)}};
+      const sb=m.nextElementSibling;if(sb&&sb.classList.contains('mshow'))sb.onclick=e=>{e.stopPropagation();m.querySelectorAll('.mw').forEach(w=>{if(w.classList.contains('ok'))return;const d=m.querySelector(`.md[data-k="${w.dataset.k}"]`);w.classList.add('ok');d.classList.add('ok');d.prepend(Object.assign(document.createElement('b'),{textContent:w.querySelector('b').textContent+' '}))})}});
+    $('pos').textContent=`${cur+1} / ${L.slides.length}`;
+    if($('stopb')&&L.plan&&!L.bio&&!L.conv&&typeof stopLabel==='function'&&!/✓|Tap/.test($('stopb').textContent)&&!/Opening/.test($('stopb').textContent))$('stopb').textContent=stopLabel();
+    $('dots').innerHTML=L.slides.map((_,k)=>`<i class="${k<cur?'d':k===cur?'n':''}"></i>`).join('');
+    setT(slideMin(cur));headTime();
+    try{localStorage.setItem(key,cur)}catch(e){}
+    if(location.hash!=='#'+(cur+1))history.replaceState(null,'','#'+(cur+1));
+    window.scrollTo(0,0);
+  }
+  function reveal(el){if(!el.classList.contains('hid'))return;el.classList.remove('hid');el.classList.add('new');hidden=hidden.filter(x=>x!==el);if(/team/i.test(L.slides[cur].mode||'')&&!el.classList.contains('nohint')&&!el.querySelector('.give'))el.insertAdjacentHTML('beforeend',giveHTML())}
+  function next(){const h=hidden.find(x=>x.classList.contains('hid'));if(h){reveal(h);h.scrollIntoView({block:'nearest',behavior:'smooth'})}else if(cur<L.slides.length-1)render(cur+1)}
+  function prev(){if(cur>0)render(cur-1,true)}
+
+  /* card-deck game (e.g. Define it!) */
+  function deck(d){
+    const box=document.querySelector('#main .deck');let order=[...d.keys()],k=-1,covered=true;
+    const shuffle=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}};
+    const draw=()=>{const c=k<0?null:d[order[k]];box.querySelector('.cardbig').innerHTML=!c?'<div class="cover">Press “Next card”</div>':covered?'<div class="cover">Card hidden – definer, tap “Show”</div>':`<div class="word">${c[0]}</div><div class="ban">Don't say: ${c[1]}</div>`;box.querySelector('.cnt').textContent=k<0?`${d.length} cards`:`Card ${k+1} of ${d.length}`};
+    box.querySelector('[data-a=next]').onclick=e=>{e.stopPropagation();k=(k+1)%d.length;covered=false;draw()};
+    box.querySelector('[data-a=hide]').onclick=e=>{e.stopPropagation();covered=!covered;draw()};
+    box.querySelector('[data-a=mix]').onclick=e=>{e.stopPropagation();shuffle();k=-1;draw()};
+    shuffle();draw();
+  }
+
+  /* controls */
+  $('next').onclick=next;$('prev').onclick=prev;
+  $('notesb').onclick=()=>{document.body.classList.toggle('shownotes');$('notesb').classList.toggle('on')};
+  if($('itb'))$('itb').onclick=()=>{document.body.classList.toggle('it');$('itb').classList.toggle('on')};
+  let armed=0;
+  if($('stopb')&&L.bio)$('stopb').onclick=()=>{
+    const n=cur+1,s=L.slides[cur],pg=s.page||'';
+    const d=document.createElement('div');d.className='menu on';
+    d.innerHTML=`<div class="stopbox"><h3>⏸ Stopped at slide ${n}${pg?` · book p.${pg}`:''}</h3><p>Which class?</p><div class="ctl">${L.bio.classes.map(c=>`<button class="btn" data-c="${c}">${c}</button>`).join('')}<button class="btn" data-c="">Cancel</button></div></div>`;
+    document.body.appendChild(d);
+    d.onclick=e=>{const b=e.target.closest('[data-c]');if(!b&&e.target!==d)return;d.remove();if(!b||!b.dataset.c)return;
+      try{const m=JSON.parse(localStorage.getItem('lls_bio_stops')||'{}')||{};m[b.dataset.c]={ch:L.bio.ch,page:pg,slide:n,at:Date.now()};localStorage.setItem('lls_bio_stops',JSON.stringify(m))}catch(err){}
+      $('stopb').textContent=`✓ ${b.dataset.c}: p.${pg||'?'} saved`;setTimeout(()=>{location.href='../portal.html#biology'},600)};
+  };
+  else if($('stopb')&&L.conv)$('stopb').onclick=()=>{
+    const n=cur+1,b=$('stopb');
+    if(armed!==n){armed=n;b.textContent=`Tap again: stopped at slide ${n}?`;setTimeout(()=>{if(armed===n){armed=0;b.textContent='⏸ I stopped here'}},4000);return}
+    try{const m=JSON.parse(localStorage.getItem('lls_conv_stops')||'{}')||{};m[L.conv.student||'student']={n:L.conv.n,url:location.pathname.split('/').pop(),title:L.title,slide:n,at:Date.now()};localStorage.setItem('lls_conv_stops',JSON.stringify(m))}catch(e){}
+    b.textContent=`✓ Slide ${n} saved – opening the portal…`;setTimeout(()=>{location.href='../portal.html#conversation'},600);
+  };
+  else if($('stopb'))$('stopb').onclick=()=>{
+    const n=cur+1,b=$('stopb');
+    /* 14 Dec (Cole): end-of-lesson panel – where you stopped + register + homework, then the portal fills it in
+       and the teacher just presses Save. The class list comes from the portal (only when the page was opened
+       from it, same browser, logged in) – it is never part of the public lesson file. */
+    let ro=null;try{ro=JSON.parse(localStorage.getItem('lls_web_roster')||'null')}catch(e){}
+    if(ro&&(ro.course!==L.course||ro.plan!==L.plan||Date.now()-(+ro.at||0)>18*3600*1000||!Array.isArray(ro.students)))ro=null;
+    const go=(extra)=>{try{localStorage.setItem('lls_web_stop',JSON.stringify(Object.assign({course:L.course,plan:L.plan,slide:n,at:Date.now()},extra||{})))}catch(e){}
+      b.textContent=(extra&&extra.autoSave)?'Opening the portal to save…':'Opening the portal (not saved yet)…';setTimeout(()=>{location.href='../portal.html#lesson'},500)};
+    if(!ro){
+      /* page not opened from the portal: no class list here – say so, never jump straight to the portal */
+      const d=document.createElement('div');d.className='menu on';
+      d.innerHTML=`<div class="stopbox endbox"><h3>⏸ Stopped at slide ${n}</h3>
+        <p>To take the <b>register</b> here, open this page from the portal: <b>Start lesson → ▶ Open lesson page</b>.</p>
+        <p class="help">Nothing is saved from this page. The portal only saves when you press <b>Save lesson</b> there.</p>
+        <div class="ctl"><button class="btn" data-ok="1">Send slide ${n} to the portal →</button><button class="btn ghost" data-x="1">Cancel</button></div></div>`;
+      document.body.appendChild(d);
+      d.onclick=e=>{if(e.target===d||e.target.closest('[data-x]')){d.remove();return}if(e.target.closest('[data-ok]')){d.remove();go()}};
+      d.onkeydown=e=>e.stopPropagation();
+      return;
+    }
+    const ST=[['Present','✓ Here'],['Late','Late'],['Absent','Absent'],['Excused','Excused']],RT=[['Excellent','⭐'],['Good','👍'],['OK','🙂'],['Needs support','🤝']];
+    const d=document.createElement('div');d.className='menu on';
+    d.innerHTML=`<div class="stopbox endbox"><h3>⏸ End of lesson</h3>
+      <p class="endstop">Stopped at <b>slide ${n}</b> of ${L.slides.length}</p>
+      <div class="endh"><b>Register</b> <span class="help">How did they do? ⭐ Excellent · 👍 Good · 🙂 OK · 🤝 Needs support</span><button class="btn ghost" data-all="1">Everyone here</button></div>
+      <div class="endreg">${ro.students.map((st,i)=>`<div class="er" data-i="${i}" data-st="Present" data-rt=""><span class="ern">${esc(st.name)}</span><span class="ers">${ST.map(([v,t])=>`<button data-s="${v}" class="${v==='Present'?'on':''}">${t}</button>`).join('')}</span><span class="err">${RT.map(([v,e])=>`<button data-r="${v}" title="${v}">${e}</button>`).join('')}</span></div>`).join('')||'<p class="help">No students on this class list.</p>'}</div>
+      <div class="endh"><b>Homework</b><span class="endhwyn"><button class="on" data-yn="set">✅ Set homework</button><button data-yn="none">✗ No homework</button></span></div>
+      <div class="endhwbox">
+        ${(ro.hw||[]).map((h,i)=>`<label class="eh"><input type="checkbox" data-hw="${i}" checked> <span>${esc(h)}</span></label>`).join('')}
+        <label class="eh"><input type="checkbox" data-hw="other"${(ro.hw||[]).length?'':' checked'}> <span>✏️ Something else</span></label>
+        <input class="endhwt" maxlength="160" placeholder="e.g. Workbook p.56 ex. 1–3"${(ro.hw||[]).length?' hidden':''}>
+        <textarea class="endhwc" maxlength="400" rows="2" placeholder="💬 Comment for the students (optional), e.g. Learn the 8 shopping words for a quiz"></textarea>
+      </div>
+      <p class="endwarn" hidden></p>
+      <div class="ctl"><button class="btn" data-ok="save">💾 Save lesson</button><button class="btn ghost" data-ok="check">Check in the portal first</button><button class="btn ghost" data-x="1">Cancel</button></div>
+      <p class="help">💾 Save lesson opens the portal and saves it there with all of this. “Check in the portal first” fills it in without saving.</p></div>`;
+    document.body.appendChild(d);
+    let hw='auto';
+    const paint=r=>{const st=r.dataset.st,off=!(st==='Present'||st==='Late');r.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('on',x.dataset.s===st));r.querySelectorAll('[data-r]').forEach(x=>{x.classList.toggle('on',x.dataset.r===r.dataset.rt);x.disabled=off});r.classList.toggle('off',off);if(off||r.dataset.rt)r.classList.remove('need');const w=d.querySelector('.endwarn');if(w&&!d.querySelector('.er.need'))w.hidden=true};
+    d.querySelectorAll('.er').forEach(paint);
+    d.onclick=e=>{
+      if(e.target===d||e.target.closest('[data-x]')){d.remove();return}
+      const r=e.target.closest('.er');
+      if(r&&e.target.closest('[data-s]')){r.dataset.st=e.target.closest('[data-s]').dataset.s;if(!(r.dataset.st==='Present'||r.dataset.st==='Late'))r.dataset.rt='';paint(r);return}
+      if(r&&e.target.closest('[data-r]')){const v=e.target.closest('[data-r]').dataset.r;r.dataset.rt=r.dataset.rt===v?'':v;paint(r);return}
+      if(e.target.closest('[data-all]')){d.querySelectorAll('.er').forEach(x=>{x.dataset.st='Present';paint(x)});return}
+      const yn=e.target.closest('[data-yn]');
+      if(yn){d.querySelectorAll('[data-yn]').forEach(x=>x.classList.toggle('on',x===yn));d.querySelector('.endhwbox').hidden=yn.dataset.yn==='none';return}
+      const ot=e.target.closest('[data-hw="other"]');
+      if(ot){const t=d.querySelector('.endhwt');t.hidden=!ot.checked;if(ot.checked)t.focus();return}
+      const ok=e.target.closest('[data-ok]');
+      if(ok){
+        const warn=d.querySelector('.endwarn');
+        const unr=[...d.querySelectorAll('.er')].filter(x=>(x.dataset.st==='Present'||x.dataset.st==='Late')&&!x.dataset.rt);
+        d.querySelectorAll('.er').forEach(x=>x.classList.toggle('need',unr.includes(x)));
+        if(ok.dataset.ok==='save'&&unr.length){warn.hidden=false;warn.textContent=`Choose ⭐ 👍 🙂 or 🤝 for: ${unr.map(x=>x.querySelector('.ern').textContent).join(', ')}`;unr[0].scrollIntoView({block:'nearest'});return}
+        const none=d.querySelector('[data-yn="none"]').classList.contains('on');
+        const picks=[...d.querySelectorAll('input[data-hw]')].filter(x=>x.checked&&x.dataset.hw!=='other').map(x=>ro.hw[+x.dataset.hw]);
+        const oth=d.querySelector('[data-hw="other"]').checked?d.querySelector('.endhwt').value.trim():'';
+        if(oth)picks.push(oth);
+        const com=d.querySelector('.endhwc').value.trim();
+        if(!none&&!picks.length&&ok.dataset.ok==='save'){warn.hidden=false;warn.textContent='Tick the homework, write it in “Something else”, or choose ✗ No homework.';return}
+        const reg={};d.querySelectorAll('.er').forEach(x=>{const st=ro.students[+x.dataset.i];reg[st.id]={status:x.dataset.st,rating:x.dataset.rt}});
+        go({register:reg,homework:none?{mode:'none'}:{mode:'pick',title:picks.join(' · '),text:com},autoSave:ok.dataset.ok==='save'});d.remove();
+      }
+    };
+    d.onkeydown=e=>e.stopPropagation();
+  };
+  const stopLabel=()=>cur===L.slides.length-1?'✅ End lesson':'⏸ I stopped here';
+  $('menub').onclick=()=>$('menu').classList.add('on');
+  $('menu').onclick=e=>{const b=e.target.closest('[data-go]');$('menu').classList.remove('on');if(b)render(+b.dataset.go)};
+  $('fsb').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
+  document.addEventListener('keydown',e=>{
+    if(e.target.closest('input,textarea,audio,[contenteditable]'))return;
+    const k=e.key;
+    if(k==='ArrowRight'||k===' '||k==='PageDown'){e.preventDefault();next()}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();prev()}
+    else if(k==='t'||k==='T')toggleT();
+    else if(k==='+'||k==='=')adjT(1);
+    else if(k==='-'||k==='_')adjT(-1);
+    else if(k==='n'||k==='N')$('notesb').click();
+    else if((k==='i'||k==='I')&&$('itb'))$('itb').click();
+    else if(k==='m'||k==='M')$('menub').click();
+    else if(k==='f'||k==='F')$('fsb').click();
+    else if(k==='Escape')$('menu').classList.remove('on');
+  });
+  window.addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n&&n-1!==cur)render(n-1)});
+  let first=parseInt(location.hash.slice(1))-1;
+  if(!(first>=0)){try{first=+localStorage.getItem(key)||0}catch(e){first=0}}
+  render(first);
+}
+function review(L){
+  document.title=`REVIEW ${L.code} ${L.title}`;
+  document.body.innerHTML=`<div class="top"><div class="mast"><span>${esc(L.code)}</span>Review: ${esc(L.title)}</div><div class="sub">All slides, answers shown. Write a comment under any slide, then copy.</div><div class="tools"><a class="btn" href="#1" onclick="location.hash='#1';location.reload();return false">Back to teaching</a></div></div>
+  <main>${L.slides.map((s,i)=>`<section class="rv"><div class="head"><span class="tag">Slide ${i+1}</span><span class="tag" style="background:var(--ink)">${s.stage||''}</span><span class="mode">${s.mode||''}${s.min?` · ${s.min} min`:''}</span>${s.page?`<span class="pg">📖 Book p.${s.page}</span>`:''}</div><h2>${s.title}</h2>${instHTML(s)}<div class="body">${s.deck?s.deck.map(c=>`<span class="chip">${c[0]}</span> `).join(''):(s.body||'')}</div><label class="cm">💬 Comment on slide ${i+1}<textarea data-i="${i}" placeholder="e.g. too crowded / text too small / wrong answer / missing exercise"></textarea></label></section>`).join('')}
+  <div class="rvend"><button class="btn" id="cp">Copy my comments</button><pre id="out"></pre></div></main>`;
+  document.querySelectorAll('.rv .play').forEach(b=>b.disabled=true);
+  const build=()=>[`REVIEW ${L.code} ${L.title}`,...[...document.querySelectorAll('.rv textarea')].filter(t=>t.value.trim()).map(t=>`Slide ${+t.dataset.i+1} (${L.slides[t.dataset.i].title.replace(/<[^>]+>/g,'')}): ${t.value.trim()}`)].join('\n');
+  const out=document.getElementById('out');document.addEventListener('input',()=>out.textContent=build());
+  document.getElementById('cp').onclick=async e=>{try{await navigator.clipboard.writeText(build());e.target.textContent='Copied ✓ – paste it in the chat'}catch(_){e.target.textContent='Select the text below and copy it'}};
+}
+window.LLS={H,start};
+})();
+
+</script>
+<script>
+window.LLS_PICS={"3": {"src": "https://commons.wikimedia.org/wiki/Special:FilePath/Red_telephone_box%2C_St_Paul%27s_Cathedral%2C_London%2C_England%2C_GB%2C_IMG_5182_edit.jpg?width=900", "alt": "A red telephone box in London", "credit": "Christoph Braun · CC0 · Wikimedia Commons", "link": "https://commons.wikimedia.org/wiki/File:Red_telephone_box%2C_St_Paul%27s_Cathedral%2C_London%2C_England%2C_GB%2C_IMG_5182_edit.jpg"}};
+window.LLS_UX={"_lesson": {"booklet": "Sequence: homework → retrieval of last lesson → hook → pre-teach words → predict → listen (facts) → memory recall → video → rank & decide (pairs) → personalise (groups) → noticing compound nouns → drill → race → chain game → exit.\n• pp.40–41 Checking answers – homework: pairs only discuss disagreements (slide 1).\n• pp.46–47 Language review – “Answers first” (Jeopardy-style) retrieval (slide 2).\n• pp.22–23 Eliciting – hook question (slide 3).\n• pp.12–13 Target vocabulary – words from the audio pre-taught as matching (slide 4).\n• pp.16–17 Predict the content – decade guessing before the audio (slide 5).\n• pp.10–11 Scanning / note-taking prompts (slide 6).\n• pp.18–19 Speaking ideas – “Current top X” ranking + agree as two pairs (slide 9); listeners ask one question (slide 10).\n• pp.28–29 Word stress – compound nouns stressed on the first noun (slides 11–12); p.41 drills.\n• pp.48–49 + p.55 Games – race and chain (slides 13–14)."}, "1": {"who": "Pairs", "make": "agree on WB p.68 1a–1d", "steps": ["Open your Workbook at p.68.", "Swap books with your partner.", "Talk only about answers you DISAGREE on."], "icq": ["Do you talk about every answer? (no – only the different ones)"], "bk": "pp.40–41 Checking answers"}, "2": {"who": "Two teams", "make": "one question per answer (30 sec)", "steps": ["Read the ANSWER.", "Make a QUESTION with who, which, where or whose.", "30 seconds. Tap for a model."], "icq": ["Are you writing the answer or the question? (the question)", "Which words must the question have? (who / which / where / whose)"], "bk": "pp.46–49 Language review + Jeopardy (answers first)", "model": "Answer: Big Ben → Question: Which famous clock is in London?"}, "3": {"who": "Whole class", "make": "one guess", "steps": ["Think for 10 seconds.", "Guess: why are London phone boxes red?", "Tap for the answer."], "icq": ["Do you know or guess? (guess)"], "bk": "p.23 Eliciting – a question to start, don't come empty-handed"}, "4": {"who": "Pairs", "make": "6–8 matches", "steps": ["These words are in today's listening.", "Tap a word, then its meaning.", "Tap “Show all answers” to check."], "icq": ["Listening or reading words? (listening)"], "bk": "pp.12–13 Target vocabulary – pre-teach as a task"}, "5": {"who": "Pairs", "make": "4 decades", "steps": ["Look at the 4 designs in your book, p.98.", "Guess the decade of each one.", "Listen (10.3) and check."], "icq": ["Do you listen first or guess first? (guess first)"], "bk": "p.17 Predict the content"}, "6": {"who": "Alone, then pairs", "make": "notes for each design", "steps": ["Listen to the audio guide (10.4). Make notes with the prompts on p.98.", "Compare with a partner.", "Listen again. Answer the questions."], "icq": ["Full sentences or notes? (notes)", "Alone or with a partner first? (alone)"], "bk": "p.11 Scanning · pp.12–13 reading/listening support"}, "7": {"who": "Two teams", "make": "explain each number / word", "steps": ["Cover your notes!", "Say what each number or word means.", "First team to explain = 1 point."], "icq": ["Can you look at your notes? (no)"], "bk": "pp.44–45 Review – recall without notes"}, "8": {"who": "Whole class", "make": "one new fact", "steps": ["Watch the video (44 seconds).", "Is it the same as the audio guide?", "Find ONE new fact."], "icq": ["How many facts do you need? (one new one)"], "bk": "p.17 Active listening – a task while watching"}, "9": {"who": "Pairs, then two pairs", "make": "one ranking 1–6 that you agree on", "steps": ["Pairs: order the 6 Italian icons from 1 (greatest) to 6 (overrated).", "Join another pair and compare.", "Agree on ONE number 1 – defend it with a relative clause."], "icq": ["Do you need to agree with the other pair? (yes – one number 1)"], "bk": "p.19 “Current top X” – pairs then fours must agree", "model": "The Vespa, which was designed in 1946, is our number 1 because…"}, "10": {"who": "Groups of 3", "make": "names + reasons", "steps": ["Write a name or thing for as many prompts as you can (3 minutes).", "Tell your group WHY.", "Listeners ask one question each time."], "icq": ["What do listeners do? (ask one question)"], "bk": "pp.16–17 Active listening · pp.8–9 groups of 3"}, "11": {"who": "Whole class", "make": "the stress rule", "steps": ["Look at the colours: two nouns = one thing.", "Say each one. Which word is stressed?", "Tap for the rule."], "icq": ["Which noun is stressed, first or second? (first)"], "bk": "pp.28–29 Word stress · p.41 choral drill"}, "12": {"who": "Pairs", "make": "8 compound nouns", "steps": ["Tap a word from A, then its partner from B.", "Listen to 10.5 and check.", "Say them: stress on the FIRST noun."], "icq": ["One word or two – does it change the stress? (no – first noun)"], "bk": "pp.28–31 Word stress activities"}, "13": {"who": "Two teams", "make": "as many compound nouns as you can (3 min)", "steps": ["Read the clues.", "Write the compound noun.", "+1 correct, +1 more for the right stress."], "icq": ["How do you get 2 points? (right word + right stress)"], "bk": "p.55 Board race · pp.42–43 games with a purpose"}, "14": {"who": "Two teams", "make": "a chain of compound nouns", "steps": ["The second word starts the next compound noun.", "5 seconds per answer.", "No answer or a repeated word = 1 point to the other team."], "icq": ["How long do you have? (5 seconds)"], "bk": "p.55 word association / chain", "model": "phone box → box office → office chair…"}, "15": {"who": "Pairs", "make": "finish the 3 games", "steps": ["Open the 10A games page.", "Do the word search, matching and quiz."], "icq": ["Alone or in pairs? (pairs)"], "bk": "pp.44–45 Review activities"}, "16": {"who": "Pairs", "make": "2 + 1 + 3", "steps": ["Tell your partner 2 British icons, 1 Italian icon, 3 compound nouns.", "Say the compound nouns with the right stress."], "icq": ["How many compound nouns? (three)"], "bk": "booklet pp.4–21 set – end with reflection (exact page not noted)"}, "17": {"who": "Whole class", "make": "one reason from someone who disagrees", "steps": ["Read the opinion.", "Agree or no way?", "Find one person who disagrees and ask WHY."], "icq": ["Who do you talk to? (someone who disagrees)"], "bk": "p.18 Speaking ideas · p.17 active listening"}, "18": {"who": "Pairs", "make": "a 30-second audio guide", "steps": ["Choose an object in the classroom.", "Write a 30-second museum guide with a relative clause.", "Read it in a serious museum voice."], "icq": ["How long is it? (30 seconds)"], "bk": "p.18 1-minute topics / Show and tell"}};
+const NOTES=[];
+const {qa,cards,boxes,chips,video,strip,warn,deck,audio,img,news,match,steps}=LLS.H;
+const R=s=>`<span class="red">${s}</span>`, U=s=>`<span class="u">${s}</span>`;
+const cn=(a,b,one)=>`<span class="chip" style="font-size:1.15em">${R(a.toUpperCase())}${one?'':' '}${U(b)}</span>`;
+
+const testHelp=(label,html)=>'<details class="test-help"><summary>'+label+'</summary>'+html+'</details>';
+const visual=(parts,label)=>'<svg viewBox="0 0 120 90" role="img" aria-label="'+label+'" xmlns="http://www.w3.org/2000/svg"><rect width="120" height="90" rx="8" fill="#e1efff"/><path d="M5 77h110" stroke="#9bb6cb" stroke-width="2"/>'+parts+'</svg>';
+const objects=[
+ ['phone box','a red kiosk', '<rect x="36" y="15" width="48" height="62" rx="3" fill="#bd263d"/><path d="M35 17q25-20 50 0" fill="#a81c37"/><rect x="42" y="26" width="36" height="29" fill="#f3f5ff"/><path d="M54 26v29m12-29v29M42 40h36" stroke="#bd263d" stroke-width="3"/><rect x="43" y="61" width="33" height="11" fill="#e64858"/>'],
+ ['desk lamp','an adjustable light on a table', '<path d="M19 70h85M34 70v11m56-11v11" stroke="#734820" stroke-width="5"/><path d="M43 69h28M58 67l15-22-12-16" stroke="#284b65" stroke-width="5" fill="none"/><path d="M61 27q-11-3-19 6l-7 11 31 2z" fill="#e3a72d"/><path d="M40 48l-8 12m17-12-2 12m11-12 5 10" stroke="#da9c27" stroke-width="2"/>'],
+ ['book cover','a book with a decorated front', '<path d="M35 19l10-7h48v58l-9 7H35z" fill="#365aa1"/><path d="M41 71h43l8-5" stroke="#fff4dd" stroke-width="5"/><rect x="43" y="22" width="34" height="28" rx="3" fill="#ffd46b"/><path d="M47 58h24" stroke="#fff" stroke-width="3"/>'],
+ ['bus stop','a shelter beside a sign', '<path d="M14 31h63v45m-59-45v45m4-18h48" fill="none" stroke="#235972" stroke-width="5"/><path d="M47 32v28" stroke="#60a6ca" stroke-width="3"/><path d="M94 21v56" stroke="#254b66" stroke-width="4"/><circle cx="94" cy="24" r="13" fill="#8447cb"/><rect x="87" y="20" width="14" height="8" rx="2" fill="#fff"/>'],
+ ['coffee shop','a shop with a striped awning and a cup sign','<rect x="18" y="30" width="84" height="47" fill="#e6bb82"/><path d="M20 20h80l9 18H11z" fill="#b53a59"/><path d="M29 20l-4 18m23-18-1 18m23-18 2 18m17-18 5 18" stroke="#ffe0bf" stroke-width="7"/><rect x="29" y="43" width="39" height="23" fill="#366778"/><rect x="76" y="43" width="17" height="34" fill="#3c7287"/><path d="M40 48h15v9q-7 7-15 0zm16 2h4v5h-3" fill="#fff"/>'],
+ ['office chair','a swivel chair with wheels','<path d="M51 15h24q9 0 9 10v20H56z" fill="#496bb1"/><path d="M39 45h44q5 9-5 12H45q-9-3-6-12" fill="#153d6d"/><path d="M60 57v15m-17 1h35" stroke="#455560" stroke-width="4"/><circle cx="42" cy="76" r="4" fill="#202c39"/><circle cx="78" cy="76" r="4" fill="#202c39"/>']
+];
+const pics=(list,labels=false)=>'<div class="test-pics">'+list.map((i,n)=>{const [w,a,p]=objects[i];return '<figure>'+visual(p,a)+'<figcaption>'+(labels?w:String.fromCharCode(65+n))+'</figcaption></figure>'}).join('')+'</div>';
+const quiz=(a,b,yes,n)=>'<div class="test-quiz" role="group" aria-label="Stress question '+n+'"><b>'+n+'.</b> '+[a,b].map((w,i)=>'<button type="button" class="btn" data-answer="'+(i===yes?'yes':'no')+'" data-feedback="Correct: '+w+'.">'+w+'</button>').join(' ')+'<div role="status" aria-live="polite"></div></div>';
+const originalStart=LLS.start;
+const revisedStart=(L)=>{
+  L.code='B1 10A-2 TEST';
+  L.booklet='Test sequence: picture-led retrieval → coursebook listening → word building → listening for stress → shuffled practice → Communication → team game. Each stage has its own rationale; this is not a fixed sequence for every lesson.';
+  delete L.plan;
+  const S=L.slides;const ux=window.LLS_UX;
+  [3,11,12,13,14].forEach(i=>delete ux[i]);
+  Object.assign(S[2],{title:'Which belongs in a design museum?',who:'Pairs',make:'one guess + one reason',steps:['Look at the four objects. What are they?','Choose the one you would put in a design museum. Say why.'],it:'Guardate le immagini. Quale oggetto mettereste in un museo del design? Perché?',body:pics([0,1,2,3]),bk:'p.23 · elicit from a visual prompt before naming the objects.',note:'Point to A–D and invite guesses. Keep the London phone-box photo as a second visual prompt; ask why it might be red and carry predictions into the listening.'});
+  Object.assign(S[10],{stage:'VOCABULARY · understand and build',title:'Two words, one idea',mode:'Pairs',min:7,steps:['Name as many pictures as you can.','Open the word bank if you get stuck.','Explain two to your partner without saying the words.'],it:'Nominate gli oggetti. Se serve, aprite il riquadro di aiuto. Spiegate due parole senza dirle.',body:pics([0,1,2,3,4,5])+testHelp('Optional help: words + meanings',chips(['phone box','desk lamp','book cover','bus stop','coffee shop','office chair','box office','office building','building site','site manager'])+'<p>Worked example: a lamp for a desk → desk lamp.</p><p>A box office sells tickets. A building site is where building work happens. A site manager is the person in charge there.</p>')+testHelp('Check the six pictures',pics([0,1,2,3,4,5],true)),bk:'pp.12–13 · teach meaning before asking students to recall or produce the words.',note:'Model desk lamp aloud. Point and elicit the other five; if unknown, teach them. Then practise the extra four chain words before removing the bank. Child prodigy, paperback, songwriter and car manufacturer are optional coursebook extension, not assumed knowledge.'});
+  Object.assign(S[11],{stage:'PRONUNCIATION · listen before seeing the stress',title:'Which word is stronger?',mode:'Listen then pairs',min:4,steps:['Close the book. Listen and decide which word sounds stronger.','Tell your partner. Then tap the word you heard as stronger.'],it:'Chiudete il libro. Ascoltate: quale parola è più forte? Poi toccatela.',body:quiz('desk','lamp',0,1)+quiz('shop','coffee',1,2)+quiz('office','box',1,3)+testHelp('After listening: what did you notice?','<p>Many compound nouns stress the first part. Use your ears: it’s a useful pattern, not a rule for every compound.</p>'),bk:'pp.28–29 · hear and discriminate before showing a pattern.',note:'Read naturally in this order: desk lamp, coffee shop, box office. Read each twice. The buttons use identical formatting, with the stronger word in different positions. Do not write stress marks before they answer. Use SB p.99 ex.7b / audio 10.5 afterwards to compare the book’s examples.'});
+  Object.assign(S[12],{stage:'PRACTICE · use the compounds',title:'Find the partner',mode:'Pairs',min:5,steps:['Tap a left-hand word, then choose its partner.','Say the complete word or phrase to your partner.'],it:'Toccate una parola a sinistra e poi il suo abbinamento. Dite l’espressione completa.',body:match([['phone','box'],['desk','lamp'],['book','cover'],['bus','stop'],['coffee','shop'],['office','chair'],['site','manager'],['building','site']],{seed:12}),bk:'pp.40–41 · compare choices, then check only disagreements.',note:'Correct choices chime automatically. Wrong choices do not. Show all answers is a silent teacher reveal. Optional follow-up: SB p.99 ex.7a–c; use the Vocabulary Bank p.155 for revision rather than expecting immediate recall.'});
+  Object.assign(S[13],{stage:'GAME · supported compound chain',title:'Compound noun chain',mode:'Teams',min:6,steps:['Last word starts the next compound. Try one chain together with no timer.','Keep the bank open for round one. Hide it in round two if everyone is ready.','Give five seconds per answer in the timed round.'],it:'L’ultima parola inizia la prossima. Provate senza timer, poi giocate a squadre.',body:steps(['Teacher: phone box','Team A: box office','Team B: office building','Team A: building site','Team B: site manager'])+testHelp('Optional help: chain word bank',chips(['stop sign','office building','parking ticket','bus stop','building site','ticket office','car park','park bench','box office','site manager','office chair'])+'<p>Restart with <b>bus stop</b>, <b>parking ticket</b> or <b>car park</b>. Quick pre-teach: show or mime a stop sign and park bench; explain that a ticket office sells travel tickets.</p>'),bk:'pp.48–49 / p.55 · model the game and remove help only when the class is ready.',note:'Keep the original game. Demonstrate at human pace, then timed. Accept valid alternatives. Team scores are still available at the sides.'});
+  const comm={stage:'COMMUNICATION · information gap',title:'Who’s missing from your page?',mode:'A/B pairs',min:8,steps:['Open the Communication activity “The year our heroes died” using the Unit 10A page directions.','A and B use different pages. Do not show your page.','Ask for the information you are missing. Then choose one person to add to your museum and explain why.'],it:'Usate le pagine A e B senza mostrarle. Fate domande per completare le informazioni mancanti.',body:chips(['Who was …?','What was … famous for?','That’s the person who …'])+testHelp('Optional model','<p>A: Who was the designer? B: She’s the person who designed the building. A: What was she famous for?</p>'),ref:'English File B1 · Unit 10A → Communication: The year our heroes died (follow the A/B page references in your edition)',bk:'pp.18–19 · pairs first, then compare decisions across pairs.',note:'Assign A/B before opening the book. If the class does not have the pages, use the following supported chain or run the existing museum guide activity in pairs. Ask a second pair to challenge each recommendation.'};
+  for(let i=S.length;i>=14;i--){if(ux[i])ux[i+1]=ux[i];else delete ux[i+1]} delete ux[14];
+  S.splice(13,0,comm);
+  originalStart(L);
+};
+revisedStart({italian:true,course:'EF-B1',plan:'10A-2',code:'B1 10A-2',title:'British design icons',book:'English File B1 · 10A Idols and icons (part 2) · SB pp.98–99',slides:[
+{stage:'HOMEWORK CHECK',title:'First: homework',mode:'Pairs',min:4,
+ inst:'Open your Workbook at p.68. Swap with a partner and check exercises 1a, 1b, 1c and 1d together. Only ask about the answers you DISAGREE on.',it:'Aprite il Workbook a p.68. Scambiatelo con un compagno e controllate gli esercizi 1a–1d insieme.',
+ body:boxes([{h:'📗 Workbook p.68',html:'<p class="big">1a · 1b · 1c · 1d</p><p>Relative clauses (10A part 1)</p>'},{c:'y',h:'Quick check',html:'<p>Which sentence needs commas?</p><p class="ex">My sister, <b>who lives in Rome</b>, is a doctor.</p><p class="ex">The man <b>who lives next door</b> is a doctor.</p><p class="r"><b>The first one</b> – non-defining: extra information, so we use commas (and never <i>that</i>).</p>'}]),
+ ref:'English File B1 · Workbook 10A p.68 ex.1a–d',note:'HOMEWORK CHECK (4 min). Set at the end of 10A part 1 (10 Dec): Workbook p.68 ex.1a, 1b, 1c, 1d. Pairs compare; go through only what they disagree on. The quick check revises defining vs non-defining before the revision game.'},
+{stage:'REVISION · 10A part 1 · relative clauses',title:'Answers first!',mode:'Teams',min:5,look:1,
+ inst:'Here is the ANSWER. Make the QUESTION – it must have <b>who, which, where</b> or <b>whose</b>. 30 seconds per answer. Then tap to see a model question.',it:'Ecco la RISPOSTA. Fate la DOMANDA con who, which, where o whose. 30 secondi per risposta.',
+ body:qa([['Zaha Hadid','Who was the architect <b>whose</b> Aquatic Centre was built for London 2012?'],['Hydra','What\'s the Greek island <b>where</b> Leonard Cohen lived?'],['Princess Leia','What was the role <b>which</b> made Carrie Fisher famous?'],['<i>Blackstar</i>','What\'s the album <b>which</b> Bowie released two days before he died?'],['Muhammad Ali','Who was the boxer <b>who</b> was nicknamed \'The Greatest\'?'],['<i>The Name of the Rose</i>','What\'s the novel <b>which</b> made Umberto Eco famous?']],{cols:2})+strip('1 point for a correct question · +1 if it uses the right pronoun (who / which / where / whose). Any correct question counts!'),
+ ref:'Revision of SB pp.96–97 · Grammar Bank 10A · Writing p.124',note:'REVISION (5 min). "Jeopardy" style: teams write a question for each answer; the question MUST contain who / which / where / whose. Tap once per line for a model question (any correct question is fine). All facts are from the texts on pp.96–97 and the Eco biography (p.124).'},
+{stage:'LEAD-IN · hook',title:'Why are London phone boxes red?',mode:'Class',min:2,look:0,scene:'sunset',
+ inst:'Think for 10 seconds. Guess! Then tap for the answer – today\'s listening explains it.',it:'Pensate 10 secondi e indovinate! La risposta è nell\'ascolto di oggi.',
+ body:`<p class="big" style="text-align:center;margin:4vh 0">☎️ Why are London phone boxes <span style="color:#d4111e">red</span>?</p>`+cards([['Your guess?','<b>So people can see them from far away</b> (at a distance).']])+strip('Today: four famous British designs · your own icons · compound nouns'),
+ ref:'English File B1 · 10A part 2 · SB p.98',note:'HOOK (2 min). Let them guess before you tap – the answer is in today\'s listening (10.4).'},
+{stage:'VOCABULARY · words you\'ll hear',title:'Words in the audio guide',mode:'Pairs',min:4,look:2,
+ inst:'These words are in today\'s listening. Tap a word, then its meaning. Tap "Show all answers" to check.',it:'Queste parole sono nell\'ascolto di oggi. Tocca una parola e poi il suo significato.',
+ body:match([['a decade','a period of ten years'],['to go bankrupt','when a company has no money and has to close'],['to inspire','to give somebody an idea'],['suspension','the part of a car that makes the ride smooth'],['a boutique','a small shop that sells fashionable clothes'],['a bookstall','a small shop or table selling books, e.g. at a station']]),
+ ref:'Pre-teaching for SB p.98 ex.5 · audio 10.4',note:'PRE-TEACH (4 min). All six words come up in the audio guide (10.4). Drill decade /ˈdekeɪd/ and how we say decades: the 1960s = the (nineteen) sixties.'},
+{stage:'LISTENING · prediction · SB p.98 ex.5a · audio 10.3',title:'Which decade?',mode:'Pairs',min:4,look:3,
+ inst:'Look at the four British designs in your book, p.98. Guess the decade of each one. Then listen to <b>audio 10.3</b> and check. Tap for the answers.',it:'Indovinate il decennio di ogni oggetto (libro p.98). Poi ascoltate 10.3 e controllate.',
+ body:cards([['☎️ the red phone box','the 1920s (1924)'],['💡 the Anglepoise lamp','the 1930s (1935)'],['📚 the Penguin book covers','the 1940s (1946)'],['👗 the miniskirt','the 1960s (1966)']])+strip('Say it: the nineteen <b>TWEN</b>ties · the nineteen <b>THIR</b>ties · the nineteen <b>FOR</b>ties · the nineteen <b>SIX</b>ties'),
+ ref:'English File B1 · SB p.98 ex.5a · audio 10.3 (play from the class audio)',note:'LISTENING (4 min). 5a: do you have, or have you seen, any of these things? Pairs guess the decade (show of hands), then play 10.3. Answers: phone box 1920s (competition 1924) · Anglepoise 1930s (1935) · Penguin covers 1940s (1946) · miniskirt 1960s (1966). Drill the years: nineteen twenty-four…'},
+{stage:'LISTENING · for facts · SB p.98 ex.5b–c · audio 10.4',title:'British design icons',mode:'Solo + pairs',min:9,look:0,
+ inst:'1 Listen to the museum audio guide (<b>audio 10.4</b>) and make notes – use the prompts in your book, p.98.<br>2 Compare with a partner. Listen again.<br>3 Answer the questions. Tap for each answer.',it:'Ascoltate l\'audioguida (10.4) e prendete appunti con le indicazioni del libro. Confrontate, riascoltate e rispondete.',
+ body:qa([['Phone box: who designed it?','the architect Giles Gilbert Scott'],['Why red?','to be easy to see at a distance'],['Anglepoise: what was George Carwardine\'s job?','an engineer – he designed car suspension systems'],['Penguin: whose idea was the penguin?','Allen Lane\'s secretary'],['Penguin covers: what did the colours mean?','orange = fiction · blue = biography · green = crime'],['The miniskirt was named after…?','Mary Quant\'s favourite car, the Mini']],{cols:2})+warn('Script: SB p.131 (audio script 10.4). Pause after each design.'),
+ ref:'English File B1 · SB p.98 ex.5b, 5c · audio 10.4 · script p.131',note:'LISTENING (9 min). 5b: students make notes on the prompts under each design (glossary: icon can also be used for things). Play 10.4, pausing after each design. 5c: compare, play again, compare again. More facts for feedback: the first phone box was built in London in 1926; Scott first suggested silver with a blue inside; today some are mini-libraries or art galleries. Carwardine had a workshop in his garden; his company went bankrupt; the lamp was inspired by the human arm; model 1227 is still made today; used in hospital theatres and military planes. Allen Lane couldn\'t find good cheap books at a railway bookstall in 1935; Edward Young drew penguins at London Zoo; the 1946 cover is on mugs and notebooks today. Mary Quant had a boutique called Bazaar in the King\'s Road; tap dancers inspired her; Coco Chanel said it was "just awful".'},
+{stage:'LISTENING · memory · SB p.98 ex.5d',title:'What do they mean?',mode:'Teams',min:4,look:1,scene:'sunset',
+ inst:'Cover your notes! What do these numbers and words mean? First team to explain gets the point. Tap for each answer.',it:'Coprite gli appunti! Cosa significano questi numeri e parole?',
+ body:cards([['1926','the first red phone box in London'],['silver and blue','Scott\'s first idea for the phone box'],['1227','the Anglepoise model still made today'],['the human arm','it inspired the Anglepoise lamp'],['London Zoo','Edward Young drew penguins there'],['"just awful"','Coco Chanel about the miniskirt']]),
+ ref:'English File B1 · SB p.98 ex.5d · audio script 10.4 (p.131)',note:'MEMORY (4 min). Pairs/teams cover their notes. Tap once per item. Extra support: let them read the script on p.131 afterwards.'},
+{stage:'VIDEO · extends SB p.98',title:'Why are British phone boxes red?',mode:'Class',min:3,look:2,
+ inst:'Watch (44 seconds). Does the video say the same as the audio guide? Find ONE new fact.',it:'Guardate il video (44 secondi). Dice le stesse cose dell\'audioguida? Trovate UN fatto nuovo.',
+ body:video('V8zC2OHReXs',{label:'Why are British phone boxes red? · YouTube · 0:44'})+qa([['Same as the audio guide?','Yes – Scott, 1924, silver first, then red'],['One NEW fact?','e.g. Scott also designed Battersea Power Station / Tate Modern'],['What are old phone boxes used for today?','a mini-library, an art gallery, a defibrillator…']],{cols:3}),
+ ref:'Extends SB p.98 · listening 10.4 (phone box)',note:'VIDEO (3 min). Preview the video before class (teachers: check it still plays). If it doesn\'t load, skip – the questions still work from the audio guide.'},
+{stage:'SPEAKING · SB p.98 ex.5e (extended)',title:'The greatest Italian icon?',mode:'Pairs',min:5,look:3,
+ inst:'1 Pairs: put these Italian design icons in order, 1 (the greatest) to 6 (overrated).<br>2 Compare with another pair. Defend your number 1 – with a relative clause!',it:'In coppia: mettete in ordine queste icone del design italiano, da 1 (la migliore) a 6. Difendete il vostro numero 1!',
+ body:chips(['🛵 the Vespa','☕ the Moka coffee pot','🚗 the Fiat 500','🍫 the Nutella jar','⌨️ the Olivetti typewriter','🏎️ Ferrari red'])+boxes([{c:'y',h:'Say it like this',html:'<p class="ex">The Vespa is the scooter <b>which</b>… everybody in Italy has ridden.</p><p class="ex">The Moka is a pot <b>which</b>… you find in every kitchen.</p><p class="ex">It\'s an icon because…</p>'},{h:'Book 5e',html:'<p>Which of the four British designs is the most attractive?</p><p>What other examples of iconic design are there in Italy?</p>'}]),
+ ref:'English File B1 · SB p.98 ex.5e',note:'SPEAKING (5 min). Our extension of 5e: after four BRITISH icons, rank six ITALIAN ones (no right answer). Pairs agree, two pairs compare, class votes for number 1. Push for relative clauses.'},
+{stage:'SPEAKING · SB p.98 ex.6a–b',title:'Who are YOUR icons?',mode:'Groups of 3',min:7,look:0,
+ inst:'1 Write a name or thing for as many as you can (3 minutes).<br>2 Groups of 3: tell the others WHY. Listeners ask one question each time.',it:'Scrivete un nome o una cosa per più categorie possibili (3 minuti). Poi in gruppi di 3 spiegate perché.',
+ body:qa([['a famous dead person (who) you admire',null],['a famous living person (that) you admire',null],['an iconic landmark (that) you really like',null],['a company whose design you love',null],['an everyday object you own that has a beautiful design',null],['an object you would like to own whose design you love',null],['a film poster or book cover (that) you think has a great design',null]],{cols:2})+strip('My icon is Bebe Vio, <b>who</b> won gold at the Paralympics… · I love the Apple logo, <b>which</b>…'),
+ ref:'English File B1 · SB p.98 ex.6a, 6b',note:'SPEAKING (7 min). 6a (3 min) write; 6b (4 min) groups of three explain why. Start by telling them two of your own answers. Any category can be skipped. At the end each group tells the class the biggest surprise.'},
+{stage:'GRAMMAR · VOCABULARY · compound nouns · SB p.99 ex.7a',title:'Compound nouns: look!',mode:'Class',min:4,look:1,
+ inst:'Two nouns together = ONE thing. Look at the colours. Which word do we stress?',it:'Due nomi insieme = UNA cosa. Guardate i colori. Quale parola ha l\'accento?',
+ body:`<div class="chips">${cn('phone','box')}${cn('book','cover')}${cn('car','manufacturer')}${cn('desk','lamp')}${cn('paper','back',1)}${cn('song','writer',1)}</div>`+boxes([{h:'The form',html:`<p>noun + noun = one thing</p><p class="ex">a ${R('DESK')} ${U('lamp')} = a lamp for a desk</p><p class="ex">a ${R('CAR')} ${U('park')} = a place to park cars</p>`},{c:'y',h:'The stress',html:`<p class="r">We stress the <b>FIRST</b> noun: ${R('TRAF')}fic jam · ${R('BUS')} stop · ${R('SUN')}glasses.</p>`},{h:'When do we use it?',html:'<p>We use a compound noun when we want to say <b>what kind</b> of thing it is.</p><p class="r">Usually two words (phone box); some are one word (paperback, songwriter) – check in a dictionary!</p>'}]),
+ ref:'English File B1 · SB p.99 ex.7a · see also 2A p.17 and Vocabulary Bank p.155',note:'PRESENTATION (4 min). Elicit "compound noun". Italian speakers often stress the second word – drill BUS stop, TRAFfic jam, SUNglasses. Then the matching slide.'},
+{stage:'VOCABULARY · PRONUNCIATION · SB p.99 ex.7a–b · audio 10.5',title:'Match A + B',mode:'Pairs',min:5,look:2,
+ inst:'1 Tap a word from A, then its partner from B.<br>2 Listen to <b>audio 10.5</b> and check.<br>3 One word or two? Say them with the stress on the FIRST noun.',it:'Abbinate A + B. Ascoltate 10.5 e controllate. Una parola o due? Accento sulla PRIMA parola.',
+ body:match([['paper','back'],['book','cover'],['child','prodigy'],['car','manufacturer'],['desk','lamp'],['song','writer'],['phone','box']])+`<div class="box y r" style="margin-top:10px"><p><b>One word:</b> ${R('PAPER')}back · ${R('SONG')}writer</p><p><b>Two words:</b> ${R('BOOK')} cover · ${R('CHILD')} prodigy · ${R('CAR')} manufacturer · ${R('DESK')} lamp · ${R('PHONE')} box</p></div>`,
+ ref:'English File B1 · SB p.99 ex.7a, 7b · audio 10.5 (play from the class audio)',note:'7a/7b (5 min). All the compounds are from lesson 10A. Play 10.5 to check. One word: paperback, songwriter. The first noun is stressed whether it is one word or two. Pairs practise saying them.'},
+{stage:'GAME · SB p.99 ex.7c',title:'Compound nouns race!',mode:'Teams',min:6,look:3,scene:'sunset',
+ inst:'3 minutes! All the answers are compound nouns from Files 1–10. Write your answers, then check. +1 for each correct answer, +1 more for the right STRESS.',it:'3 minuti! Tutte le risposte sono nomi composti dei File 1–10. +1 per l\'accento giusto.',
+ body:qa([['part of a road that only bicycles can use','a CYcle lane'],['the busy time when many people go to or from work','the RUSH hour'],['money you pay if you park where you shouldn\'t','a PARKing fine'],['you book it to play tennis','a TENnis court'],['a long line of cars that can\'t move','a TRAFfic jam'],['you put it on when you get into a car','a SEAT belt'],['the person in charge of a school','the HEAD teacher'],['the music in a film','the SOUNDtrack'],['books or films about the future, often outer space','SCIence fiction'],['you use it to move files if the internet isn\'t working','a MEMory stick'],['you press G in a lift to go here','the GROUND floor'],['a school the government pays for','a STATE school']],{cols:2}),
+ ref:'English File B1 · SB p.99 ex.7c',note:'RACE (6 min). Pairs in teams, 3 minutes, then check one by one. Extra idea (TG): swap papers and correct each other\'s. Team points with the buttons that appear on each answer.'},
+{stage:'GAME · extends SB p.99',title:'Compound noun chain',mode:'Teams',min:6,look:0,scene:'sunset',
+ inst:'The second word starts the next compound noun! 5 seconds per answer. No answer or a repeated word = 1 point to the other team.',it:'La seconda parola inizia il nome composto successivo! 5 secondi per risposta.',
+ body:steps(['Teacher: <b>PHONE box</b>','Team A: <b>BOX office</b>!','Team B: <b>OFFICE building</b>!','Team A: <b>BUILDING site</b>! … <b>SITE manager</b> …','Stress the FIRST word every time!'])+strip('If the chain dies, start again: CAR park → PARK… · DESK lamp → LAMP… · TRAFfic jam → JAM…'),
+ ref:'Extra practice · compound nouns (SB p.99)',note:'CHAIN GAME (6 min). Teacher is the judge: real compound nouns only (one or two words). Starters: traffic jam · ground floor · memory stick · book cover. Keep it fast; write the longest chain on the board.'},
+{stage:'GAME · on your phone',title:'Play the 10A games!',mode:'Pairs',min:6,look:1,scene:'sunset',
+ inst:'Phones out (or on the board): word search, matching and a self-marking quiz – all 10A words and relative clauses.',it:'Telefoni: ricerca di parole, abbinamenti e un quiz – tutto su 10A.',
+ body:`<p class="big" style="text-align:center"><a href="../materials/fun/B1-10A-icons.html" target="_blank" rel="noopener">🎮 10A Idols and icons – games</a></p>`+chips(['🔍 Word search','🔗 Match the compounds','✅ Who, which, where, whose?'])+strip('Also on the LLS student platform for homework.'),
+ ref:'LLS games page · 10A Idols and icons',note:'GAMES (6 min) – optional if time is short. Opens in a new tab.'},
+{stage:'EXIT · HOMEWORK',title:'What can you do now?',mode:'Pairs',min:3,look:2,
+ inst:'Tell your partner: 2 British icons, 1 Italian icon you love, 3 compound nouns – with the right stress!',it:'Dite al compagno: 2 icone britanniche, 1 icona italiana, 3 nomi composti con l\'accento giusto.',
+ body:boxes([{h:'I can…',html:'<p>✓ understand an audio guide about design icons</p><p>✓ talk about people and things I admire</p><p>✓ use and stress compound nouns: TRAFfic jam</p>'},{c:'y',h:'🏠 Homework',html:'<p><b>Workbook 10A:</b> 2a, 2b, 2c, 3a, 3b</p><p>Learn the 12 compound nouns (SB p.99 7c)</p><p>10A games page</p>'}])+strip('Next lesson: 10B · Jack the Ripper · question tags'),
+ ref:'English File B1 · Workbook 10A pp.68–70',note:'EXIT (3 min). Homework: Workbook 10A 2a–2c (compound nouns) and 3a–3b (word stress) + learn the 7c compounds + games page.'},
+{stage:'EXTRA · speaking · debate',title:'Icons: agree or no way?',mode:'Class',min:5,look:3,
+ inst:'Read each opinion. Agree or no way? Find one person who disagrees with you and ask them WHY.',it:'D\'accordo o per niente? Trovate una persona che non è d\'accordo e chiedete perché.',
+ body:['"Old phone boxes should all be removed."','"Paper books will disappear in 20 years."','"Footballers are not real icons."','"Good design is more important than a low price."'].map(q=>`<p style="font-weight:700;margin:8px 0 2px">${q}</p><div class="scale"><button>No way!</button><button>Disagree</button><button>Not sure</button><button>Agree</button><button>Totally agree</button></div>`).join('')+strip('I agree, because… · I\'m not so sure… · No way! In my opinion…'),
+ ref:'Extra · speaking',note:'EXTRA (5 min) if there is time. Mild controversy; each student finds one person who disagrees and asks a follow-up question.'},
+{stage:'EXTRA · speaking · museum guide',title:'Be the audio guide!',mode:'Pairs',min:8,look:0,
+ inst:'Write a 30-second "museum" audio guide for an object in our classroom. Read it in a serious museum voice!',it:'Scrivete un\'audioguida di 30 secondi per un oggetto della classe. Leggetela con voce da museo!',
+ body:steps(['Choose an object in the classroom (the whiteboard, a chair, a pen…).','Write: who designed it, when, why it\'s an icon.','Use <b>2 relative clauses</b> and <b>1 compound noun</b>.','Read it to the class. The class votes for the best guide.'])+`<div class="box y" style="margin-top:10px"><p class="ex">"This classroom chair, <b>which was designed in 1998</b>, is a true icon of Sicilian school furniture…"</p></div>`,
+ ref:'Extra · speaking + writing',note:'EXTRA (8 min). Humour + student-generated content. Class votes for the most convincing guide.'}
+]});
+
+</script></body></html>
