@@ -3,6 +3,7 @@
 <title>B1 10A-2 test lesson – LLS</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="lesson.css?v=18"><style>
+body.gs{--gold:#a6e2fc!important}body.gs #main .box.y,body.gs #main .inst,body.gs #main .model{background-color:#edf6fb!important}.test-fit{display:inline-flex;align-items:center;gap:3px;color:#fff}.test-fit button.footfit{padding:5px 8px;min-height:36px}.test-fit output{font-weight:bold;min-width:45px;text-align:center}#main.test-smaller>*{zoom:var(--test-scale)}.test-pics img{display:block;width:100%;height:clamp(95px,16vh,160px);object-fit:contain;background:#fff;border-radius:8px}.test-credit{font-size:.68em}.test-listen{padding:.35em 0;display:grid;gap:.35em}.test-listen audio{width:min(100%,36em)}.test-romepic img{max-height:34vh;max-width:100%;object-fit:contain}.test-romepic{margin:0;text-align:center}.test-fit button:disabled{opacity:.55}.test-compact{display:flex;gap:.55em;flex-wrap:wrap}
 #main.test-zoom .tag,#main.test-zoom .mode,#main.test-zoom .pg,#main.test-zoom .ref{font-size:calc(.78rem * var(--test-scale))}
 #main.test-zoom h2{font-size:calc(clamp(30px,3vw,54px) * var(--test-scale))}
 #main.test-zoom :is(.inst,.body){font-size:calc(clamp(18px,1.35vw,25px) * var(--test-scale));overflow-wrap:anywhere}
@@ -17,6 +18,7 @@
 </style></head><body>
 <p style="padding:20px">Loading lesson…</p>
 <script src="../tension-clock.js?v=1"></script>
+<script src="B1-10A-2-test-media.js?v=2"></script>
 <script>
 /* LLS lesson player. A lesson file defines LESSON = {code, title, book, slides:[...]}
    and calls LLS.start(LESSON). Each slide: {stage, title, mode, min, inst, it, ref, body, note}
@@ -86,7 +88,7 @@ function start(L){
       <span class="pos" id="pos"></span>
       <span class="sp"></span>
       ${L.italian?'<button class="pill" id="itb" title="Italian instructions (I)">IT</button>':''}
-      <button class="pill" id="textzoom" type="button" aria-label="Text size, 100 percent" title="Increase slide text size">A+ 100%</button><button class="pill" id="teamsb" title="Number of teams and their names">👥 Teams</button>
+      <span class="test-fit" role="group" aria-label="Slide size"><button class="pill footfit" id="textminus" type="button" aria-label="Make slide smaller">A−</button><output id="textzoom" aria-live="polite">100%</output><button class="pill footfit" id="textplus" type="button" aria-label="Make slide larger">A+</button></span><button class="pill" id="teamsb" title="Number of teams and their names">👥 Teams</button>
       <button class="pill" id="notesb" title="Teacher notes (N)">Notes</button>
       <button class="pill" id="menub" title="All slides (M)" aria-label="All slides">☰</button>
       <button class="pill" id="fsb" title="Full screen (F)" aria-label="Full screen">⛶</button>
@@ -135,9 +137,11 @@ function start(L){
     }
   }
   const beep=()=>playCue(lessonAudio(),[
-    [0,.21,'sawtooth',260,198,.105],[0,.35,'triangle',135,83,.20],
-    [.24,.21,'sawtooth',260,198,.105],[.24,.35,'triangle',135,83,.18],
-    [.52,.95,'sawtooth',220,105,.085],[.52,.98,'triangle',150,62,.27],[.53,.5,'triangle',550,180,.12]
+    [0,.24,'square',262,220,.15],[0,.32,'triangle',148,88,.23],
+    [.24,.27,'square',349,273,.14],[.24,.34,'triangle',165,92,.23],
+    [.50,.29,'square',262,207,.15],[.50,.36,'triangle',148,85,.22],
+    [.80,1.34,'sawtooth',415,134,.13],[.80,1.36,'triangle',198,65,.27],
+    [.80,.83,'sine',740,294,.10],[1.05,1.10,'triangle',310,118,.085]
   ]);
   function correctCue(){
     const a=lessonAudio();
@@ -146,10 +150,12 @@ function start(L){
     playCue(a,[[0,.19,'sine',523.25,523.25,.09],[.075,.23,'sine',659.25,659.25,.09],
       [.15,.35,'sine',783.99,783.99,.12],[.15,.31,'sine',1046.5,1046.5,.045]]);
   }
-  const sizes=[100,125,150,175]; let zoomStep=0;
-  $('textzoom').onclick=()=>{zoomStep=(zoomStep+1)%sizes.length;const z=sizes[zoomStep];
-    $('main').style.setProperty('--test-scale',z/100);$('main').classList.toggle('test-zoom',z!==100);
-    $('textzoom').textContent='A+ '+z+'%';$('textzoom').setAttribute('aria-label','Text size, '+z+' percent. Click to change.');};
+  const sizes=[65,75,85,100,125,150,175]; let zoomStep=3;
+  const applyZoom=()=>{const z=sizes[zoomStep],m=$('main');m.style.setProperty('--test-scale',z/100);
+    m.classList.toggle('test-smaller',z<100);m.classList.toggle('test-zoom',z>100);
+    $('textzoom').textContent=z+'%';$('textminus').disabled=zoomStep===0;$('textplus').disabled=zoomStep===sizes.length-1;};
+  $('textminus').onclick=()=>{zoomStep=Math.max(0,zoomStep-1);applyZoom()};
+  $('textplus').onclick=()=>{zoomStep=Math.min(sizes.length-1,zoomStep+1);applyZoom()};
   const tense=()=>$('clock').classList.toggle('lls-tense',!!run&&left>0&&left<=30);
   const setT=m=>{stop();left=Math.round((m||0)*60);$('clock').classList.remove('end');show();tense()};
   /* 15 Dec (Cole): the teacher decides the timing. − / + change it by a minute (also while it runs),
@@ -228,9 +234,11 @@ function start(L){
   function render(i,fromEnd){
     document.querySelectorAll('#main audio').forEach(a=>{try{a.pause()}catch(e){}});
     cur=Math.max(0,Math.min(L.slides.length-1,i));
+    if('speechSynthesis' in window)window.speechSynthesis.cancel();
+    $('main').scrollTop=0;
     const s=L.slides[cur];
     /* layout variety (Cole 14 Dec): 4 looks in turn, never the same twice in a row; a slide can pick one with look:0-3 */
-    { const m=$('main'),v=s.look!=null?s.look:(cur%4); m.className='screen v'+v; }
+    { const m=$('main'),v=s.look!=null?s.look:(cur%4); m.className='screen v'+v; applyZoom(); }
     /* 14 Dec (Cole: "the whole page, not just the box"): the whole studio changes colour with the activity */
     { const t=((s.stage||'')+' '+(s.mode||'')).toLowerCase();
       const sc=s.scene||(/speak|communication|discuss|debate|role|you decide/.test(t)?'forest':/game|quiz|race|warm|lead-in|hook|front page/.test(t)?'sunset':/grammar|vocab|pronunc|words|bank/.test(t)?'grape':/exam|test|answer|key|check|exit|homework|revision|review|wrap/.test(t)?'night':'sky');
@@ -241,6 +249,10 @@ function start(L){
       ${(()=>{const P=s.fig?{fig:s.fig}:(window.LLS_PICS||{})[cur+1];if(P&&P.fig)return `<div class="body haspic"><div class="bmain">${s.body||''}</div><figure class="spic dia">${P.fig}</figure></div>`;return P?`<div class="body haspic"><div class="bmain">${s.body||''}</div><figure class="spic"><img src="${P.src}" alt="${P.alt}" onerror="const f=this.closest('figure');f.parentNode.classList.remove('haspic');f.remove()"><figcaption><a href="${P.link}" target="_blank" rel="noopener">📷 ${P.credit}</a></figcaption></figure></div>`:`<div class="body">${s.body||''}</div>`})()}
       ${s.ref?`<div class="ref">${s.ref}</div>`:''}`;
     $('notes').textContent=notesText(s,cur);
+    const soundTest=document.createElement('button');soundTest.type='button';soundTest.className='btn';soundTest.style.display='block';soundTest.style.marginTop='.65em';soundTest.textContent='Test the time’s-up buzzer';soundTest.onclick=beep;$('notes').append(soundTest);
+    document.querySelectorAll('#main .test-listen audio').forEach(player=>player.addEventListener('play',()=>{
+      document.querySelectorAll('#main .test-listen audio').forEach(other=>{if(other!==player)other.pause()})
+    }));
     hidden=[...document.querySelectorAll('#main .r')];
     hidden.forEach(el=>{el.classList.add('hid');el.onclick=e=>{e.stopPropagation();reveal(el)}});
     if(fromEnd)hidden.slice().forEach(reveal);
@@ -458,6 +470,42 @@ const revisedStart=(L)=>{
   const comm={stage:'COMMUNICATION · information gap',title:'Who’s missing from your page?',mode:'A/B pairs',min:8,steps:['Open the Communication activity “The year our heroes died” using the Unit 10A page directions.','A and B use different pages. Do not show your page.','Ask for the information you are missing. Then choose one person to add to your museum and explain why.'],it:'Usate le pagine A e B senza mostrarle. Fate domande per completare le informazioni mancanti.',body:chips(['Who was …?','What was … famous for?','That’s the person who …'])+testHelp('Optional model','<p>A: Who was the designer? B: She’s the person who designed the building. A: What was she famous for?</p>'),ref:'English File B1 · Unit 10A → Communication: The year our heroes died (follow the A/B page references in your edition)',bk:'pp.18–19 · pairs first, then compare decisions across pairs.',note:'Assign A/B before opening the book. If the class does not have the pages, use the following supported chain or run the existing museum guide activity in pairs. Ask a second pair to challenge each recommendation.'};
   for(let i=S.length;i>=14;i--){if(ux[i])ux[i+1]=ux[i];else delete ux[i+1]} delete ux[14];
   S.splice(13,0,comm);
+
+  const media=window.LLS_TEST_MEDIA||{};
+  const photo=(key,alt,wide=false)=>{const a=media[key];if(!a)return '<p>'+alt+'</p>';return '<figure class="'+(wide?'test-romepic':'')+'"><img src="'+a.src+'" data-original="'+a.original+'" onerror="if(this.dataset.original){this.src=this.dataset.original;delete this.dataset.original}" alt="'+alt+'"><figcaption class="test-credit"><a href="'+a.page+'" target="_blank" rel="noopener">'+a.credit+'</a></figcaption></figure>';};
+  const cardsPhoto=(items)=>'<div class="test-pics">'+items.map(([id,label])=>'<div class="card"><b>'+label+'</b>'+photo(id,label)+'</div>').join('')+'</div>';
+  const track=(id,label,script)=>'<div class="test-listen"><b>'+label+'</b><audio controls preload="none" aria-label="'+label+'" src="B1-10A-2-test-audio/'+id+'.mp3"></audio>'+testHelp('Teacher read-aloud script', '<p>'+script+'</p>')+'</div>';
+  const no=indices=>indices.forEach(i=>delete ux[i+1]);
+  const replace=(i,data)=>Object.assign(S[i],data);
+  // Keep the accepted memory, ranking and personal-icons activities; improve only their delivery.
+  no([0,1,2,4,5,7,10,12,13,14,15]);
+  replace(0,{title:'Check your homework',mode:'Pairs',make:'check exercises 1a–1d',steps:['Open your Workbook at page 68.','Swap books with the person next to you.','Compare your answers to exercises 1a, 1b, 1c and 1d. Ask the teacher only about answers you disagree on.'],it:'Aprite il Workbook a pagina 68. Scambiate i quaderni e confrontate le risposte degli esercizi 1a–1d.',body:boxes([{h:'Workbook · page 68',html:'<p class="big">Exercises 1a, 1b, 1c and 1d</p>'}]),note:'Homework only. Move to the Rome photo on the next slide. No grammar puzzle on this slide.'});
+  const rome={stage:'WARMER · look and talk',title:'Where are we?',mode:'Pairs',min:3,steps:['Look at the photo below. Tell your partner what the building is and where it is.','Pick one landmark near you. Tell your partner what makes it memorable.'],it:'Guardate la foto. Che edificio è e dove si trova? Poi scegliete un luogo famoso vicino a voi.',body:photo('rome','Exterior of the Colosseum in Rome',true),note:'Elicit the Colosseum in Rome, then ask for one or two local examples. Model: The Colosseum, which is in Rome, is famous for its arches.'};
+  replace(1,{steps:['Look at the numbered boxes below. Read the name in box 1: Zaha Hadid.','Write one question whose answer is “Zaha Hadid”. Use who, which, where or whose. You have 30 seconds.','Tap the blue ? under box 1 to see an example question. Continue with the remaining numbered boxes.'],model:'Answer: Rome → Question: What is the city where you can visit the Colosseum?',it:'Leggete il nome nel riquadro 1. Scrivete una domanda che abbia quel nome come risposta. Poi toccate il punto interrogativo blu sotto il riquadro.',note:'Point to the printed name, then to the blue question-mark button below it. Accept other questions if the named person or place answers them.'});
+  const UK=[['phone','A · Red phone box'],['lamp','B · Anglepoise desk lamp'],['penguin','C · Penguin book cover'],['skirt','D · Miniskirt']];
+  replace(2,{title:'What makes a design worth showing?',steps:['Read the definition under these instructions.','Look at pictures A–D and read the name below each picture.','Pick one object for the exhibition. Tell your partner why visitors would remember it.'],it:'Un museo del design mostra oggetti per spiegare come sono stati progettati. Scegliete un oggetto tra A e D e spiegate perché.',body:strip('A design museum shows objects such as lamps or book covers and explains how and why people designed them.')+cardsPhoto(UK),note:'Point out C (Penguin book cover) and D (miniskirt). Do not tell students the dates yet.'});
+  const dateScript='Listen to four dates. A: the red phone box, nineteen twenty-four. B: the Anglepoise lamp, nineteen thirty-five. C: the Penguin cover, nineteen forty-six. D: the miniskirt, nineteen sixty-six.';
+  const groupScripts=[
+   'The Post Office held a competition to design a phone box. The winner was the architect Giles Gilbert Scott. He preferred silver on the outside and blue inside. Red was chosen so the box would stand out from a distance. In nineteen twenty-six the first red boxes in London appeared.',
+   'George Carwardine was an engineer who worked on car suspension. He designed a lamp with a jointed arm, inspired by how a human arm moves. The model numbered twelve twenty-seven is still made today.',
+   'Allen Lane wanted good books to be affordable. His secretary suggested the penguin as the symbol, and Edward Young went to London Zoo to sketch penguins. On early Penguin covers, orange meant fiction, blue meant biography, and green meant crime.',
+   'The designer Mary Quant helped make the miniskirt fashionable. She named it after the Mini, her favourite car. Not everybody liked it. Coco Chanel thought the style was awful.'
+  ];
+  replace(4,{title:'Which decade?',steps:['Look at the four objects in the picture cards below.','With your partner, write a guess for each letter, A–D. A decade is ten years, for example the 1980s.','Press Play under “Four dates”. Listen and change any guesses you want to change.','Tap “Check the four decades” only after listening.'],it:'Scrivete un decennio per ogni lettera A–D. Premete Play sotto “Four dates”. Poi aprite “Check the four decades”.',body:cardsPhoto(UK)+track('dates','Four dates · LLS recording',dateScript)+testHelp('Check the four decades','<p>A: 1920s · B: 1930s · C: 1940s · D: 1960s.</p>'),ref:'Linked to English File B1 · p.98 ex.5a · original LLS recording, not Oxford track 10.3',note:'Do not open the answer panel during prediction. Show how to say one decade that is not an answer, e.g. the 1980s.'});
+  replace(5,{title:'Listen for six details',steps:['Read the six numbered questions below.','Press Play under “Museum audio guide”. Pause between the four objects if you need more time. Write a short answer next to each number.','Compare answers with your partner. Replay any part you disagree on.','Tap the blue ? after each question to check.'],it:'Leggete le sei domande sotto. Ascoltate l’audioguida e scrivete le risposte da 1 a 6. Confrontatele in coppia e poi toccate i punti interrogativi blu.',body:track('guide','Museum audio guide · LLS recording',groupScripts.join(' '))+S[5].body.split('<div class="warn">')[0],ref:'Linked to English File B1 · p.98 ex.5b–c · original LLS recording, not Oxford track 10.4',note:'The guide covers the four objects in A–D order. Read the supplied script if audio fails. Answers appear beside each question.'});
+  replace(7,{title:'Why red? Compare the two sources',steps:['Before watching, tell your partner why the audio guide says red was chosen.','Press “Play video here”. Listen for the reason the presenter gives for painting the phone box red.','Write the reason you actually heard. Then tell a partner: “The guide says … . The video says … .” Does the video give the same reason?'],it:'Ricordate il motivo dato nell’audioguida. Poi guardate il video e annotate il motivo che sentite nel video. Confrontate le due risposte.',body:video('V8zC2OHReXs',{label:'Why are British phone boxes red? · Britain, Explained'})+boxes([{h:'Audio guide',html:'<p>It says red was chosen because …</p>'},{h:'Video',html:'<p>The presenter says …</p>'}])+testHelp('Check what to listen for','<p>The guide gives visibility from a distance. For the video, accept only an explanation students can point to in the clip; don’t supply a “new fact”.</p>'),note:'Let them replay to find the evidence. If the clip will not play, ask pairs to explain the guide’s reason and suggest a different colour that would also be easy to spot.'});
+  S[9].stage='COMMUNICATION · in the lesson · SB p.98 ex.6'; S[9].body+=testHelp('Open the speaking frames','<p>My icon is …, who / which … . I chose … because … .</p><p>Listener: What made you choose …? What else do you know about …?</p>');
+  replace(10,{title:'Two words, one idea',steps:['Look at the six photos below. Read each label aloud with your partner.','Read the four extra chain words in the box below the photos.','Cover the labels. Describe two photos without saying the words. Your partner names the objects.'],it:'Leggete le etichette sotto le sei foto, poi le quattro espressioni nel riquadro. Coprite le etichette e descrivete due oggetti al compagno.',body:cardsPhoto([['phone','phone box'],['lamp','desk lamp'],['book','book cover'],['bus','bus stop'],['coffee','coffee shop'],['chair','office chair']])+boxes([{h:'Four more words before the chain game',html:'<p><b>box office</b> (where you buy theatre tickets) · <b>office building</b> (a building with offices) · <b>building site</b> (where construction happens) · <b>site manager</b> (the person in charge there)</p>'}]),note:'Teach and say all ten before the game. Keep an on-screen bank during the first round, then remove it when ready.'});
+  replace(12,{title:'Match the clues to the compounds',steps:['Read clue A in the left column. Tap it.','In the right column, tap the whole expression that fits the clue.','If it turns green, say it to your partner. If it doesn’t, try another answer. Continue with B–H.'],it:'Toccate l’indizio A a sinistra, poi l’espressione completa giusta a destra. Continuate con B–H.',body:match([['A red kiosk for making calls','phone box'],['A light that sits on a work table','desk lamp'],['The outside front of a book','book cover'],['A marked place to wait for a bus','bus stop'],['A business where you order a cappuccino','coffee shop'],['A wheeled seat at a workstation','office chair'],['The person in charge of a construction site','site manager'],['The place where a new building is going up','building site']],{seed:12}),note:'The right side now uses complete expressions; the clues distinguish them. Only a correct match chimes.'});
+  const card=(rows)=>'<ul>'+rows.map(r=>'<li>'+r+'</li>').join('')+'</ul>';
+  replace(13,{stage:'COMMUNICATION · extra speaking from the back-of-book section',title:'Ask the other museum guide',steps:['Work in pairs. Decide who is A and who is B. Use two devices, or let the teacher show you and your partner your cards separately.','Tap the arrow by your card below. Write the two facts you can see. Close your card before your partner opens theirs.','Ask your partner two questions to fill your gaps. Then choose one person to feature and give a reason.'],it:'Assegnate A e B. Aprite con la freccia solo la vostra scheda. Poi chiedete al compagno i due dati mancanti.',body:testHelp('Student A: open your card',card(['Alan Rickman · played Professor Snape','David Bowie · was famous for ______','Muhammad Ali · was a world champion boxer','Leonard Cohen · wrote the song ______']))+testHelp('Student B: open your card',card(['Alan Rickman · played ______','David Bowie · was famous for music','Muhammad Ali · was a world champion ______','Leonard Cohen · wrote the song Hallelujah']))+boxes([{h:'Ask like this',html:'<p>Who did Alan Rickman play? · What was David Bowie famous for? · What sport did Muhammad Ali compete in? · Which song did Leonard Cohen write?</p>'}]),ref:'Original on-slide A/B adaptation inspired by English File 10A’s back-of-book Communication activity',note:'This is extra speaking. The earlier “Who are YOUR icons?” is part of the main lesson’s coursebook sequence. On a shared display have A look away while B copies; then switch. Keep all groups engaged; no book hunt required.'});
+  S[14].steps[1]='Open “Chain word bank” for round one. Hide it in round two if everyone is ready.';
+  S[14].body=S[14].body.replace('Optional help: chain word bank','Chain word bank');
+  replace(15,{title:'Play one round together',steps:['Open the “10A games” link below.','Choose “Match the compounds”. One partner reads a clue aloud; the other chooses. Swap after each answer.','Close the game after one round and come back to this lesson.'],it:'Aprite “10A games”, scegliete “Match the compounds” e alternatevi a ogni risposta.',note:'Run one round on a pair device or on the board. The other games are available for homework.'});
+  for(let n=S.length;n>=2;n--){if(ux[n])ux[n+1]=ux[n];else delete ux[n+1]}
+  delete ux[2]; S.splice(1,0,rome);
+  window.LLS_PICS={};
+
   originalStart(L);
 };
 revisedStart({italian:true,course:'EF-B1',plan:'10A-2',code:'B1 10A-2',title:'British design icons',book:'English File B1 · 10A Idols and icons (part 2) · SB pp.98–99',slides:[
