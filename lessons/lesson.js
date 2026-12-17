@@ -62,11 +62,11 @@ function start(L){
     <div class="marquee"><span class="badge"><img src="lls-logo.png" alt="London Language School"></span><span class="code">${esc(L.code)}</span><span class="ltitle">${esc(L.title)}</span><span class="book">${esc(L.book)}</span><span class="dots" id="dots"></span></div>
     <main class="screen" id="main"></main>
     <div class="foot">
-      <button class="pill tadj" id="tminus" title="1 minute less (−)" aria-label="One minute less">−</button><button class="clock" id="clock" title="Start / pause timer (T)">0:00</button><button class="pill tadj" id="tplus" title="1 minute more (+)" aria-label="One minute more">+</button><button class="pill" id="tset" title="Choose the time for this activity">⏱ Set</button><button class="pill" id="treset" title="Reset timer" aria-label="Reset timer">↺</button><button class="pill" id="tmute" title="Last-30-seconds tension sound on/off" aria-label="Tension sound on or off">🔊</button>
+      <button class="pill tadj" id="tminus" title="1 minute less (−)" aria-label="One minute less">−</button><button class="clock" id="clock" title="Start / pause timer (T)">0:00</button><button class="pill tadj" id="tplus" title="1 minute more (+)" aria-label="One minute more">+</button><button class="pill" id="tset" title="Choose the time for this activity">⏱ Set</button><button class="pill" id="treset" title="Reset timer" aria-label="Reset timer">↺</button><button class="pill" id="tmute" title="Lesson sounds on/off" aria-label="Lesson sounds on or off">🔊</button>
       <span class="pos" id="pos"></span>
       <span class="sp"></span>
       ${L.italian?'<button class="pill" id="itb" title="Italian instructions (I)">IT</button>':''}
-      <button class="pill" id="teamsb" title="Number of teams and their names">👥 Teams</button>
+      <button class="pill" id="correctb" title="Play a chime for a correct answer" aria-label="Correct answer chime">✓ Correct</button><button class="pill" id="teamsb" title="Number of teams and their names">👥 Teams</button>
       <button class="pill" id="notesb" title="Teacher notes (N)">Notes</button>
       <button class="pill" id="menub" title="All slides (M)" aria-label="All slides">☰</button>
       <button class="pill" id="fsb" title="Full screen (F)" aria-label="Full screen">⛶</button>
@@ -87,7 +87,46 @@ function start(L){
   const show=()=>{$('clock').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
   const stop=()=>{clearInterval(run);run=null};
   const T=window.LLSTension;
-  const beep=()=>{if(T){T.end();return}try{const a=new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),g=a.createGain();o.frequency.value=880;o.connect(g);g.connect(a.destination);g.gain.setValueAtTime(.2,a.currentTime+t);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch(e){}};
+  // Two distinct classroom cues, using the same mute control as the countdown.
+  let fxContext=null,lastCorrect=-Infinity;
+  function lessonAudio(){
+    if(T&&T.muted())return null;
+    try{
+      if(T)return T.unlock();
+      if(!fxContext)fxContext=new (window.AudioContext||window.webkitAudioContext)();
+      if(fxContext.state==='suspended')fxContext.resume().catch(()=>{});
+      return fxContext;
+    }catch(e){return null}
+  }
+  function playCue(a,notes){
+    if(!a)return;
+    const start=a.currentTime+.015;
+    for(const [offset,duration,type,from,to,level] of notes){
+      const t=start+offset, o=a.createOscillator(), g=a.createGain();
+      o.type=type;
+      o.frequency.setValueAtTime(from,t);
+      if(to!==from)o.frequency.exponentialRampToValueAtTime(to,t+duration*.8);
+      g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(level,t+.018);
+      g.gain.exponentialRampToValueAtTime(.0001,t+duration);
+      o.connect(g);g.connect(a.destination);
+      o.onended=()=>{o.disconnect();g.disconnect()};
+      o.start(t);o.stop(t+duration+.01);
+    }
+  }
+  const beep=()=>playCue(lessonAudio(),[
+    [0,.28,'triangle',330,240,.15],[0,.29,'sine',165,110,.15],
+    [.36,.28,'triangle',294,220,.16],[.36,.32,'sine',147,98,.15],
+    [.72,.68,'triangle',220,147,.20],[.72,.48,'sine',130,85,.16],[.74,.55,'sine',440,330,.08]
+  ]);
+  function correctCue(){
+    const a=lessonAudio();
+    if(!a||a.currentTime-lastCorrect<.22)return;
+    lastCorrect=a.currentTime;
+    playCue(a,[[0,.19,'sine',523.25,523.25,.09],[.075,.23,'sine',659.25,659.25,.09],
+      [.15,.35,'sine',783.99,783.99,.12],[.15,.31,'sine',1046.5,1046.5,.045]]);
+  }
+  $('correctb').addEventListener('click',correctCue);
   const tense=()=>$('clock').classList.toggle('lls-tense',!!run&&left>0&&left<=30);
   const setT=m=>{stop();left=Math.round((m||0)*60);$('clock').classList.remove('end');show();tense()};
   /* 15 Dec (Cole): the teacher decides the timing. − / + change it by a minute (also while it runs),
@@ -121,7 +160,7 @@ function start(L){
     d.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')apply(false);if(e.key==='Escape')d.remove()};
     setTimeout(()=>{sm.focus();sm.select()},50);
   }
-  const toggleT=()=>{if(run){stop();tense();return}if(left<=0)setT(slideMin(cur)||3);if(T)T.unlock();run=setInterval(()=>{left--;show();if(T)T.tick(left);if(left<=0){stop();$('clock').classList.add('end');beep()}tense()},1000);tense()};
+  const toggleT=()=>{if(run){stop();tense();return}if(left<=0)setT(slideMin(cur)||3);lessonAudio();run=setInterval(()=>{left--;show();if(T)T.tick(left);if(left<=0){stop();$('clock').classList.add('end');beep()}tense()},1000);tense()};
   const muteIcon=()=>{const b=$('tmute');if(b)b.textContent=T&&T.muted()?'🔇':'🔊'};
   if($('tmute')){if(!T)$('tmute').hidden=true;else{$('tmute').onclick=()=>{T.toggleMute();muteIcon()};muteIcon()}}
   $('clock').onclick=toggleT;$('treset').onclick=()=>setT(slideMin(cur));
@@ -204,7 +243,7 @@ function start(L){
     document.querySelectorAll('#main [data-match]').forEach(m=>{let pick=null;
       m.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('ok'))return;e.stopPropagation();
         if(b.classList.contains('mw')){m.querySelectorAll('.mw').forEach(x=>x.classList.remove('pick'));b.classList.add('pick');pick=b;return}
-        if(!pick)return;if(pick.dataset.k===b.dataset.k){pick.classList.add('ok');b.classList.add('ok');b.prepend(Object.assign(document.createElement('b'),{textContent:pick.querySelector('b').textContent+' '}));pick.classList.remove('pick');pick=null}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600)}};
+        if(!pick)return;if(pick.dataset.k===b.dataset.k){correctCue();pick.classList.add('ok');b.classList.add('ok');b.prepend(Object.assign(document.createElement('b'),{textContent:pick.querySelector('b').textContent+' '}));pick.classList.remove('pick');pick=null}else{b.classList.add('no');setTimeout(()=>b.classList.remove('no'),600)}};
       const sb=m.nextElementSibling;if(sb&&sb.classList.contains('mshow'))sb.onclick=e=>{e.stopPropagation();m.querySelectorAll('.mw').forEach(w=>{if(w.classList.contains('ok'))return;const d=m.querySelector(`.md[data-k="${w.dataset.k}"]`);w.classList.add('ok');d.classList.add('ok');d.prepend(Object.assign(document.createElement('b'),{textContent:w.querySelector('b').textContent+' '}))})}});
     $('pos').textContent=`${cur+1} / ${L.slides.length}`;
     if($('stopb')&&L.plan&&!L.bio&&!L.conv&&typeof stopLabel==='function'&&!/✓|Tap/.test($('stopb').textContent)&&!/Opening/.test($('stopb').textContent))$('stopb').textContent=stopLabel();

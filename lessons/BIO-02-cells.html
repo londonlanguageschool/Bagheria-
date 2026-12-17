@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="lesson.css?v=18"><style>#main>*{zoom:var(--bio2-zoom,1)}#bio2-class-note{margin:8px 0 12px;padding:8px 12px;border:2px solid #9d6314;border-radius:12px;background:#fff6d1;color:#241b10}#bio2-class-note label{font-weight:700;display:block}#bio2-class-note textarea{box-sizing:border-box;width:100%;min-height:4em;padding:6px;margin-top:4px;font:inherit;color:inherit;background:#fff;border:1px solid #9d6314;border-radius:6px;resize:vertical}#bio2-write:focus-visible,#bio2-zoom:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style></head><body>
 <p style="padding:20px">Loading lesson…</p>
 <script src="../tension-clock.js?v=1"></script>
-<script src="lesson.js?v=20"></script>
+<script src="lesson.js?v=21"></script>
 <script>
 window.LLS_PICS={};
 window.LLS_UX={};
@@ -125,10 +125,10 @@ slides:[
  icq:['How many points for a [2] question? (two)'],bk:'pp.40–41 – peer marking with the mark scheme',
  note:'EXAM (7 min + 3 marking).'},
 {stage:'QUICKFIRE',title:'Match the term – 60 seconds',mode:'Teams',min:2,
- it:"Date una definizione senza dire il termine. La squadra indovina; poi cambiate chi dà l’indizio.",
- who:'Two teams',make:'four terms recalled from clues',steps:['Keep the answers covered. One student gives a definition without saying the term.','Your team guesses. Swap the clue-giver each round.','After 60 seconds, tap to check the four definitions.'],
- model:'1 organ → D',
- body:qa([['organ','D · a group of tissues working together'],['tissue','A · a group of similar cells doing the same job'],['specialised cell','B · a cell adapted for a particular function'],['magnification','C · how many times larger an image is']],{stack:true}),
+ it:"Toccate un termine a sinistra e la sua definizione a destra. Una risposta esatta diventa verde.",
+ who:'Two teams',make:'four terms recalled from clues',steps:['Tap a term on the left.','Tap its definition on the right. A correct match turns green.','Try to match all four in 60 seconds. Swap who chooses each time.'],
+ model:'Cell membrane → controls what enters and leaves a cell',
+ body:match([['organ','A group of tissues working together'],['tissue','A group of cells with similar structure and a shared function'],['specialised cell','A cell adapted for a particular job'],['magnification','How many times larger an image is']]),
  icq:['How long? (60 seconds)'],bk:'pp.42–49 Review games',
  note:'QUICKFIRE (2 min).'},
 {stage:'EXIT TICKET',title:'Stop the press! 3 · 2 · 1',mode:'Alone',min:3,
