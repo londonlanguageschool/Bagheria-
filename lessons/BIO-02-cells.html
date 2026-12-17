@@ -2,7 +2,7 @@
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LLS lesson</title><meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="lesson.css?v=18"></head><body>
+<link rel="stylesheet" href="lesson.css?v=18"><style>#main>*{zoom:var(--bio2-zoom,1)}#bio2-class-note{margin:8px 0 12px;padding:8px 12px;border:2px solid #9d6314;border-radius:12px;background:#fff6d1;color:#241b10}#bio2-class-note label{font-weight:700;display:block}#bio2-class-note textarea{box-sizing:border-box;width:100%;min-height:4em;padding:6px;margin-top:4px;font:inherit;color:inherit;background:#fff;border:1px solid #9d6314;border-radius:6px;resize:vertical}#bio2-write:focus-visible,#bio2-zoom:focus-visible{outline:2px solid currentColor;outline-offset:3px}</style></head><body>
 <p style="padding:20px">Loading lesson…</p>
 <script src="../tension-clock.js?v=1"></script>
 <script src="lesson.js?v=20"></script>
@@ -22,7 +22,7 @@ const PLANT=`<svg viewBox="-110 0 600 300" role="img" aria-label="Labelled plant
 const BACT=`<svg viewBox="-150 0 620 240" role="img" aria-label="Labelled bacterial cell"><rect x="-150" width="620" height="240" fill="#fff"/><text x="10" y="22" ${F} font-size="17" font-weight="700">Bacterial cell (diagram)</text><rect x="90" y="80" width="240" height="100" rx="50" fill="#fff4c2" stroke="#b8860b" stroke-width="9" opacity=".9"/><rect x="100" y="90" width="220" height="80" rx="40" fill="#fde9a6" stroke="#2d7a46" stroke-width="4"/><rect x="106" y="96" width="208" height="68" rx="34" fill="#fff8e1" stroke="#c0392b" stroke-width="1.5"/><path d="M170 130 c10 -25 40 -25 50 0 s40 25 50 0" fill="none" stroke="#5b3fb0" stroke-width="3"/><circle cx="140" cy="115" r="9" fill="none" stroke="#d62828" stroke-width="2.5"/><circle cx="285" cy="148" r="7" fill="none" stroke="#d62828" stroke-width="2.5"/><path d="M330 130 q20 -20 40 0 t40 0" fill="none" stroke="#111" stroke-width="2.5"/>${L(220,130,250,210,'circular DNA (no nucleus)')}${L(140,115,60,40,'plasmid','end')}${L(370,130,380,90,'flagellum')}${L(150,174,40,210,'cell wall (not cellulose)','end')}${L(200,82,220,45,'slime capsule')}${L(300,165,350,200,'cell membrane')}</svg>`;
 const LEVELS=`<svg viewBox="0 0 440 150" role="img" aria-label="Cell to tissue to organ to organ system to organism"><rect width="440" height="150" fill="#fff"/>${['cell','tissue','organ','organ system','organism'].map((t,i)=>`<rect x="${8+i*86}" y="${60-i*8}" width="78" height="${30+i*16}" rx="10" fill="${['#ffd23f','#ffb36b','#ff8a8a','#b9a7f0','#8fd48a'][i]}" stroke="#111"/><text x="${47+i*86}" y="${80+i*0}" ${F} font-size="14" text-anchor="middle" font-weight="700">${t}</text>${i<4?`<text x="${88+i*86}" y="82" font-size="18">→</text>`:''}`).join('')}<text x="10" y="140" ${F} font-size="14" fill="#555">e.g. stomach-lining cell → lining tissue → stomach → digestive system → you (SB p.41)</text></svg>`;
 const TRI=`<svg viewBox="0 0 300 220" role="img" aria-label="Magnification triangle"><rect width="300" height="220" fill="#fff"/><polygon points="150,15 280,200 20,200" fill="#fff6d1" stroke="#111" stroke-width="3"/><line x1="70" y1="120" x2="230" y2="120" stroke="#111" stroke-width="3"/><line x1="150" y1="120" x2="150" y2="200" stroke="#111" stroke-width="3"/><text x="150" y="95" ${F} font-size="34" text-anchor="middle" font-weight="700">I</text><text x="100" y="175" ${F} font-size="34" text-anchor="middle" font-weight="700">M</text><text x="200" y="175" ${F} font-size="34" text-anchor="middle" font-weight="700">A</text><text x="150" y="215" ${F} font-size="13" text-anchor="middle">M = I ÷ A · same units first!</text></svg>`;
-LLS.start({bio:{ch:2,classes:['1G','2G','4G']},code:'BIO 2',title:'Cells',book:'Cambridge IGCSE Biology Coursebook · Chapter 2 · pp.34–41',
+LLS.start({bio:{ch:2,classes:['1G','2G','4G']},code:'BIO 2',title:'Cells',italian:true,book:'Cambridge IGCSE Biology Coursebook · Chapter 2 · pp.34–41',
 booklet:`EFL booklet used for task design and classroom language only – the science follows the Cambridge IGCSE syllabus and the coursebook.
 • pp.22–23 Giving + checking instructions – numbered steps, a worked example, ICQs instead of “Do you understand?”.
 • p.23 Eliciting – poll and guessing before any definition (slides 1, 4).
@@ -34,96 +34,186 @@ booklet:`EFL booklet used for task design and classroom language only – the sc
 • pp.12–13 Vocabulary support – key terms with Italian, max 6–7 new words per stage.`,
 slides:[
 /* ===== HOUR 1 · pp.34–40 ===== */
-{stage:'FRONT PAGE',title:'A whale, a mushroom, an oak tree and you',mode:'Pairs',min:3,page:'34–41',
+{stage:'FRONT PAGE',title:'A whale, a mushroom, an oak tree and you',mode:'Pairs',min:3,
+ it:"Scegliete una risposta. Spiegate perché le altre non vanno bene.",
  who:'Pairs',make:'a letter + a reason',steps:['Read the 4 options.','Choose the ONE thing all four have in common.','Say WHY the others are wrong.'],
  model:'Not D – an oak tree doesn\'t move from place to place.',
- body:qa([['A They all have a skeleton.'],['B They all make their own food.'],['C They are all made of cells.'],['D They all move from place to place.']],{nonum:true})+`<div class="box k r" style="margin-top:10px"><h3>C – all living things are made of cells</h3><p><b>cell</b> = the smallest unit of life (cellula) · <b>unicellular</b> (one cell, e.g. a bacterium) · <b>multicellular</b> (many cells, e.g. you)</p></div>`+CH('A red blood cell has no nucleus. Is it still alive? Use MRS GREN from Chapter 1 in your answer.','Arguably not fully – it cannot grow or reproduce (no nucleus/DNA), but it still respires. Living organisms show all seven characteristics; a single cell type may not.'),
+ body:qa([['A They all have a skeleton.'],['B They all make their own food.'],['C They are all made of cells.'],['D They all move from place to place.']],{nonum:true})+`<div class="box k r" style="margin-top:10px"><h3>C – all living things are made of cells</h3><p><b>cell</b> = the smallest unit of life (cellula) · <b>unicellular</b> (one cell, e.g. a bacterium) · <b>multicellular</b> (many cells, e.g. you)</p></div>`+CH('A red blood cell has no nucleus. Is it still alive? Use MRS GREN from Chapter 1 in your answer.','Yes. A mature red blood cell is a living, specialised cell. It gets energy from glucose, but without a nucleus it cannot divide. It is not a complete organism.'),
  icq:['Do you just choose a letter? (no – a reason too)'],bk:'p.23 Eliciting · p.40 votes with reasons',
  note:'STARTER (3 min). Hands-up vote, then tap.'},
-{stage:'MICROSCOPE',title:'How do we see a cell?',mode:'Pairs',min:4,page:'34–41',
+{stage:'MICROSCOPE',title:'How do we see a cell?',mode:'Pairs',min:4,
+ it:"Trovate le parti del microscopio. Calcolate l’ingrandimento totale.",
  who:'Pairs',make:'2 parts + 1 calculation',steps:['Which part do you look THROUGH?','Which parts CHANGE the magnification?','Calculate: eyepiece ×10, objective ×40 → total?'],
  model:'eyepiece ×10, objective ×4 → ×40',
  body:chips(['objective lenses','stage','eyepiece','light source','focus knob'])+qa([['You look through the…','eyepiece (oculare)'],['Magnification changes with the…','objective lenses (obiettivi)'],['×10 eyepiece and ×40 objective = ?','×400 (eyepiece × objective)']],{stack:true})+CH('Why can\'t a light microscope show you a ribosome clearly?','Ribosomes are too small – smaller than the resolution of a light microscope (you need an electron microscope).'),
  icq:['Do you add or multiply the two lenses? (multiply)'],bk:'p.22 worked example first',
  note:'MICROSCOPE (4 min). Use a real microscope if you have one.'},
 {stage:'ANIMAL CELL · SB pp.34–37',title:'Jobs inside an animal cell',mode:'Pairs',min:8,page:'34–37',
- who:'Pairs',make:'5 matches (number + letter)',steps:['Read SB pp.34–37 (3 minutes).','Match each worker 1–5 to its job advert a–e.','Use the diagram to check where each part is.'],
+ it:"Cercate il disegno della cellula animale. A indica, B dice il nome e la funzione. Poi scambiate i ruoli.",
+ who:'Pairs',make:'five labels + one explanation',steps:['Open pp.34–37 and find the animal-cell diagram.','Close the book. Student A: sketch the cell and point to each part. Student B: say its name and job. Swap after three parts.','Open the book and check your five labels. Explain one part without looking.'],
  model:'cell wall → “Strong wall needed – made of cellulose” (a plant part – not in this list!)',
  fig:ANIMAL,
  body:qa([['1 Nucleus','d · controls the cell\'s activities; contains the genetic material (DNA)'],['2 Cytoplasm','e · where most chemical reactions take place'],['3 Cell membrane','b · controls what enters and leaves the cell'],['4 Mitochondria','c · release energy by aerobic respiration'],['5 Ribosomes','a · make proteins (protein synthesis)']],{nonum:true,stack:true})+boxes([{c:'y',h:'Job adverts',html:'<p>a protein builder · b security guard: what enters and leaves · c power station: release energy · d boss: control the cell, keep the DNA · e workspace: most chemical reactions</p>'}])+CH('Muscle cells have many more mitochondria than skin cells. Suggest why.','Muscle cells need a lot of energy for contraction; more mitochondria → more aerobic respiration → more energy released.'),
  icq:['Write the letter or the whole job? (the letter)','Where are the answers? (SB pp.34–37)'],bk:'pp.12–13 Reading support · p.10 CCQ: Do mitochondria MAKE energy? (no – they release it)',
  note:'ANIMAL CELL (8 min). Exam wording on the answers. Common error: mitochondria “make” energy.'},
 {stage:'PLANT CELL · SB pp.34–37',title:'Plant cells have 3 extras',mode:'Pairs',min:5,page:'34–37',
- who:'Pairs',make:'3 names',steps:['Books closed. Read the 3 clues.','Name each extra part.','Open the book and check with the diagram.'],
+ it:"Prima chiudete il libro. Leggete gli indizi e nominate le tre strutture. Poi controllate il disegno nel libro.",
+ who:'Pairs',make:'3 names',steps:['Books closed. Read the 3 clues.','Name each extra part.','Open pp.34–37 and check the plant-cell diagram.'],
  model:'Controls what enters and leaves → cell membrane (animal cells have this too)',
  fig:PLANT,
  body:qa([['A strong layer outside the membrane. Made of cellulose. Gives support.','cell wall (parete cellulare)'],['A big space full of cell sap. Keeps the cell firm.','large permanent vacuole (vacuolo)'],['Where photosynthesis happens.','chloroplast (cloroplasto)']],{stack:true})+CH('A root hair cell is a plant cell but has NO chloroplasts. Explain why.','It is underground – no light, so no photosynthesis; chloroplasts would be useless there.'),
  icq:['Books open or closed first? (closed)'],bk:'p.23 Eliciting with clues',
  note:'PLANT CELL (5 min).'},
-{stage:'SORTING DESK',title:'Animal, plant or both?',mode:'Pairs',min:4,page:'34–37',
+{stage:'SORTING DESK',title:'Animal, plant or both?',mode:'Pairs',min:4,
+ it:"Dividete le strutture in tre gruppi: solo animale, entrambe, solo vegetale.",
  who:'Pairs',make:'a 3-column sort',steps:['Draw 3 columns: ANIMAL ONLY · BOTH · PLANT ONLY.','Sort the 8 parts.','Tap to check – one column is a trick!'],
  model:'cell wall → PLANT ONLY',
- body:chips(['nucleus','chloroplast','ribosomes','vacuole (large, permanent)','cell membrane','mitochondria','cytoplasm'])+qa([['ANIMAL ONLY','nothing! (at IGCSE level)'],['BOTH','nucleus · cytoplasm · cell membrane · mitochondria · ribosomes'],['PLANT ONLY','cell wall · chloroplast · large permanent vacuole']],{stack:true})+CH('Under a microscope you see a cell with a nucleus and a membrane but no wall. Animal or plant? How sure can you be?','Almost certainly animal – no cell wall; but you should also check for chloroplasts/large vacuole (absence of wall is the key feature).'),
+ body:chips(['nucleus','chloroplast','ribosomes','vacuole (large, permanent)','cell membrane','mitochondria','cytoplasm','cell wall'])+qa([['ANIMAL ONLY','nothing! (at IGCSE level)'],['BOTH','nucleus · cytoplasm · cell membrane · mitochondria · ribosomes'],['PLANT ONLY','cell wall · chloroplast · large permanent vacuole']],{stack:true})+CH('Under a microscope you see a cell with a nucleus and a membrane but no wall. Animal or plant? How sure can you be?','Almost certainly animal – no cell wall; but you should also check for chloroplasts/large vacuole (absence of wall is the key feature).'),
  icq:['How many columns? (three)'],bk:'p.16 Visual organisers – a grid makes the comparison visible',
  note:'SORT (4 min).'},
 {stage:'BACTERIA · SB p.40',title:'I have no nucleus. What am I?',mode:'Pairs',min:8,page:'40',
- who:'Pairs',make:'one line per part',steps:['Guess: what has no nucleus but can swim?','Read SB p.40.','Write one line for each part. Tap to check.'],
+ it:"Cercate il disegno del batterio a pagina 40. Scrivete una somiglianza e due differenze rispetto a una cellula animale.",
+ who:'Pairs',make:'one similarity + two differences',steps:['Open p.40 and find the bacterial cell diagram.','Student A: describe where the DNA is. Student B: explain how this differs from an animal cell.','Together, write one feature both have and two differences. Use the cards to check the vocabulary.'],
  model:'flagellum → helps the bacterium move',
  fig:BACT,
  body:qa([['cell wall','protects, gives shape – NOT made of cellulose'],['cell membrane','controls what enters and leaves'],['cytoplasm','most chemical reactions'],['circular DNA','main genetic material – free in the cytoplasm, no nucleus'],['plasmids','small loops of DNA (extra genes, e.g. antibiotic resistance)'],['flagellum / slime capsule (if present)','movement / protection']],{stack:true})+CH('Why are plasmids useful to genetic engineers? (link to Ch20)','They are small loops of DNA that can be cut, have a gene inserted and be put back into bacteria, which then make the protein.'),
  icq:['Do ALL bacteria have a flagellum? (no – “if present”)'],bk:'pp.12–13 Reading support · p.40 tap-check',
  note:'BACTERIA (8 min).'},
-{stage:'FACT CHECK',title:'True or fake news?',mode:'Pairs',min:4,page:'34–40',
+{stage:'FACT CHECK',title:'True or fake news?',mode:'Pairs',min:4,
+ it:"Decidete se ogni frase è vera o falsa. Correggete le frasi false.",
  who:'Pairs',make:'T/F + a correction',steps:['Read each headline.','True or fake?','Correct the fake ones – use the correct biology words.'],
  model:'“Plant cells have no mitochondria.” → FAKE: plant cells have mitochondria too.',
  body:qa([['“Bacteria have a nucleus.”','FAKE – DNA is free in the cytoplasm'],['“Bacterial cell walls are made of cellulose.”','FAKE – only plant cell walls are cellulose'],['“Plant and bacterial cells both have a cell wall.”','TRUE – different materials'],['“Mitochondria make energy.”','FAKE – they RELEASE energy (aerobic respiration)'],['“Plasmids are small loops of DNA.”','TRUE']],{stack:true}),
  icq:['What do you do with a fake headline? (correct it)'],bk:'p.40 votes · pp.44–45 review (error correction)',
  note:'FACT CHECK (4 min).'},
 /* ===== HOUR 2 · specialised cells, levels, magnification ===== */
-{stage:'SPECIALISED CELLS',title:'Where and why?',mode:'Pairs',min:8,page:'34–41',
- who:'Pairs',make:'cell – place – job (+ one adaptation)',steps:['Match each cell to WHERE it is and its JOB.','Add ONE adaptation that helps it do the job.','Tap to check.'],
+{stage:'SPECIALISED CELLS',title:'Where and why?',mode:'Pairs',min:8,
+ it:"Descrivete una caratteristica della cellula senza dire il nome. Il compagno indovina e spiega a cosa serve.",
+ who:'Pairs',make:'two identified cells + two shape → job explanations',steps:['Secretly choose a cell from the list.','Describe one feature and what it helps the cell do. Don’t say its name.','Your partner guesses, then says “Its ___ helps it ___.” Swap and repeat. Tap to check.'],
  model:'ciliated cell – trachea – moves mucus upwards – cilia beat',
  body:qa([['neurone','nervous system · conducts electrical impulses · long, thin'],['red blood cell','blood · transports oxygen · no nucleus, full of haemoglobin, biconcave'],['sperm cell','testes · male gamete · tail to swim, many mitochondria'],['egg cell','ovaries · female gamete · large, food store'],['root hair cell','plant roots · absorbs water and mineral ions · long hair = large surface area'],['palisade mesophyll cell','leaves · photosynthesis · many chloroplasts']],{stack:true})+CH('A red blood cell has no nucleus. Give one advantage and one disadvantage.','Advantage: more room for haemoglobin → carries more oxygen. Disadvantage: cannot divide or repair itself – short life (about 120 days).'),
  icq:['How many things for each cell? (three – place, job, adaptation)'],bk:'p.22 worked example · p.17 partner checks the adaptation',
  note:'SPECIALISED CELLS (8 min). Pitch for 4G-level: insist on an ADAPTATION, not just the job.'},
 {stage:'CELL → ORGANISM · SB p.41',title:'Tissues? Not this type!',mode:'Pairs',min:5,page:'41',
+ it:"Mettete in ordine i cinque livelli dal più piccolo al più grande. Usate l’esempio dello stomaco a pagina 41.",
  who:'Pairs',make:'5 levels in order + 1 example',steps:['Put the 5 levels in order, smallest first.','Use the stomach example on SB p.41.','Make your own example with another organ.'],
  model:'1 cell …',
  fig:LEVELS,
  body:qa([['tissue','a group of cells with similar structures working together for a shared function (tessuto)'],['organ','a structure made of a group of tissues working together'],['organ system','a group of organs with related functions working together']],{stack:true})+CH('Is blood a tissue or an organ? Explain.','A tissue – a group of cells (plus plasma) with a shared function; it is not made of several different tissues.'),
  icq:['Smallest first or biggest first? (smallest)'],bk:'p.16 Visual organisers · p.10 CCQ: Is the stomach a tissue? (no – an organ)',
  note:'LEVELS (5 min). Laugh at the tissue box first.'},
-{stage:'MAGNIFICATION',title:'How big is it really?',mode:'Class',min:5,page:'34–41',
- who:'Whole class',make:'the formula + a worked example',steps:['Cover the letter you want: M = I ÷ A.','Same units FIRST (mm or µm).','Magnification has no units – just ×.'],
- model:'spider: image 40 mm, actual 8 mm → M = 40 ÷ 8 = ×5',
+{stage:'MAGNIFICATION',title:'How big is it really?',mode:'Class',min:5,page:'34–41 · Fig. 2.17',
+ it:"L’ingrandimento dice quante volte l’immagine è più grande. Usate la stessa unità di misura, poi dividete la misura dell’immagine per quella reale.",
+ who:'Whole class',make:'the formula + a worked example',steps:['Magnification tells you how many times bigger the image is.','Put both sizes in the same unit. 1 mm = 1,000 µm.','Divide the image size by the real size. Write ×, not mm or µm.'],
+ model:'Real spider: 8 mm. Picture: 40 mm. 40 ÷ 8 = 5. The picture is 5 times as big (×5).',
  fig:TRI,
  body:qa([['2 mm = ? µm','2000 µm'],['0.5 mm = ? µm','500 µm'],['3000 µm = ? mm','3 mm'],['25 µm = ? mm','0.025 mm']],{cols:2}),
  icq:['mm → µm: multiply or divide? (multiply by 1000)'],bk:'p.22 demonstrate first · p.10 CCQs',
  note:'MAGNIFICATION (5 min). Spider = Figure 2.17 in the book – students can measure it (print sizes vary ±1 mm).'},
-{stage:'EXAM PRACTICE',title:'Calculate it',mode:'Alone',min:8,page:'34–41',
+{stage:'EXAM PRACTICE',title:'Calculate it',mode:'Alone',min:8,
+ it:"Fate i calcoli da soli e mostrate i passaggi. Usate la stessa unità prima di dividere. Poi confrontate le risposte.",
  who:'Alone, then compare',make:'4 answers with working',steps:['Show your working.','Same units first!','Compare with your partner, then tap for the mark scheme.'],
  model:'Image 60 mm, actual 2 mm → 60 ÷ 2 = ×30',
  body:qa([['Image 45 mm, magnification ×15. Find the actual size. [2]','45 ÷ 15 = 3 mm ✓✓'],['Actual 0.05 mm, magnification ×400. Find the image size. [2]','0.05 × 400 = 20 mm ✓✓'],['A cell is 80 µm long. Its image is 40 mm. Find the magnification. [2]','40 mm = 40 000 µm ✓ → 40 000 ÷ 80 = ×500 ✓'],['A cell is 0.02 mm long; its image is 30 mm. Calculate the magnification. [2]','30 ÷ 0.02 ✓ = ×1500 ✓']],{stack:true})+CH('A student says the magnification is ×0.002. What mistake did they make?','They divided actual by image (A ÷ I) instead of image by actual – or forgot to convert units.'),
  icq:['Alone or with a partner first? (alone)','Do you write units after a magnification? (no – just ×)'],bk:'pp.40–41 Checking answers – mark scheme, pairs first',
  note:'EXAM (8 min). 1 mark working, 1 mark answer.'},
-{stage:'EXAM CHALLENGE',title:'Exam questions',mode:'Alone',min:7,page:'34–41',
+{stage:'EXAM CHALLENGE',title:'Exam questions',mode:'Alone',min:7,
+ it:"Rispondete da soli. Guardate i punti tra parentesi e poi scambiate le risposte con un compagno.",
  who:'Alone',make:'answers for 6 marks',steps:['7 minutes. The marks [ ] tell you how many points to write.','Swap with a partner and mark with the scheme.'],
  model:'[2] → write TWO separate points',
  body:qa([['State the function of the cell membrane. [1]','controls what enters and leaves the cell (accept: partially permeable)'],['Name TWO structures in plant cells but not animal cells. [2]','any two: cell wall · chloroplast · large permanent vacuole'],['State where the DNA is found in a bacterial cell. [1]','free in the cytoplasm – one circular chromosome (and plasmids)'],['Explain how a root hair cell is adapted to absorb water. [2]','long extension/hair ✓ → large surface area for absorption ✓']],{stack:true}),
  icq:['How many points for a [2] question? (two)'],bk:'pp.40–41 – peer marking with the mark scheme',
  note:'EXAM (7 min + 3 marking).'},
-{stage:'QUICKFIRE',title:'Match the term – 60 seconds',mode:'Teams',min:2,page:'34–41',
- who:'Two teams',make:'4 matches',steps:['60 seconds.','Match 1–4 with A–D.','Fastest correct team wins.'],
+{stage:'QUICKFIRE',title:'Match the term – 60 seconds',mode:'Teams',min:2,
+ it:"Date una definizione senza dire il termine. La squadra indovina; poi cambiate chi dà l’indizio.",
+ who:'Two teams',make:'four terms recalled from clues',steps:['Keep the answers covered. One student gives a definition without saying the term.','Your team guesses. Swap the clue-giver each round.','After 60 seconds, tap to check the four definitions.'],
  model:'1 organ → D',
  body:qa([['organ','D · a group of tissues working together'],['tissue','A · a group of similar cells doing the same job'],['specialised cell','B · a cell adapted for a particular function'],['magnification','C · how many times larger an image is']],{stack:true}),
  icq:['How long? (60 seconds)'],bk:'pp.42–49 Review games',
  note:'QUICKFIRE (2 min).'},
-{stage:'EXIT TICKET',title:'Stop the press! 3 · 2 · 1',mode:'Alone',min:3,page:'34–41',
+{stage:'EXIT TICKET',title:'Stop the press! 3 · 2 · 1',mode:'Alone',min:3,
+ it:"Scrivete tre strutture e le loro funzioni, due differenze e un calcolo.",
  who:'Alone',make:'an exit ticket',steps:['3 parts of a plant cell + their jobs.','2 differences between a bacterium and a plant cell.','1 calculation: image 50 mm, actual 0.1 mm.'],
  model:'chloroplast – photosynthesis',
- body:boxes([{h:'Homework',html:'<p>Chapter 2 end-of-chapter questions (teacher chooses).</p><p>Practise magnification calculations.</p>'},{c:'y',h:'Answer to 1',html:'<p class="r">50 ÷ 0.1 = ×500</p>'}]),
+ body:boxes([{h:'Homework',html:'<p>Cambridge IGCSE Biology Coursebook, Chapter 2: end-of-chapter questions (teacher chooses).</p><p>Practise magnification calculations.</p>'},{c:'y',h:'Answer to 1',html:'<p class="r">50 ÷ 0.1 = ×500</p>'}]),
  icq:['How many calculations? (one)'],bk:'booklet pp.4–21 set – reflection (exact page not noted)',
  note:'EXIT (3 min). Collect – shows who needs magnification practice next lesson. Next: Ch3 Movement into and out of cells.'}
 ]});
+
+const bio2Main=document.getElementById('main');
+const bio2Italian=document.getElementById('itb');
+if (bio2Main && bio2Italian) {
+  const levels=[100,125,150,175];
+  let level=0;
+  const button=document.createElement('button');
+  button.type='button';
+  button.id='bio2-zoom';
+  button.className='pill';
+  button.title='Enlarge the slide; cycles back to 100%';
+  function setBio2Zoom(){
+    const percent=levels[level];
+    bio2Main.style.setProperty('--bio2-zoom',String(percent/100));
+    button.textContent='Zoom '+percent+'%';
+    button.setAttribute('aria-label','Slide zoom '+percent+'%. Change zoom');
+  }
+  button.addEventListener('click',()=>{level=(level+1)%levels.length;setBio2Zoom()});
+  bio2Italian.insertAdjacentElement('afterend',button);
+  setBio2Zoom();
+}
+if (bio2Main && bio2Italian) {
+  const classroomNotes=new Map();
+  const hiddenNotes=new Set();
+  const write=document.createElement('button');
+  write.type='button';
+  write.id='bio2-write';
+  write.className='pill';
+  write.textContent='Write on slide';
+  write.title='Type a note for the class on this slide';
+  write.setAttribute('aria-controls','bio2-class-note');
+  write.setAttribute('aria-expanded','false');
+  document.getElementById('bio2-zoom').insertAdjacentElement('afterend',write);
+
+  const panel=document.createElement('section');
+  panel.id='bio2-class-note';
+  const label=document.createElement('label');
+  label.htmlFor='bio2-note-text';
+  label.textContent='Class notes';
+  const area=document.createElement('textarea');
+  area.id='bio2-note-text';
+  area.placeholder='Type a note for the class…';
+  area.rows=3;
+  area.maxLength=1500;
+  panel.append(label,area);
+  const slideKey=()=>document.getElementById('pos')?.textContent?.trim()||'';
+  let activeKey='';
+  function showClassNote(key,focus){
+    const title=bio2Main.querySelector('h2');
+    if(!key||!title)return;
+    activeKey=key;
+    area.value=classroomNotes.get(key)||'';
+    title.insertAdjacentElement('afterend',panel);
+    write.textContent='Hide writing';
+    write.setAttribute('aria-expanded','true');
+    if(focus)area.focus();
+  }
+  function hideClassNote(){
+    panel.remove();
+    activeKey='';
+    write.textContent='Write on slide';
+    write.setAttribute('aria-expanded','false');
+  }
+  area.addEventListener('input',()=>{if(activeKey)classroomNotes.set(activeKey,area.value)});
+  write.addEventListener('click',()=>{
+    const key=slideKey();
+    if(panel.parentNode===bio2Main){hiddenNotes.add(key);hideClassNote()}
+    else{hiddenNotes.delete(key);showClassNote(key,true)}
+  });
+  new MutationObserver(()=>{
+    if(panel.parentNode===bio2Main)return;
+    const key=slideKey();
+    if(classroomNotes.get(key)&&!hiddenNotes.has(key))showClassNote(key,false);
+    else if(activeKey)hideClassNote();
+  }).observe(bio2Main,{childList:true});
+}
 
 </script></body></html>
