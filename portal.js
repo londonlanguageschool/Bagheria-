@@ -10755,6 +10755,12 @@ function llsSchoolClosed_(iso) {
   return iso < LLS_SCHOOL_START || LLS_CLOSED_DAYS.some(([a, b]) => iso >= a && iso <= b);
 }
 
+// This conversation class stays on the timetable, but has no required register.
+// Key by the class ID so other conversation or 1-to-1 classes keep their normal rules.
+function llsRegisterRequired_(cls) {
+  return cls?.id !== "CLS0026";
+}
+
 async function llsTutTutCheck() {
   if (llsRole() !== "teacher") return;
   const session = llsGetTeacherSession();
@@ -10770,7 +10776,9 @@ async function llsTutTutCheck() {
     d.setDate(d.getDate() - 1);
     const iso = isoDate(d);
     if (llsSchoolClosed_(iso)) continue;
-    llsLessonsOn(iso, true).forEach(({ cls, time }) => due.push({ cls, time, date: iso }));
+    llsLessonsOn(iso, true).forEach(({ cls, time }) => {
+      if (llsRegisterRequired_(cls)) due.push({ cls, time, date: iso });
+    });
   }
   if (!due.length) return;
 
@@ -10805,7 +10813,7 @@ async function llsTutTutCheck() {
       (res.cover || []).forEach((c) => {
         const cls = (llsLessonClasses() || []).find((k) => k.id === c.classId);
         const done = new Set((res.dates && res.dates[c.classId]) || []);
-        if (cls && c.lessonDate < today && !done.has(c.lessonDate) && !llsLessonSaveState(c.classId, c.lessonDate) && !missing.some((m) => m.cls.id === c.classId && m.date === c.lessonDate)) {
+        if (cls && llsRegisterRequired_(cls) && c.lessonDate < today && !done.has(c.lessonDate) && !llsLessonSaveState(c.classId, c.lessonDate) && !missing.some((m) => m.cls.id === c.classId && m.date === c.lessonDate)) {
           missing.push({ cls, time: c.lessonTime || "", date: c.lessonDate, cover: c.reportedBy || true });
         }
       });
@@ -12253,9 +12261,10 @@ function llsWeekStatus_(x, info) {
   if (saved === "sending") return "sending";
   if (info && (info.issues || []).some((i) => i.classId === x.cls.id && i.lessonDate === x.date)) return "reported";
   if (x.date > today || (x.date === today && String(x.time || "") > hhmm)) return "upcoming";
+  if (!llsRegisterRequired_(x.cls)) return "optional";
   return info ? "todo" : "checking";
 }
-const LLS_WEEK_LABEL = { done: "✅ Filled in", sending: "⏳ Sending", reported: "🛠 Reported", upcoming: "🔜 Coming up", todo: "⚠ To complete", cancelled: "🚫 Cancelled", checking: "…" };
+const LLS_WEEK_LABEL = { done: "✅ Filled in", sending: "⏳ Sending", reported: "🛠 Reported", upcoming: "🔜 Coming up", todo: "⚠ To complete", cancelled: "🚫 Cancelled", optional: "Register optional", checking: "…" };
 /* 3 Nov 2026 (owner: "this list is quite long… just show classes that are missing registers and have a drop down").
    The panel now shows ONLY the registers still to fill in (since the start of the course), one line per class. Tap a class: its
    missing dates drop down; tap a date: the lesson opens, ready to fill in. The full week (✅ / 🔜 / 🚫) is folded
@@ -12331,7 +12340,7 @@ async function llsRenderWeekPanel(boxId, mine) {
             <span class="week-when">${escapeHtml(when(r.date))} ${escapeHtml(r.time)}</span>
             <span class="week-class">${escapeHtml(r.cls.name)}${mine ? "" : ` <span class="muted">· ${escapeHtml(r.teacher || "?")}</span>`}</span>
             <span class="week-status">${LLS_WEEK_LABEL[r.status]}</span>
-            ${r.status === "todo" || r.status === "done" ? `<button type="button" class="row-action" data-week-open="${escapeAttribute(r.cls.id + "|" + r.date)}">${r.status === "todo" ? "✏️ Fill in" : "✏️ Edit"}</button>` : "<span></span>"}
+            ${["todo", "done", "optional"].includes(r.status) ? `<button type="button" class="row-action" data-week-open="${escapeAttribute(r.cls.id + "|" + r.date)}">${r.status === "todo" ? "✏️ Fill in" : r.status === "done" ? "✏️ Edit" : "Open lesson"}</button>` : "<span></span>"}
           </div>`).join("") : `<p class="muted" style="margin:6px 0 0;">No lessons in the timetable this week.</p>`}</div>
       </details>`;
     box.querySelectorAll("details.todo-class").forEach((d) => d.addEventListener("toggle", () => { if (d.open) llsTodoOpen_.add(d.dataset.todoKey); else llsTodoOpen_.delete(d.dataset.todoKey); }));
