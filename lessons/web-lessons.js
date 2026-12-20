@@ -7,6 +7,7 @@ window.LLS_WEB_LESSONS = {
   "EF-A1A2|4B": "lessons/EFE-4B-morning-to-night.html",
   "EF-A1A2|4C": "lessons/EFE-4C-blue-zones.html",
   "EF-B1|8B-1": "lessons/B1-8B-1-have-a-nice-day.html",
+  "EF-B1|8B-2": "lessons/B1-8B-2-going-the-extra-mile.html",
   "EF-B1|4A-2": "lessons/B1-4A-2-bad-manners.html",
   "EF-B1|4B-1": "lessons/B1-4B-1-yes-i-can.html",
   "PREP|4A-4B": "lessons/PREP-4A-4B-champions.html",
