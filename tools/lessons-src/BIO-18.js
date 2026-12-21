@@ -117,7 +117,7 @@ Q4 p.377: kangaroo rats eat seeds of MANY plants, not only creosote – a single
  note:`QUIZ (4 min). If the hour ends earlier, save where you stopped.`},
 
 /* ================= HOUR 2 · CYCLES AND POPULATIONS (pp.379–391) ================= */
-{stage:'HOUR 2 · REVISION',title:'Remember last time?',mode:'Teams',min:4,
+{stage:'HOUR 2 · REVISION',page:'373–379 (review)',title:'Remember last time?',mode:'Teams',min:4,
  inst:'Use what you learnt last lesson – no books! Work it out in teams; first correct answer with a reason wins the point.',
  body:qa([['A rabbit eats 500 kJ of grass. 300 kJ leaves in faeces and 150 kJ is used in respiration. How much is left to pass to a fox?','50 kJ (500 − 300 − 150)'],['Where did the 150 kJ go?','lost to the environment as heat'],['In a sea, 1 kg of tuna needs about 10 kg of small fish. Why?','energy is lost at each trophic level, so a lot of prey biomass supports a little predator biomass'],['Is it more energy-efficient for humans to eat anchovies or tuna? Why?','anchovies – one level lower, so less energy has been lost']]),
  note:`RETRIEVAL (4 min). Start of hour 2.
