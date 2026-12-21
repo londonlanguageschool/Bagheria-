@@ -5,7 +5,7 @@
 <link rel="stylesheet" href="lesson.css?v=18"></head><body>
 <p style="padding:20px">Loading lesson…</p>
 <script src="../tension-clock.js?v=1"></script>
-<script src="lesson.js?v=20"></script>
+<script src="lesson.js?v=21"></script>
 <script>
 window.LLS_PICS={};
 window.LLS_UX={};
@@ -63,11 +63,16 @@ slides:[
  icq:['One letter or many for each food? (the MAIN one)'],bk:'p.16 Visual organisers (sorting)',
  note:'SORT (5 min). Activity 7.1 p.131, Figs 7.3–7.5 p.129.'},
 {stage:'CASE FILES · SB p.130',title:'Doctor\'s desk: what\'s missing?',mode:'Pairs',min:5,page:'130',
- who:'Pairs (agree on one diagnosis)',make:'nutrient + disease for 4 patients',steps:['Read Tables 7.1 and 7.2, SB p.130.','Agree: which vitamin or mineral is missing?','Name the disease.'],
- model:'bleeding gums, no fresh vegetables → vitamin C → scurvy',
- body:chips(['vitamin C','vitamin D','calcium','iron','scurvy','rickets','anaemia','weak bones and teeth'])+qa([['A child who never goes out in the sun: soft, bent leg bones.','vitamin D → rickets'],['A teenager always tired: not enough red blood cells.','iron → anaemia'],['An adult with weak bones and teeth, no dairy.','calcium (and vitamin D) → weak bones and teeth'],['A sailor long ago: bleeding gums, joint pain.','vitamin C → scurvy']],{stack:true})+CH('Why does lack of vitamin D cause rickets even if the diet has enough calcium?','Vitamin D is needed to absorb calcium from the gut; without it, bones cannot get enough calcium.'),
- icq:['Do you need one answer each or one per pair? (one per pair – agree)'],bk:'pp.16–17 Structuring speaking – pairs must agree',
- note:'CASE FILES (5 min).'},
+ who:'Pairs',make:'four checked diagnoses',steps:['Use Tables 7.1 and 7.2 on p.130.','Tap a patient on the left.','Tap the matching diagnosis on the right. A correct match turns green and plays a chime if sound is on.'],
+ model:'Identify the clue, then use the table to name the missing nutrient.',
+ body:match([
+  ['A child gets very little sunlight and has soft, bowed leg bones.','Vitamin D → rickets'],
+  ['A teenager is always tired and has low haemoglobin.','Iron → anaemia'],
+  ['An adult with a very low intake of this mineral has weak bones and teeth.','Calcium → weak bones and teeth'],
+  ['A sailor goes months without fresh fruit or vegetables and has bleeding gums and joint pain.','Vitamin C → scurvy']
+ ],{seed:9})+CH('Why does lack of vitamin D cause rickets even if the diet has enough calcium?','Vitamin D is needed to absorb calcium from the gut; without it, bones cannot get enough calcium.'),
+ icq:['What do you tap first? (a patient)'],bk:'pp.16–17 Structuring speaking – pairs agree on a diagnosis',
+ note:'CASE FILES (5 min). Students agree before tapping. Use Show all answers only to review.'},
 {stage:'FROM PLATE TO TOILET · SB pp.132–133',title:'Five processes',mode:'Pairs',min:4,page:'132–133',
  who:'Pairs',make:'5 matches in order',steps:['Match each word to its meaning.','Put them in order: food in → food out.'],
  model:'ingestion → taking food and drink into the body',
