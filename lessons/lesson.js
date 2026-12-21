@@ -63,7 +63,7 @@ function start(L){
     <main class="screen" id="main"></main>
     <div class="foot">
       <button class="pill tadj" id="tminus" title="1 minute less (−)" aria-label="One minute less">−</button><button class="clock" id="clock" title="Start / pause timer (T)">0:00</button><button class="pill tadj" id="tplus" title="1 minute more (+)" aria-label="One minute more">+</button><button class="pill" id="tset" title="Choose the time for this activity">⏱ Set</button><button class="pill" id="treset" title="Reset timer" aria-label="Reset timer">↺</button><button class="pill" id="tmute" title="Lesson sounds on/off" aria-label="Lesson sounds on or off">🔊</button>
-      <span class="pos" id="pos"></span>
+      <button class="pos pill" id="pos" type="button" title="Go to slide… (M)" aria-label="Choose a slide"></button>
       <span class="sp"></span>
       ${L.italian?'<button class="pill" id="itb" title="Italian instructions (I)">IT</button>':''}
       <button class="pill" id="correctb" title="Play a chime for a correct answer" aria-label="Correct answer chime">✓ Correct</button><button class="pill" id="teamsb" title="Number of teams and their names">👥 Teams</button>
@@ -358,7 +358,8 @@ function start(L){
     d.onkeydown=e=>e.stopPropagation();
   };
   const stopLabel=()=>cur===L.slides.length-1?'✅ End lesson':'⏸ I stopped here';
-  $('menub').onclick=()=>$('menu').classList.add('on');
+  $('menub').onclick=()=>{$('menu').classList.add('on');try{$('menu').querySelectorAll('[data-go]').forEach(x=>x.classList.toggle('cur',+x.dataset.go===cur));const c=$('menu').querySelector('[data-go="'+cur+'"]');if(c)c.scrollIntoView({block:'center'})}catch(e){}};
+  $('pos').onclick=e=>{e.stopPropagation();$('menub').click()};
   $('menu').onclick=e=>{const b=e.target.closest('[data-go]');$('menu').classList.remove('on');if(b)render(+b.dataset.go)};
   $('fsb').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()}catch(e){}};
   document.addEventListener('keydown',e=>{

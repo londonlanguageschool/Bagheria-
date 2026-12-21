@@ -347,3 +347,7 @@ body.gs.sc-night .screen .head .tag{background:#16284a}
 .inst .model{margin-top:8px;background:#fff;border:2px dashed var(--a);border-radius:12px;padding:6px 12px;font-weight:400}
 .spic.dia{background:#fff;border-radius:14px;padding:8px}
 .spic.dia svg{width:100%;height:auto;display:block}
+
+/* 21 Dec: slide counter opens the slide list; current slide highlighted */
+.foot .pos.pill{cursor:pointer;font:inherit;color:inherit}
+.menu [data-go].cur{outline:3px solid #ffd23f;background:rgba(255,210,63,.25)}
