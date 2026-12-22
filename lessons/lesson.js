@@ -261,7 +261,7 @@ function start(L){
   function deck(d){
     const box=document.querySelector('#main .deck');let order=[...d.keys()],k=-1,covered=true;
     const shuffle=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}};
-    const draw=()=>{const c=k<0?null:d[order[k]];box.querySelector('.cardbig').innerHTML=!c?'<div class="cover">Press “Next card”</div>':covered?'<div class="cover">Card hidden – definer, tap “Show”</div>':`<div class="word">${c[0]}</div><div class="ban">Don't say: ${c[1]}</div>`;box.querySelector('.cnt').textContent=k<0?`${d.length} cards`:`Card ${k+1} of ${d.length}`};
+    const draw=()=>{const c=k<0?null:d[order[k]];box.querySelector('.cardbig').innerHTML=!c?'<div class="cover">Press “Next card”</div>':covered?'<div class="cover">Card hidden – definer, tap “Show”</div>':`<div class="word">${c[0]}</div>${c[1]?`<div class="ban">Don't say: ${c[1]}</div>`:''}`;box.querySelector('.cnt').textContent=k<0?`${d.length} cards`:`Card ${k+1} of ${d.length}`};
     box.querySelector('[data-a=next]').onclick=e=>{e.stopPropagation();k=(k+1)%d.length;covered=false;draw()};
     box.querySelector('[data-a=hide]').onclick=e=>{e.stopPropagation();covered=!covered;draw()};
     box.querySelector('[data-a=mix]').onclick=e=>{e.stopPropagation();shuffle();k=-1;draw()};
