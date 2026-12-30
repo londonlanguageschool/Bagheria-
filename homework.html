@@ -598,7 +598,7 @@
   <script>
   (function(){fetch("notice.json?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(n){
     if(!n||!n.text)return; var today=new Date().toISOString().slice(0,10); if(n.until&&today>n.until)return;
-    var b=document.getElementById("llsNotice"); b.textContent=""; String(n.text).split("\n").forEach(function(line,i){var p=document.createElement(i===0?"b":"div");p.textContent=line;b.appendChild(p);}); if(n.tone==="friendly"){b.style.background="#eef6ff";b.style.borderColor="#3b82f6";b.style.color="#1e3a5f";} b.style.display="block";
+    var b=document.getElementById("llsNotice"); b.textContent=""; String(n.text).split("\n").forEach(function(line,i){var p=document.createElement(i===0?"b":"div");p.textContent=line;b.appendChild(p);}); if(n.link&&n.link.url){var a=document.createElement("a");a.href=n.link.url;a.textContent=n.link.text||n.link.url;a.target="_blank";a.rel="noopener";a.style.cssText="display:inline-block;margin-top:10px;padding:9px 16px;border-radius:10px;background:#16275c;color:#fff;font-weight:800;text-decoration:none";b.appendChild(a);} if(n.tone==="friendly"){b.style.background="#eef6ff";b.style.borderColor="#3b82f6";b.style.color="#1e3a5f";} b.style.display="block";
   }).catch(function(){});})();
   </script>
   <div id="llsClosedDays" hidden></div>
@@ -614,7 +614,7 @@
   <div id="llsJoke" hidden></div>
   <script src="jokes.js?v=20261120a"></script>
   <div id="llsSocial" hidden></div>
-  <script src="social.js?v=20261124b"></script>
+  <script src="social.js?v=20261230a"></script>
 
   <footer><a href="#" id="openGuide">❓ Come funziona · How it works</a> · Questions? Ask your teacher or the school office. · <a href="https://search.google.com/local/writereview?placeid=ChIJvZqGkpNZFxMRrs2OfCfIE30" target="_blank" rel="noopener">⭐ Recensiscici su Google · Review us</a> · <a href="#" data-report-problem="Student app">🐞 Segnala un problema · Report a problem</a> <span style="font-size:10px;font-weight:800;background:#ffd23f;color:#16275c;border-radius:999px;padding:1px 6px;">Beta</span> <span id="switchWrap" hidden>· <a href="#" id="switchStudent">Non sei tu? Cambia studente · Switch student</a></span></footer>
 

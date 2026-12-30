@@ -1,11 +1,14 @@
 /* 27 Oct 2026: school videos on Instagram, shown in the student app (#llsSocial).
    Add new posts at the TOP of the list. */
 window.LLS_SOCIAL = [
+  /* 30 Dec 2026: video file kept on this site; portalOnly = student app only, not the public home page */
+  { url: "materials/social/ep4.mp4", portalOnly: true, img: "materials/social/ep4.jpg", title: "Fruit, juice & suit", sub: "Pronuncia · Ep. 4: OO" },
   { url: "https://www.instagram.com/reel/DfQAwH7uitE/", img: "materials/social/club.jpg", title: "Conversation Club", sub: "Speaking · B1 e oltre" },
   { url: "https://www.instagram.com/reel/DfuIULGtwDi/", img: "materials/social/ep3.jpg", title: "Book-uh? No, BOOK!", sub: "Pronuncia · Ep. 3: Schwa" },
   { url: "https://www.instagram.com/reel/De_8DCDJId7/", img: "materials/social/ep2.jpg", title: "THREE or TREE?", sub: "Pronuncia · Ep. 2: TH" },
   { url: "https://www.instagram.com/reel/DeeMvZRRcwF/", img: "materials/social/ep1.jpg", title: "Hungry or Angry?", sub: "Pronuncia · Ep. 1: H" }
 ];
+if (!/homework\.html/.test(location.pathname)) window.LLS_SOCIAL = window.LLS_SOCIAL.filter(function (p) { return !p.portalOnly; });
 (function () {
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function draw() {
@@ -14,15 +17,15 @@ window.LLS_SOCIAL = [
       window.LLS_SOCIAL.map(function (p, i) {
         return '<div class="lls-soc-card"><a href="' + esc(p.url) + '" target="_blank" rel="noopener"><img src="' + esc(p.img) + '" alt="" loading="lazy"><span class="lls-soc-play">▶</span></a>' +
           '<b>' + esc(p.title) + '</b><small>' + esc(p.sub) + '</small>' +
-          '<div class="lls-soc-btns"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">❤️ Instagram</a><button type="button" data-soc-share="' + i + '">📤 Condividi</button></div></div>';
+          '<div class="lls-soc-btns"><a href="' + esc(p.url) + '" target="_blank" rel="noopener">' + (/instagram/.test(p.url) ? "❤️ Instagram" : "▶ Guarda") + '</a><button type="button" data-soc-share="' + i + '">📤 Condividi</button></div></div>';
       }).join("") + "</div></details>";
     box.hidden = false; if (window.llsFold) window.llsFold(box);
   }
   document.addEventListener("click", function (e) {
     var b = e.target.closest && e.target.closest("[data-soc-share]"); if (!b) return;
-    var p = window.LLS_SOCIAL[+b.getAttribute("data-soc-share")]; var text = p.title + " – London Language School Bagheria 🇬🇧";
-    if (navigator.share) { navigator.share({ title: p.title, text: text, url: p.url }).catch(function () {}); }
-    else { window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + p.url), "_blank", "noopener"); }
+    var p = window.LLS_SOCIAL[+b.getAttribute("data-soc-share")]; var link = new URL(p.url, location.href).href; var text = p.title + " – London Language School Bagheria 🇬🇧";
+    if (navigator.share) { navigator.share({ title: p.title, text: text, url: link }).catch(function () {}); }
+    else { window.open("https://wa.me/?text=" + encodeURIComponent(text + " " + link), "_blank", "noopener"); }
   });
   var css = document.createElement("style");
   css.textContent = "#llsSocial{max-width:760px;margin:10px auto;padding:0 12px}" +
